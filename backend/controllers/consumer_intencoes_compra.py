@@ -11,6 +11,7 @@ from ..auth import require_consumer
 from ..config.database import get_db
 from ..models import (
     ContestacaoCompra,
+    Avaliacao,
     IntencaoCompra,
     Loja,
     Produto,
@@ -43,6 +44,7 @@ async def listar_intencoes_compra(
                 Produto.titulo,
                 Loja.nome_loja,
                 ContestacaoCompra,
+                Avaliacao.id,
             )
             .join(Produto, Produto.id == IntencaoCompra.produto_id)
             .join(Loja, Loja.id == IntencaoCompra.loja_id)
@@ -50,6 +52,7 @@ async def listar_intencoes_compra(
                 ContestacaoCompra,
                 ContestacaoCompra.intencao_id == IntencaoCompra.id,
             )
+            .outerjoin(Avaliacao, Avaliacao.intencao_id == IntencaoCompra.id)
             .where(IntencaoCompra.consumidor_id == profile.id)
             .order_by(IntencaoCompra.criado_em.desc())
         )
@@ -82,8 +85,9 @@ async def listar_intencoes_compra(
                 if contestacao
                 else None
             ),
+            avaliacao_id=avaliacao_id,
         )
-        for intencao, produto_titulo, loja_nome, contestacao in result.all()
+        for intencao, produto_titulo, loja_nome, contestacao, avaliacao_id in result.all()
     ]
 
 

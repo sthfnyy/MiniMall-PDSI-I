@@ -17,6 +17,10 @@ export function validateConsumerReviewPhoto(file, currentPhotoCount = 0) {
     throw new Error("Envie uma imagem JPEG, PNG ou WebP.");
   }
 
+  if (file.name && !/\.(jpe?g|png|webp)$/i.test(file.name)) {
+    throw new Error("A extensão da imagem deve ser JPG, JPEG, PNG ou WebP.");
+  }
+
   if (file.size > MAX_REVIEW_PHOTO_SIZE) {
     throw new Error("A imagem deve ter no máximo 5 MB.");
   }
@@ -119,14 +123,26 @@ export async function listStoreReviews(storeId, request = apiRequest) {
 }
 
 export async function createConsumerReview(values, request = apiRequest) {
+  if (values.photos?.length) {
+    const body = new FormData();
+    body.append("intencao_id", values.intencao_id);
+    body.append("nota", values.nota);
+    body.append("comentario", values.comentario || "");
+    values.photos.forEach((photo) => body.append("arquivos", photo));
+    return request("/consumidor/avaliacoes/com-fotos", { method: "POST", body });
+  }
   return request("/consumidor/avaliacoes", {
     method: "POST",
     body: JSON.stringify({
-      loja_id: values.loja_id,
+      intencao_id: values.intencao_id,
       nota: values.nota,
       comentario: values.comentario,
     }),
   });
+}
+
+export async function getConsumerReviewEligibility(storeId, request = apiRequest) {
+  return request(`/consumidor/avaliacoes/elegibilidade/${storeId}`);
 }
 
 export async function updateConsumerReview(id, values, request = apiRequest) {

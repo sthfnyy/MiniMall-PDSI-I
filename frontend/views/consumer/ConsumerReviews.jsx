@@ -262,6 +262,8 @@ export default function ConsumerReviews({ user, data, go, useRealApi = false }) 
                         <strong>{storeName}</strong>
                       )}
                       <small>{formatReviewDate(review.date || review.criado_em)}</small>
+                      {review.produto_titulo && <small>Produto: {review.produto_titulo}</small>}
+                      {!review.intencao_id && useRealApi && <small>Avaliação anterior ao vínculo com compras</small>}
                     </div>
                   </div>
                   <span
@@ -349,7 +351,9 @@ export default function ConsumerReviews({ user, data, go, useRealApi = false }) 
                           <>
                             <input
                               key={`photo-${review.id}-${selectedPhotos[review.id]?.name || "empty"}`}
+                              id={`existing-review-photo-${review.id}`}
                               type="file"
+                              className="visually-hidden"
                               accept="image/jpeg,image/png,image/webp"
                               disabled={photoProcessing === `upload-${review.id}`}
                               aria-label={`Selecionar foto para avaliação de ${storeName}`}
@@ -357,6 +361,7 @@ export default function ConsumerReviews({ user, data, go, useRealApi = false }) 
                                 selectPhoto(review, event.target.files?.[0])
                               }
                             />
+                            <label className="review-photo-add" htmlFor={`existing-review-photo-${review.id}`}>Adicionar foto</label>
                             {selectedPhotos[review.id] && (
                               <small>{selectedPhotos[review.id].name}</small>
                             )}

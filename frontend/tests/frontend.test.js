@@ -44,6 +44,7 @@ import {
   deleteConsumerReview,
   deleteConsumerReviewPhoto,
   getStoreReviews,
+  getConsumerReviewEligibility,
   getReviewPhotos,
   getUserReviews,
   isBackendStoreId,
@@ -73,6 +74,25 @@ test("página da loja recebe o modo de API real do catálogo", () => {
   const storePage = appSource.match(/<StorePage[\s\S]*?\/>/)?.[0] || "";
 
   assert.match(storePage, /useRealApi=\{useRealCatalog\}/);
+});
+
+test("página e formulário consultam compras elegíveis no backend", () => {
+  const storeSource = readFileSync(new URL("../views/StorePage.jsx", import.meta.url), "utf8");
+  const formSource = readFileSync(new URL("../views/consumer/ReviewForm.jsx", import.meta.url), "utf8");
+  assert.match(storeSource, /getConsumerReviewEligibility/);
+  assert.match(formSource, /fetchConsumerPurchaseIntents/);
+  assert.match(formSource, /preview/);
+  assert.match(formSource, /removePhoto/);
+});
+
+test("consulta de elegibilidade usa endpoint da loja", async () => {
+  const calls = [];
+  const result = await getConsumerReviewEligibility("loja-1", async (...args) => {
+    calls.push(args);
+    return { elegivel: true, ja_avaliou: false };
+  });
+  assert.deepEqual(result, { elegivel: true, ja_avaliou: false });
+  assert.equal(calls[0][0], "/consumidor/avaliacoes/elegibilidade/loja-1");
 });
 
 const realCatalogPayload = () => ({
@@ -1138,7 +1158,7 @@ test("API cria avaliação sem enviar usuário ou pontuação no payload", async
 
   await createConsumerReview(
     {
-      loja_id: "55c27b92-8108-4fb2-9ad0-28fc2441548c",
+      intencao_id: "65c27b92-8108-4fb2-9ad0-28fc2441548c",
       nota: 5,
       comentario: "Ótimo atendimento",
       usuario_id: "outro-usuario",
@@ -1151,10 +1171,24 @@ test("API cria avaliação sem enviar usuário ou pontuação no payload", async
   assert.equal(calls[0][0], "/consumidor/avaliacoes");
   assert.equal(calls[0][1].method, "POST");
   assert.deepEqual(JSON.parse(calls[0][1].body), {
-    loja_id: "55c27b92-8108-4fb2-9ad0-28fc2441548c",
+    intencao_id: "65c27b92-8108-4fb2-9ad0-28fc2441548c",
     nota: 5,
     comentario: "Ótimo atendimento",
   });
+});
+
+test("API cria avaliação com até 3 fotos no mesmo FormData", async () => {
+  const calls = [];
+  const photos = [new Blob(["a"], { type: "image/jpeg" }), new Blob(["b"], { type: "image/png" })];
+  Object.defineProperty(photos[0], "name", { value: "a.jpg" });
+  Object.defineProperty(photos[1], "name", { value: "b.png" });
+  await createConsumerReview(
+    { intencao_id: "intencao", nota: 5, comentario: "Ótima", photos },
+    async (...args) => { calls.push(args); return { id: "review" }; },
+  );
+  assert.equal(calls[0][0], "/consumidor/avaliacoes/com-fotos");
+  assert.ok(calls[0][1].body instanceof FormData);
+  assert.equal(calls[0][1].body.getAll("arquivos").length, 2);
 });
 
 test("API atualiza somente nota e comentário e remove pelo id", async () => {
@@ -1283,6 +1317,13 @@ test("MIME inválido é rejeitado antes da API", async () => {
     /JPEG, PNG ou WebP/,
   );
   assert.equal(requested, false);
+});
+
+test("extensão inválida é rejeitada", () => {
+  assert.throws(
+    () => validateConsumerReviewPhoto({ name: "foto.exe", type: "image/png", size: 100 }),
+    /extensão/,
+  );
 });
 
 for (const mime of ["image/jpeg", "image/png", "image/webp"]) {

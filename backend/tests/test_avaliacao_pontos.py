@@ -12,6 +12,10 @@ MIGRATION_PATH = (
     / "migrations"
     / "044_pontuacao_unica_por_avaliacao.sql"
 )
+ELIGIBILITY_MIGRATION_PATH = (
+    PROJECT_ROOT / "backend" / "database" / "migrations" / "050_elegibilidade_avaliacoes.sql"
+)
+INTENT_MIGRATION_PATH = PROJECT_ROOT / "backend" / "database" / "migrations" / "051_avaliacao_unica_por_intencao.sql"
 CONTROLLER_PATH = (
     PROJECT_ROOT / "backend" / "controllers" / "consumer_avaliacoes.py"
 )
@@ -26,6 +30,10 @@ class AvaliacaoPontosDatabaseContractTestCase(unittest.TestCase):
     def setUpClass(cls):
         cls.schema = normalize_sql(SCHEMA_PATH.read_text(encoding="utf-8"))
         cls.migration = normalize_sql(MIGRATION_PATH.read_text(encoding="utf-8"))
+        cls.eligibility_migration = normalize_sql(
+            ELIGIBILITY_MIGRATION_PATH.read_text(encoding="utf-8")
+        )
+        cls.intent_migration = normalize_sql(INTENT_MIGRATION_PATH.read_text(encoding="utf-8"))
         cls.controller = CONTROLLER_PATH.read_text(encoding="utf-8").lower()
 
     def test_avaliacao_valida_aciona_credito_automaticamente(self):
@@ -84,6 +92,22 @@ class AvaliacaoPontosDatabaseContractTestCase(unittest.TestCase):
         self.assertNotIn("pontos_transacoes", self.controller)
         self.assertNotIn("creditar_pontos", self.controller)
         self.assertNotIn("pontos por avaliação publicada", self.controller)
+
+    def test_exclusao_e_recriacao_nao_geram_novo_credito(self):
+        self.assertIn("origem_chave", self.eligibility_migration)
+        self.assertIn("uq_pontos_transacoes_origem_chave", self.eligibility_migration)
+        self.assertIn("on conflict (origem_chave)", self.eligibility_migration)
+
+    def test_banco_exige_intencao_elegivel_e_avaliacao_unica(self):
+        self.assertIn("avaliacao_tem_compra_elegivel", self.eligibility_migration)
+        self.assertIn("trg_proteger_elegibilidade_avaliacao", self.eligibility_migration)
+        self.assertIn("uq_avaliacoes_usuario_loja", self.eligibility_migration)
+
+    def test_nova_regra_e_unica_por_intencao_e_pontos_por_compra(self):
+        self.assertIn("drop index if exists public.uq_avaliacoes_usuario_loja", self.intent_migration)
+        self.assertIn("uq_avaliacoes_intencao", self.intent_migration)
+        self.assertIn("where intencao_id is not null", self.intent_migration)
+        self.assertIn("avaliacao:intencao:", self.intent_migration)
 
 
 if __name__ == "__main__":

@@ -169,6 +169,35 @@ class ConsumerAvaliacaoFotosTestCase(unittest.TestCase):
         )
         return response, current_profile, review, session, storage
 
+    def test_criacao_atomica_com_foto(self):
+        current_profile = profile()
+        loja_id = uuid.uuid4()
+        intencao_id = uuid.uuid4()
+        session = FakeSession([
+            FakeResult(scalar=SimpleNamespace(id=intencao_id, loja_id=loja_id)),
+            FakeResult(scalar=None),
+        ])
+        _, _, storage = self.autenticar(current_profile, session)
+        response = self.client.post(
+            "/consumidor/avaliacoes/com-fotos",
+            data={"intencao_id": str(intencao_id), "nota": "5", "comentario": "Ótima"},
+            files=[("arquivos", ("foto.jpg", JPEG, "image/jpeg"))],
+        )
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(len(response.json()["fotos"]), 1)
+        self.assertTrue(session.committed)
+        self.assertEqual(len(storage.uploaded), 1)
+
+    def test_criacao_rejeita_quarta_foto(self):
+        self.autenticar()
+        files = [("arquivos", (f"foto-{index}.jpg", JPEG, "image/jpeg")) for index in range(4)]
+        response = self.client.post(
+            "/consumidor/avaliacoes/com-fotos",
+            data={"intencao_id": str(uuid.uuid4()), "nota": "5"},
+            files=files,
+        )
+        self.assertEqual(response.status_code, 422)
+
     def test_upload_valido_jpeg(self):
         response, _, _, _, storage = self.enviar()
         self.assertEqual(response.status_code, 201)
