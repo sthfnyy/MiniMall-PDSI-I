@@ -147,12 +147,14 @@ export default function StorePage({
           <h2>Avaliações</h2>
           {user?.role === "consumidor" && eligibility === null && <span>Verificando elegibilidade...</span>}
           {user?.role === "consumidor" && eligibility?.elegivel && (
-            <button className="primary" type="button" onClick={() => onReview(s)}>
+            <button className="primary" type="button" onClick={() => onReview(eligibility)}>
               <Star size={17} />
               Avaliar esta loja
             </button>
           )}
-          {user?.role === "consumidor" && eligibility?.ja_avaliou && <span>Você já avaliou esta loja</span>}
+          {user?.role === "consumidor" && !eligibility?.elegivel && eligibility !== null && (
+            <button className="secondary" type="button" onClick={() => go("consumidor/intencoes-compra")}>Ver minhas compras</button>
+          )}
         </div>
         {reviewsLoading ? (
           <p className="section-space">Carregando avaliações...</p>

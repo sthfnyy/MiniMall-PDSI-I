@@ -11,7 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from ..auth import require_consumer
 from ..config.database import get_db
 from ..models import (
-    Avaliacao, AvaliacaoFoto, ContestacaoCompra, IntencaoCompra, Loja, Profile,
+    Avaliacao, AvaliacaoFoto, ContestacaoCompra, IntencaoCompra, Loja, Produto, Profile,
     StatusContestacaoCompra, StatusIntencaoCompra, StatusLoja,
 )
 from ..schemas import (
@@ -45,8 +45,8 @@ router = APIRouter(
 )
 
 
-def _intencao_elegivel_query(profile_id: uuid.UUID, loja_id: uuid.UUID):
-    return (
+def _intencao_elegivel_query(profile_id: uuid.UUID, loja_id: uuid.UUID | None = None, intencao_id: uuid.UUID | None = None):
+    query = (
         select(IntencaoCompra)
         .outerjoin(
             ContestacaoCompra,
@@ -54,7 +54,6 @@ def _intencao_elegivel_query(profile_id: uuid.UUID, loja_id: uuid.UUID):
         )
         .where(
             IntencaoCompra.consumidor_id == profile_id,
-            IntencaoCompra.loja_id == loja_id,
             or_(
                 IntencaoCompra.status == StatusIntencaoCompra.compra_confirmada,
                 and_(
@@ -63,22 +62,24 @@ def _intencao_elegivel_query(profile_id: uuid.UUID, loja_id: uuid.UUID):
                 ),
             ),
         )
+        .outerjoin(Avaliacao, Avaliacao.intencao_id == IntencaoCompra.id)
+        .where(Avaliacao.id.is_(None))
         .order_by(IntencaoCompra.criado_em.desc())
         .limit(1)
     )
+    if loja_id is not None:
+        query = query.where(IntencaoCompra.loja_id == loja_id)
+    if intencao_id is not None:
+        query = query.where(IntencaoCompra.id == intencao_id)
+    return query
 
 
-async def _obter_elegibilidade(db, profile_id, loja_id):
-    intencao = (await db.execute(_intencao_elegivel_query(profile_id, loja_id))).scalar_one_or_none()
-    avaliacao = (
-        await db.execute(
-            select(Avaliacao.id).where(
-                Avaliacao.usuario_id == profile_id,
-                Avaliacao.loja_id == loja_id,
-            )
-        )
-    ).scalar_one_or_none()
-    return intencao, avaliacao is not None
+async def _obter_elegibilidade(db, profile_id, loja_id=None, intencao_id=None):
+    intencao = (await db.execute(_intencao_elegivel_query(profile_id, loja_id, intencao_id))).scalar_one_or_none()
+    ja_avaliou = False
+    if intencao_id:
+        ja_avaliou = (await db.execute(select(Avaliacao.id).where(Avaliacao.intencao_id == intencao_id))).scalar_one_or_none() is not None
+    return intencao, ja_avaliou
 
 
 @router.get(
@@ -91,10 +92,13 @@ async def consultar_elegibilidade(
     db: AsyncSession = Depends(get_db),
 ):
     try:
-        intencao, ja_avaliou = await _obter_elegibilidade(db, profile.id, loja_id)
+        intencao, ja_avaliou = await _obter_elegibilidade(db, profile.id, loja_id=loja_id)
     except SQLAlchemyError:
         raise HTTPException(status_code=500, detail="Não foi possível consultar a elegibilidade")
-    return {"elegivel": intencao is not None and not ja_avaliou, "ja_avaliou": ja_avaliou}
+    if intencao is None:
+        return {"elegivel": False, "ja_avaliou": ja_avaliou}
+    produto, loja = (await db.execute(select(Produto, Loja).join(Loja, Loja.id == Produto.loja_id).where(Produto.id == intencao.produto_id))).one()
+    return {"elegivel": True, "ja_avaliou": False, "intencao_id": intencao.id, "produto_id": produto.id, "produto_titulo": produto.titulo, "loja_id": loja.id, "loja_nome": loja.nome_loja}
 
 
 @router.get("/loja/{loja_id}", response_model=list[LojistaAvaliacaoOut])
@@ -195,10 +199,27 @@ async def listar_avaliacoes(
     for foto in fotos_result.scalars().all():
         fotos_por_avaliacao.setdefault(foto.avaliacao_id, []).append(foto)
 
+    intencao_ids = [item.intencao_id for item in avaliacoes if getattr(item, "intencao_id", None)]
+    produtos_por_intencao = {}
+    if intencao_ids:
+        detalhes = await db.execute(
+            select(IntencaoCompra.id, Produto.id, Produto.titulo, Loja.nome_loja)
+            .join(Produto, Produto.id == IntencaoCompra.produto_id)
+            .join(Loja, Loja.id == IntencaoCompra.loja_id)
+            .where(IntencaoCompra.id.in_(intencao_ids))
+        )
+        produtos_por_intencao = {
+            row[0]: (row[1], row[2], row[3]) for row in detalhes.all()
+        }
+
     return [
         ConsumerAvaliacaoOut(
             id=avaliacao.id,
             loja_id=avaliacao.loja_id,
+            intencao_id=getattr(avaliacao, "intencao_id", None),
+            produto_id=(produtos_por_intencao.get(getattr(avaliacao, "intencao_id", None)) or (None, None, None))[0],
+            produto_titulo=(produtos_por_intencao.get(getattr(avaliacao, "intencao_id", None)) or (None, None, None))[1],
+            loja_nome=(produtos_por_intencao.get(getattr(avaliacao, "intencao_id", None)) or (None, None, None))[2],
             nota=avaliacao.nota,
             comentario=avaliacao.comentario,
             foto_url=avaliacao.foto_url,
@@ -378,33 +399,17 @@ async def criar_avaliacao(
     db: AsyncSession = Depends(get_db),
 ):
     try:
-        loja_result = await db.execute(
-            select(Loja).where(Loja.id == payload.loja_id)
-        )
-    except SQLAlchemyError:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Não foi possível consultar a loja",
-        )
-
-    if loja_result.scalar_one_or_none() is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Loja não encontrada",
-        )
-
-    try:
-        intencao, ja_avaliou = await _obter_elegibilidade(db, profile.id, payload.loja_id)
+        intencao, ja_avaliou = await _obter_elegibilidade(db, profile.id, intencao_id=payload.intencao_id)
     except SQLAlchemyError:
         raise HTTPException(status_code=500, detail="Não foi possível validar a compra")
     if ja_avaliou:
-        raise HTTPException(status_code=409, detail="Você já avaliou esta loja")
+        raise HTTPException(status_code=409, detail="Você já avaliou esta compra")
     if intencao is None:
         raise HTTPException(status_code=403, detail="É necessária uma compra validada para avaliar esta loja")
 
     avaliacao = Avaliacao(
         id=uuid.uuid4(),
-        loja_id=payload.loja_id,
+        loja_id=intencao.loja_id,
         usuario_id=profile.id,
         intencao_id=intencao.id,
         nota=payload.nota,
@@ -418,7 +423,7 @@ async def criar_avaliacao(
         await db.commit()
     except IntegrityError:
         await db.rollback()
-        raise HTTPException(status_code=409, detail="Você já avaliou esta loja")
+        raise HTTPException(status_code=409, detail="Você já avaliou esta compra")
     except SQLAlchemyError:
         await db.rollback()
         raise HTTPException(
@@ -435,7 +440,7 @@ async def criar_avaliacao(
     status_code=status.HTTP_201_CREATED,
 )
 async def criar_avaliacao_com_fotos(
-    loja_id: uuid.UUID = Form(...),
+    intencao_id: uuid.UUID = Form(...),
     nota: int = Form(..., ge=1, le=5),
     comentario: str | None = Form(None),
     arquivos: list[UploadFile] = File(default=[]),
@@ -445,12 +450,9 @@ async def criar_avaliacao_com_fotos(
 ):
     if len(arquivos) > MAX_PHOTOS_PER_REVIEW:
         raise HTTPException(status_code=422, detail="Cada avaliação pode ter no máximo 3 fotos")
-    loja = (await db.execute(select(Loja).where(Loja.id == loja_id))).scalar_one_or_none()
-    if loja is None:
-        raise HTTPException(status_code=404, detail="Loja não encontrada")
-    intencao, ja_avaliou = await _obter_elegibilidade(db, profile.id, loja_id)
+    intencao, ja_avaliou = await _obter_elegibilidade(db, profile.id, intencao_id=intencao_id)
     if ja_avaliou:
-        raise HTTPException(status_code=409, detail="Você já avaliou esta loja")
+        raise HTTPException(status_code=409, detail="Você já avaliou esta compra")
     if intencao is None:
         raise HTTPException(status_code=403, detail="É necessária uma compra validada para avaliar esta loja")
 
@@ -466,7 +468,7 @@ async def criar_avaliacao_com_fotos(
             uploaded.append(object_path)
             fotos.append(AvaliacaoFoto(id=foto_id, avaliacao_id=avaliacao_id, url=url, criado_em=datetime.now(UTC)))
         avaliacao = Avaliacao(
-            id=avaliacao_id, loja_id=loja_id, usuario_id=profile.id,
+            id=avaliacao_id, loja_id=intencao.loja_id, usuario_id=profile.id,
             intencao_id=intencao.id, nota=nota, comentario=comentario,
             foto_url="", criado_em=datetime.now(UTC),
         )
@@ -481,7 +483,7 @@ async def criar_avaliacao_com_fotos(
                 await storage.remove(path)
             except ReviewStorageError:
                 logger.exception("Falha ao compensar upload: %s", path)
-        raise HTTPException(status_code=409, detail="Você já avaliou esta loja")
+        raise HTTPException(status_code=409, detail="Você já avaliou esta compra")
     except (ReviewStorageError, SQLAlchemyError) as error:
         await db.rollback()
         for path in uploaded:

@@ -138,6 +138,7 @@ class ConsumerIntencaoListaOut(BaseModel):
     criado_em: datetime
     decidido_em: datetime | None
     contestacao: ConsumerIntencaoContestacaoResumoOut | None
+    avaliacao_id: uuid.UUID | None = None
 
 
 class ConsumerContestacaoEvidenciaOut(BaseModel):
@@ -346,7 +347,7 @@ class AvaliacaoOut(BaseModel):
 class ConsumerAvaliacaoCreate(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    loja_id: uuid.UUID
+    intencao_id: uuid.UUID
     nota: int = Field(strict=True, ge=1, le=5)
     comentario: str | None = None
 
@@ -354,6 +355,11 @@ class ConsumerAvaliacaoCreate(BaseModel):
 class ConsumerAvaliacaoElegibilidadeOut(BaseModel):
     elegivel: bool
     ja_avaliou: bool
+    intencao_id: uuid.UUID | None = None
+    produto_id: uuid.UUID | None = None
+    produto_titulo: str | None = None
+    loja_id: uuid.UUID | None = None
+    loja_nome: str | None = None
 
 
 class ConsumerAvaliacaoUpdate(BaseModel):
@@ -376,6 +382,10 @@ class ConsumerAvaliacaoOut(BaseModel):
 
     id: uuid.UUID
     loja_id: uuid.UUID
+    intencao_id: uuid.UUID | None = None
+    produto_id: uuid.UUID | None = None
+    produto_titulo: str | None = None
+    loja_nome: str | None = None
     nota: int
     comentario: str | None
     foto_url: str

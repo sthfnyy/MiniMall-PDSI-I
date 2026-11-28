@@ -15,6 +15,7 @@ MIGRATION_PATH = (
 ELIGIBILITY_MIGRATION_PATH = (
     PROJECT_ROOT / "backend" / "database" / "migrations" / "050_elegibilidade_avaliacoes.sql"
 )
+INTENT_MIGRATION_PATH = PROJECT_ROOT / "backend" / "database" / "migrations" / "051_avaliacao_unica_por_intencao.sql"
 CONTROLLER_PATH = (
     PROJECT_ROOT / "backend" / "controllers" / "consumer_avaliacoes.py"
 )
@@ -32,6 +33,7 @@ class AvaliacaoPontosDatabaseContractTestCase(unittest.TestCase):
         cls.eligibility_migration = normalize_sql(
             ELIGIBILITY_MIGRATION_PATH.read_text(encoding="utf-8")
         )
+        cls.intent_migration = normalize_sql(INTENT_MIGRATION_PATH.read_text(encoding="utf-8"))
         cls.controller = CONTROLLER_PATH.read_text(encoding="utf-8").lower()
 
     def test_avaliacao_valida_aciona_credito_automaticamente(self):
@@ -100,6 +102,12 @@ class AvaliacaoPontosDatabaseContractTestCase(unittest.TestCase):
         self.assertIn("avaliacao_tem_compra_elegivel", self.eligibility_migration)
         self.assertIn("trg_proteger_elegibilidade_avaliacao", self.eligibility_migration)
         self.assertIn("uq_avaliacoes_usuario_loja", self.eligibility_migration)
+
+    def test_nova_regra_e_unica_por_intencao_e_pontos_por_compra(self):
+        self.assertIn("drop index if exists public.uq_avaliacoes_usuario_loja", self.intent_migration)
+        self.assertIn("uq_avaliacoes_intencao", self.intent_migration)
+        self.assertIn("where intencao_id is not null", self.intent_migration)
+        self.assertIn("avaliacao:intencao:", self.intent_migration)
 
 
 if __name__ == "__main__":

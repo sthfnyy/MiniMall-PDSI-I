@@ -1,14 +1,16 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ImagePlus, Star, X } from "lucide-react";
 import { Field } from "../../components/ui";
-import { getConsumerReviewEligibility, MAX_REVIEW_PHOTOS, validateConsumerReviewPhoto } from "../../services/reviews";
+import { MAX_REVIEW_PHOTOS, validateConsumerReviewPhoto } from "../../services/reviews";
+import { fetchConsumerPurchaseIntents } from "../../services/consumerPurchaseIntents";
 
-export default function ReviewForm({ store, onPublish, onCancel, useRealApi = false }) {
+export default function ReviewForm({ intencaoId, onPublish, onCancel, useRealApi = false }) {
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [photos, setPhotos] = useState([]);
+  const [intent, setIntent] = useState(null);
   const [eligibility, setEligibility] = useState(useRealApi ? null : { elegivel: true });
   const inputRef = useRef(null);
   const photosRef = useRef([]);
@@ -16,11 +18,17 @@ export default function ReviewForm({ store, onPublish, onCancel, useRealApi = fa
   useEffect(() => {
     if (!useRealApi) return undefined;
     let active = true;
-    getConsumerReviewEligibility(store.id)
-      .then((value) => active && setEligibility(value))
+    fetchConsumerPurchaseIntents()
+      .then((items) => {
+        const selected = items.find((item) => item.id === intencaoId);
+        if (!active) return;
+        setIntent(selected || null);
+        const eligibleStatus = selected?.status === "compra_confirmada" || (selected?.status === "compra_nao_reconhecida" && selected?.contestacao?.status === "aprovada");
+        setEligibility({ elegivel: Boolean(selected && eligibleStatus && !selected.avaliacao_id), ja_avaliou: Boolean(selected?.avaliacao_id) });
+      })
       .catch((requestError) => active && setError(requestError.message))
     return () => { active = false; };
-  }, [store.id, useRealApi]);
+  }, [intencaoId, useRealApi]);
 
   useEffect(() => { photosRef.current = photos; }, [photos]);
   useEffect(() => () => photosRef.current.forEach((item) => URL.revokeObjectURL(item.preview)), []);
@@ -51,7 +59,7 @@ export default function ReviewForm({ store, onPublish, onCancel, useRealApi = fa
 
     try {
       if (!eligibility?.elegivel) throw new Error(eligibility?.ja_avaliou ? "Você já avaliou esta loja." : "É necessária uma compra validada para avaliar esta loja.");
-      await onPublish({ rating, comment, photos: photos.map((item) => item.file) });
+      await onPublish({ rating, comment, photos: photos.map((item) => item.file), store: intent?.loja });
     } catch (publicationError) {
       setError(publicationError.message);
     } finally {
@@ -68,13 +76,15 @@ export default function ReviewForm({ store, onPublish, onCancel, useRealApi = fa
       <div className="page-title">
         <span className="eyebrow muted">MINHA CONTA</span>
         <h1>Avaliar loja</h1>
-        <p>Compartilhe como foi sua experiência na {store.name}.</p>
+        <p>Compartilhe como foi sua experiência nesta compra.</p>
       </div>
 
       <form className="review-form panel" onSubmit={handleSubmit}>
         <div className="review-form-store">
           <span className="eyebrow muted">LOJA</span>
-          <h2>{store.name}</h2>
+          <h2>{intent?.loja?.nome || "Carregando loja..."}</h2>
+          {intent?.produto?.titulo && <p>Produto: {intent.produto.titulo}</p>}
+          {intent?.codigo && <small>Compra {intent.codigo}</small>}
         </div>
 
         <fieldset className="review-rating-field">

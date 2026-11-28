@@ -351,9 +351,9 @@ export default function App() {
     (s) => route === `loja/${s.id}`,
   );
 
-  const reviewStore = approved.find(
-    (s) => route === `consumidor/avaliar/${s.id}`,
-  );
+  const reviewIntentId = route.startsWith("consumidor/avaliar-compra/")
+    ? route.split("/")[2]
+    : null;
 
   const onProduct = (p) =>
     go(`produto/${p.id}`);
@@ -741,8 +741,8 @@ export default function App() {
             onStore={onStore}
             go={go}
             user={currentUser}
-            onReview={(selectedStore) =>
-              go(`consumidor/avaliar/${selectedStore.id}`)
+            onReview={(eligibility) =>
+              go(`consumidor/avaliar-compra/${eligibility.intencao_id}`)
             }
             isFavorite={isFavorite}
             onToggleFavorite={toggleFavorite}
@@ -970,22 +970,16 @@ export default function App() {
           ))}
 
         {/* CRIAÇÃO DE AVALIAÇÃO */}
-        {reviewStore &&
+        {reviewIntentId &&
           (currentUser?.role === "consumidor" ? (
             <ReviewForm
-              store={reviewStore}
+              intencaoId={reviewIntentId}
               useRealApi={Boolean(authSession?.access_token)}
-              onCancel={() => go(`loja/${reviewStore.id}`)}
+              onCancel={() => go("consumidor/intencoes-compra")}
               onPublish={async (values) => {
                 if (authSession?.access_token) {
-                  if (!isBackendStoreId(reviewStore.id)) {
-                    throw new Error(
-                      "Esta loja ainda não está disponível para avaliações na API.",
-                    );
-                  }
-
                   await createConsumerReview({
-                    loja_id: reviewStore.id,
+                    intencao_id: reviewIntentId,
                     nota: Number(values.rating),
                     comentario: values.comment.trim(),
                     photos: values.photos,
@@ -999,11 +993,11 @@ export default function App() {
                 publishReview(nextData, {
                   ...values,
                   user: currentUser,
-                  store: reviewStore,
+                  store: values.store,
                 });
                 setData(nextData);
                 setToast("Avaliação publicada com sucesso.");
-                go(`loja/${reviewStore.id}`);
+                go("consumidor/intencoes-compra");
               }}
             />
           ) : (
@@ -1204,7 +1198,7 @@ export default function App() {
           !route.startsWith("lojista/produtos/editar/") &&
           !product &&
           !store &&
-          !reviewStore && (
+          !reviewIntentId && (
             <Empty
               title="Página não encontrada"
               text="O produto ou a loja não está disponível."

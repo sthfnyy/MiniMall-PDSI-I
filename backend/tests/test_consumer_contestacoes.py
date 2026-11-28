@@ -123,13 +123,14 @@ class ConsumerContestacoesTestCase(unittest.TestCase):
             status=StatusContestacaoCompra.aguardando_analise,
         )
         session = FakeSession([
-            FakeResult(rows=[(own_intent, "Produto", "Loja", contestation)]),
+            FakeResult(rows=[(own_intent, "Produto", "Loja", contestation, None)]),
         ])
         self.authenticate(consumer, session)
         response = self.client.get("/consumidor/intencoes-compra")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(len(response.json()), 1)
         self.assertEqual(response.json()[0]["contestacao"]["status"], "aguardando_analise")
+        self.assertIsNone(response.json()[0]["avaliacao_id"])
 
     def test_intencao_de_outro_consumidor_retorna_404(self):
         consumer = profile()

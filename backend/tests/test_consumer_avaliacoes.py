@@ -175,14 +175,13 @@ class ConsumerAvaliacoesTestCase(unittest.TestCase):
     def publicar(self, nota=4, **campos):
         profile = criar_profile()
         loja_id = uuid.uuid4()
-        intencao = SimpleNamespace(id=uuid.uuid4())
+        intencao = SimpleNamespace(id=uuid.uuid4(), loja_id=loja_id)
         session = FakeSession([
-            FakeResult(scalar=SimpleNamespace(id=loja_id)),
             FakeResult(scalar=intencao),
             FakeResult(scalar=None),
         ])
         self.autenticar(profile, session)
-        payload = {"loja_id": str(loja_id), "nota": nota, "comentario": "Ótima"}
+        payload = {"intencao_id": str(intencao.id), "nota": nota, "comentario": "Ótima"}
         payload.update(campos)
         response = self.client.post("/consumidor/avaliacoes", json=payload)
         return response, profile, session, loja_id
@@ -205,14 +204,13 @@ class ConsumerAvaliacoesTestCase(unittest.TestCase):
     def test_post_sem_intencao_e_estados_nao_elegiveis_retorna_403(self):
         for situacao in ("sem intenção", "contato_realizado", "compra não reconhecida", "contestação aguardando", "contestação reprovada"):
             with self.subTest(situacao=situacao):
-                loja_id = uuid.uuid4()
+                intencao_id = uuid.uuid4()
                 session = FakeSession([
-                    FakeResult(scalar=SimpleNamespace(id=loja_id)),
                     FakeResult(scalar=None),
                     FakeResult(scalar=None),
                 ])
                 self.autenticar(session=session)
-                response = self.client.post("/consumidor/avaliacoes", json={"loja_id": str(loja_id), "nota": 4})
+                response = self.client.post("/consumidor/avaliacoes", json={"intencao_id": str(intencao_id), "nota": 4})
                 self.assertEqual(response.status_code, 403)
                 self.assertEqual(session.added, [])
 
@@ -223,18 +221,17 @@ class ConsumerAvaliacoesTestCase(unittest.TestCase):
         self.assertTrue({"compra_confirmada", "compra_nao_reconhecida", "aprovada"}.issubset(values))
 
     def test_post_avaliacao_duplicada_retorna_409(self):
-        loja_id = uuid.uuid4()
+        intencao_id = uuid.uuid4()
         session = FakeSession([
-            FakeResult(scalar=SimpleNamespace(id=loja_id)),
-            FakeResult(scalar=SimpleNamespace(id=uuid.uuid4())),
+            FakeResult(scalar=None),
             FakeResult(scalar=uuid.uuid4()),
         ])
         self.autenticar(session=session)
-        response = self.client.post("/consumidor/avaliacoes", json={"loja_id": str(loja_id), "nota": 4})
+        response = self.client.post("/consumidor/avaliacoes", json={"intencao_id": str(intencao_id), "nota": 4})
         self.assertEqual(response.status_code, 409)
 
     def test_post_rejeita_status_e_intencao_forjados(self):
-        for campo in ("status", "intencao_id"):
+        for campo in ("status", "loja_id", "usuario_id"):
             response, _, _, _ = self.publicar(**{campo: str(uuid.uuid4())})
             self.assertEqual(response.status_code, 422)
 
@@ -258,17 +255,17 @@ class ConsumerAvaliacoesTestCase(unittest.TestCase):
         self.assertEqual(response.status_code, 422)
         self.assertEqual(session.statements, [])
 
-    def test_post_loja_inexistente_retorna_404(self):
-        loja_id = uuid.uuid4()
-        session = FakeSession([FakeResult(scalar=None)])
+    def test_post_intencao_inexistente_retorna_403(self):
+        intencao_id = uuid.uuid4()
+        session = FakeSession([FakeResult(scalar=None), FakeResult(scalar=None)])
         self.autenticar(session=session)
 
         response = self.client.post(
             "/consumidor/avaliacoes",
-            json={"loja_id": str(loja_id), "nota": 4},
+            json={"intencao_id": str(intencao_id), "nota": 4},
         )
 
-        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.status_code, 403)
         self.assertEqual(session.added, [])
 
     def test_post_rejeita_campo_extra(self):
@@ -416,10 +413,10 @@ class ConsumerAvaliacoesTestCase(unittest.TestCase):
 
     def test_post_falha_de_persistencia_executa_rollback(self):
         loja_id = uuid.uuid4()
+        intencao_id = uuid.uuid4()
         session = FakeSession(
             [
-                FakeResult(scalar=SimpleNamespace(id=loja_id)),
-                FakeResult(scalar=SimpleNamespace(id=uuid.uuid4())),
+                FakeResult(scalar=SimpleNamespace(id=intencao_id, loja_id=loja_id)),
                 FakeResult(scalar=None),
             ],
             fail_commit=SQLAlchemyError("falha"),
@@ -428,7 +425,7 @@ class ConsumerAvaliacoesTestCase(unittest.TestCase):
 
         response = self.client.post(
             "/consumidor/avaliacoes",
-            json={"loja_id": str(loja_id), "nota": 4},
+            json={"intencao_id": str(intencao_id), "nota": 4},
         )
 
         self.assertEqual(response.status_code, 500)

@@ -125,7 +125,7 @@ export async function listStoreReviews(storeId, request = apiRequest) {
 export async function createConsumerReview(values, request = apiRequest) {
   if (values.photos?.length) {
     const body = new FormData();
-    body.append("loja_id", values.loja_id);
+    body.append("intencao_id", values.intencao_id);
     body.append("nota", values.nota);
     body.append("comentario", values.comentario || "");
     values.photos.forEach((photo) => body.append("arquivos", photo));
@@ -134,7 +134,7 @@ export async function createConsumerReview(values, request = apiRequest) {
   return request("/consumidor/avaliacoes", {
     method: "POST",
     body: JSON.stringify({
-      loja_id: values.loja_id,
+      intencao_id: values.intencao_id,
       nota: values.nota,
       comentario: values.comentario,
     }),

@@ -172,15 +172,15 @@ class ConsumerAvaliacaoFotosTestCase(unittest.TestCase):
     def test_criacao_atomica_com_foto(self):
         current_profile = profile()
         loja_id = uuid.uuid4()
+        intencao_id = uuid.uuid4()
         session = FakeSession([
-            FakeResult(scalar=SimpleNamespace(id=loja_id)),
-            FakeResult(scalar=SimpleNamespace(id=uuid.uuid4())),
+            FakeResult(scalar=SimpleNamespace(id=intencao_id, loja_id=loja_id)),
             FakeResult(scalar=None),
         ])
         _, _, storage = self.autenticar(current_profile, session)
         response = self.client.post(
             "/consumidor/avaliacoes/com-fotos",
-            data={"loja_id": str(loja_id), "nota": "5", "comentario": "Ótima"},
+            data={"intencao_id": str(intencao_id), "nota": "5", "comentario": "Ótima"},
             files=[("arquivos", ("foto.jpg", JPEG, "image/jpeg"))],
         )
         self.assertEqual(response.status_code, 201)
@@ -193,7 +193,7 @@ class ConsumerAvaliacaoFotosTestCase(unittest.TestCase):
         files = [("arquivos", (f"foto-{index}.jpg", JPEG, "image/jpeg")) for index in range(4)]
         response = self.client.post(
             "/consumidor/avaliacoes/com-fotos",
-            data={"loja_id": str(uuid.uuid4()), "nota": "5"},
+            data={"intencao_id": str(uuid.uuid4()), "nota": "5"},
             files=files,
         )
         self.assertEqual(response.status_code, 422)

@@ -262,6 +262,8 @@ export default function ConsumerReviews({ user, data, go, useRealApi = false }) 
                         <strong>{storeName}</strong>
                       )}
                       <small>{formatReviewDate(review.date || review.criado_em)}</small>
+                      {review.produto_titulo && <small>Produto: {review.produto_titulo}</small>}
+                      {!review.intencao_id && useRealApi && <small>Avaliação anterior ao vínculo com compras</small>}
                     </div>
                   </div>
                   <span

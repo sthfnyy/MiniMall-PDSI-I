@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { AlertTriangle, FileImage, RefreshCw, Scale, X } from "lucide-react";
+import { AlertTriangle, CheckCircle, FileImage, RefreshCw, Scale, Star, X } from "lucide-react";
 
 import { Empty, Modal } from "../../components/ui";
 import {
@@ -126,6 +126,7 @@ export default function PurchaseIntents({
         <div className="review-list">
           {intents.map((intent) => {
             const canContest = intent.status === "compra_nao_reconhecida" && !intent.contestacao;
+            const eligible = intent.status === "compra_confirmada" || (intent.status === "compra_nao_reconhecida" && intent.contestacao?.status === "aprovada");
             return (
               <article className="panel review" key={intent.id}>
                 <div className="review-top">
@@ -150,6 +151,13 @@ export default function PurchaseIntents({
                     <button className="secondary" type="button" onClick={() => openContestation(intent)}>
                       <Scale size={16} /> Contestar compra
                     </button>
+                  </div>
+                ) : null}
+                {intent.avaliacao_id ? (
+                  <div className="consumer-form-actions"><span className="status-badge approved"><CheckCircle size={15} /> Avaliação publicada</span></div>
+                ) : eligible ? (
+                  <div className="consumer-form-actions">
+                    <button className="primary" type="button" onClick={() => go?.(`consumidor/avaliar-compra/${intent.id}`)}><Star size={16} /> Avaliar compra</button>
                   </div>
                 ) : null}
               </article>

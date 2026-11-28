@@ -76,11 +76,11 @@ test("página da loja recebe o modo de API real do catálogo", () => {
   assert.match(storePage, /useRealApi=\{useRealCatalog\}/);
 });
 
-test("página e formulário consultam elegibilidade no backend", () => {
+test("página e formulário consultam compras elegíveis no backend", () => {
   const storeSource = readFileSync(new URL("../views/StorePage.jsx", import.meta.url), "utf8");
   const formSource = readFileSync(new URL("../views/consumer/ReviewForm.jsx", import.meta.url), "utf8");
   assert.match(storeSource, /getConsumerReviewEligibility/);
-  assert.match(formSource, /getConsumerReviewEligibility/);
+  assert.match(formSource, /fetchConsumerPurchaseIntents/);
   assert.match(formSource, /preview/);
   assert.match(formSource, /removePhoto/);
 });
@@ -1158,7 +1158,7 @@ test("API cria avaliação sem enviar usuário ou pontuação no payload", async
 
   await createConsumerReview(
     {
-      loja_id: "55c27b92-8108-4fb2-9ad0-28fc2441548c",
+      intencao_id: "65c27b92-8108-4fb2-9ad0-28fc2441548c",
       nota: 5,
       comentario: "Ótimo atendimento",
       usuario_id: "outro-usuario",
@@ -1171,7 +1171,7 @@ test("API cria avaliação sem enviar usuário ou pontuação no payload", async
   assert.equal(calls[0][0], "/consumidor/avaliacoes");
   assert.equal(calls[0][1].method, "POST");
   assert.deepEqual(JSON.parse(calls[0][1].body), {
-    loja_id: "55c27b92-8108-4fb2-9ad0-28fc2441548c",
+    intencao_id: "65c27b92-8108-4fb2-9ad0-28fc2441548c",
     nota: 5,
     comentario: "Ótimo atendimento",
   });
@@ -1183,7 +1183,7 @@ test("API cria avaliação com até 3 fotos no mesmo FormData", async () => {
   Object.defineProperty(photos[0], "name", { value: "a.jpg" });
   Object.defineProperty(photos[1], "name", { value: "b.png" });
   await createConsumerReview(
-    { loja_id: "loja", nota: 5, comentario: "Ótima", photos },
+    { intencao_id: "intencao", nota: 5, comentario: "Ótima", photos },
     async (...args) => { calls.push(args); return { id: "review" }; },
   );
   assert.equal(calls[0][0], "/consumidor/avaliacoes/com-fotos");
