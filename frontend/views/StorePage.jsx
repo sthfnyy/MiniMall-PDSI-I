@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { MapPin, Clock, Navigation, Star, ArrowUpRight } from "lucide-react";
 import ProductCard from "../components/ProductCard";
 import { rating } from "../services/catalog";
-import { getStoreReviews, listStoreReviews } from "../services/reviews";
+import { getConsumerReviewEligibility, getStoreReviews, listStoreReviews } from "../services/reviews";
 import StoreIdentity, { storeIdentity } from "../components/StoreIdentity";
 export default function StorePage({
   store: s,
@@ -22,6 +22,7 @@ export default function StorePage({
   const [reviews, setReviews] = useState(() => getStoreReviews(data.reviews, s.id));
   const [reviewsLoading, setReviewsLoading] = useState(useRealApi);
   const [reviewsError, setReviewsError] = useState("");
+  const [eligibility, setEligibility] = useState(useRealApi ? null : { elegivel: true, ja_avaliou: false });
 
   useEffect(() => {
     let active = true;
@@ -48,6 +49,19 @@ export default function StorePage({
 
     return () => { active = false; };
   }, [useRealApi, s.id, data.reviews, fetchReviewsFn]);
+
+  useEffect(() => {
+    let active = true;
+    if (!useRealApi || user?.role !== "consumidor") {
+      setEligibility({ elegivel: user?.role === "consumidor", ja_avaliou: false });
+      return () => { active = false; };
+    }
+    setEligibility(null);
+    getConsumerReviewEligibility(s.id)
+      .then((value) => active && setEligibility(value))
+      .catch(() => active && setEligibility({ elegivel: false, ja_avaliou: false }));
+    return () => { active = false; };
+  }, [s.id, useRealApi, user?.role]);
 
   const averageRating = reviews.length
     ? (reviews.reduce((total, review) => total + Number(review.rating || 0), 0) / reviews.length).toFixed(1)
@@ -131,12 +145,14 @@ export default function StorePage({
       <section className="review-section">
         <div className="section-heading">
           <h2>Avaliações</h2>
-          {user?.role === "consumidor" && (
+          {user?.role === "consumidor" && eligibility === null && <span>Verificando elegibilidade...</span>}
+          {user?.role === "consumidor" && eligibility?.elegivel && (
             <button className="primary" type="button" onClick={() => onReview(s)}>
               <Star size={17} />
               Avaliar esta loja
             </button>
           )}
+          {user?.role === "consumidor" && eligibility?.ja_avaliou && <span>Você já avaliou esta loja</span>}
         </div>
         {reviewsLoading ? (
           <p className="section-space">Carregando avaliações...</p>

@@ -1,12 +1,47 @@
-import React, { useState } from "react";
-import { Star } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { ImagePlus, Star, X } from "lucide-react";
 import { Field } from "../../components/ui";
+import { getConsumerReviewEligibility, MAX_REVIEW_PHOTOS, validateConsumerReviewPhoto } from "../../services/reviews";
 
-export default function ReviewForm({ store, onPublish, onCancel }) {
+export default function ReviewForm({ store, onPublish, onCancel, useRealApi = false }) {
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [photos, setPhotos] = useState([]);
+  const [eligibility, setEligibility] = useState(useRealApi ? null : { elegivel: true });
+  const inputRef = useRef(null);
+  const photosRef = useRef([]);
+
+  useEffect(() => {
+    if (!useRealApi) return undefined;
+    let active = true;
+    getConsumerReviewEligibility(store.id)
+      .then((value) => active && setEligibility(value))
+      .catch((requestError) => active && setError(requestError.message))
+    return () => { active = false; };
+  }, [store.id, useRealApi]);
+
+  useEffect(() => { photosRef.current = photos; }, [photos]);
+  useEffect(() => () => photosRef.current.forEach((item) => URL.revokeObjectURL(item.preview)), []);
+
+  function addPhotos(files) {
+    try {
+      const selected = Array.from(files || []);
+      if (photos.length + selected.length > MAX_REVIEW_PHOTOS) throw new Error("Cada avaliação pode ter no máximo 3 fotos.");
+      selected.forEach((file, index) => validateConsumerReviewPhoto(file, photos.length + index));
+      setPhotos((current) => [...current, ...selected.map((file) => ({ file, preview: URL.createObjectURL(file) }))]);
+      setError("");
+    } catch (photoError) { setError(photoError.message); }
+    if (inputRef.current) inputRef.current.value = "";
+  }
+
+  function removePhoto(index) {
+    setPhotos((current) => current.filter((item, itemIndex) => {
+      if (itemIndex === index) URL.revokeObjectURL(item.preview);
+      return itemIndex !== index;
+    }));
+  }
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -15,7 +50,8 @@ export default function ReviewForm({ store, onPublish, onCancel }) {
     setSubmitting(true);
 
     try {
-      await onPublish({ rating, comment });
+      if (!eligibility?.elegivel) throw new Error(eligibility?.ja_avaliou ? "Você já avaliou esta loja." : "É necessária uma compra validada para avaliar esta loja.");
+      await onPublish({ rating, comment, photos: photos.map((item) => item.file) });
     } catch (publicationError) {
       setError(publicationError.message);
     } finally {
@@ -71,13 +107,32 @@ export default function ReviewForm({ store, onPublish, onCancel }) {
           />
         </Field>
 
+        <div className="review-photo-picker">
+          <strong>Fotos da avaliação</strong>
+          <p>Adicione até 3 fotos. JPG, PNG ou WebP · até 5 MB por arquivo.</p>
+          <input ref={inputRef} id="review-photos" className="visually-hidden" type="file" multiple accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" onChange={(event) => addPhotos(event.target.files)} />
+          {photos.length < MAX_REVIEW_PHOTOS && (
+            <label className="review-photo-add" htmlFor="review-photos"><ImagePlus size={22} /> Adicionar foto</label>
+          )}
+          <small>Fotos adicionadas: {photos.length} de {MAX_REVIEW_PHOTOS}</small>
+          <div className="review-photo-previews">
+            {photos.map((item, index) => (
+              <div className="review-photo-preview" key={`${item.file.name}-${index}`}>
+                <img src={item.preview} alt={`Prévia de ${item.file.name}`} />
+                <span title={item.file.name}>{item.file.name}</span>
+                <button type="button" aria-label={`Remover ${item.file.name}`} onClick={() => removePhoto(index)}><X size={16} /></button>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {error && <p className="error" role="alert">{error}</p>}
 
         <div className="review-form-actions">
           <button className="outline" type="button" onClick={onCancel} disabled={submitting}>
             Cancelar
           </button>
-          <button className="primary" type="submit" disabled={submitting}>
+          <button className="primary" type="submit" disabled={submitting || eligibility === null || !eligibility?.elegivel}>
             {submitting ? "Publicando..." : "Publicar avaliação"}
           </button>
         </div>

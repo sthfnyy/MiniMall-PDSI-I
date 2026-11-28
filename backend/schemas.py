@@ -351,6 +351,11 @@ class ConsumerAvaliacaoCreate(BaseModel):
     comentario: str | None = None
 
 
+class ConsumerAvaliacaoElegibilidadeOut(BaseModel):
+    elegivel: bool
+    ja_avaliou: bool
+
+
 class ConsumerAvaliacaoUpdate(BaseModel):
     model_config = ConfigDict(extra="forbid")
 

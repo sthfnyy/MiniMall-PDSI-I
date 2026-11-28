@@ -3,16 +3,20 @@ import uuid
 from datetime import UTC, datetime
 from pathlib import Path
 
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
-from sqlalchemy import func, select
-from sqlalchemy.exc import SQLAlchemyError
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
+from sqlalchemy import and_, func, or_, select
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..auth import require_consumer
 from ..config.database import get_db
-from ..models import Avaliacao, AvaliacaoFoto, Loja, Profile, StatusLoja
+from ..models import (
+    Avaliacao, AvaliacaoFoto, ContestacaoCompra, IntencaoCompra, Loja, Profile,
+    StatusContestacaoCompra, StatusIntencaoCompra, StatusLoja,
+)
 from ..schemas import (
     ConsumerAvaliacaoCreate,
+    ConsumerAvaliacaoElegibilidadeOut,
     ConsumerAvaliacaoFotoOut,
     ConsumerAvaliacaoOut,
     ConsumerAvaliacaoUpdate,
@@ -39,6 +43,58 @@ router = APIRouter(
     prefix="/consumidor/avaliacoes",
     tags=["consumidor - avaliações"],
 )
+
+
+def _intencao_elegivel_query(profile_id: uuid.UUID, loja_id: uuid.UUID):
+    return (
+        select(IntencaoCompra)
+        .outerjoin(
+            ContestacaoCompra,
+            ContestacaoCompra.intencao_id == IntencaoCompra.id,
+        )
+        .where(
+            IntencaoCompra.consumidor_id == profile_id,
+            IntencaoCompra.loja_id == loja_id,
+            or_(
+                IntencaoCompra.status == StatusIntencaoCompra.compra_confirmada,
+                and_(
+                    IntencaoCompra.status == StatusIntencaoCompra.compra_nao_reconhecida,
+                    ContestacaoCompra.status == StatusContestacaoCompra.aprovada,
+                ),
+            ),
+        )
+        .order_by(IntencaoCompra.criado_em.desc())
+        .limit(1)
+    )
+
+
+async def _obter_elegibilidade(db, profile_id, loja_id):
+    intencao = (await db.execute(_intencao_elegivel_query(profile_id, loja_id))).scalar_one_or_none()
+    avaliacao = (
+        await db.execute(
+            select(Avaliacao.id).where(
+                Avaliacao.usuario_id == profile_id,
+                Avaliacao.loja_id == loja_id,
+            )
+        )
+    ).scalar_one_or_none()
+    return intencao, avaliacao is not None
+
+
+@router.get(
+    "/elegibilidade/{loja_id}",
+    response_model=ConsumerAvaliacaoElegibilidadeOut,
+)
+async def consultar_elegibilidade(
+    loja_id: uuid.UUID,
+    profile: Profile = Depends(require_consumer),
+    db: AsyncSession = Depends(get_db),
+):
+    try:
+        intencao, ja_avaliou = await _obter_elegibilidade(db, profile.id, loja_id)
+    except SQLAlchemyError:
+        raise HTTPException(status_code=500, detail="Não foi possível consultar a elegibilidade")
+    return {"elegivel": intencao is not None and not ja_avaliou, "ja_avaliou": ja_avaliou}
 
 
 @router.get("/loja/{loja_id}", response_model=list[LojistaAvaliacaoOut])
@@ -337,10 +393,20 @@ async def criar_avaliacao(
             detail="Loja não encontrada",
         )
 
+    try:
+        intencao, ja_avaliou = await _obter_elegibilidade(db, profile.id, payload.loja_id)
+    except SQLAlchemyError:
+        raise HTTPException(status_code=500, detail="Não foi possível validar a compra")
+    if ja_avaliou:
+        raise HTTPException(status_code=409, detail="Você já avaliou esta loja")
+    if intencao is None:
+        raise HTTPException(status_code=403, detail="É necessária uma compra validada para avaliar esta loja")
+
     avaliacao = Avaliacao(
         id=uuid.uuid4(),
         loja_id=payload.loja_id,
         usuario_id=profile.id,
+        intencao_id=intencao.id,
         nota=payload.nota,
         comentario=payload.comentario,
         foto_url="",
@@ -350,6 +416,9 @@ async def criar_avaliacao(
 
     try:
         await db.commit()
+    except IntegrityError:
+        await db.rollback()
+        raise HTTPException(status_code=409, detail="Você já avaliou esta loja")
     except SQLAlchemyError:
         await db.rollback()
         raise HTTPException(
@@ -358,6 +427,76 @@ async def criar_avaliacao(
         )
 
     return avaliacao
+
+
+@router.post(
+    "/com-fotos",
+    response_model=ConsumerAvaliacaoOut,
+    status_code=status.HTTP_201_CREATED,
+)
+async def criar_avaliacao_com_fotos(
+    loja_id: uuid.UUID = Form(...),
+    nota: int = Form(..., ge=1, le=5),
+    comentario: str | None = Form(None),
+    arquivos: list[UploadFile] = File(default=[]),
+    profile: Profile = Depends(require_consumer),
+    db: AsyncSession = Depends(get_db),
+    storage: ReviewStorage = Depends(get_review_storage),
+):
+    if len(arquivos) > MAX_PHOTOS_PER_REVIEW:
+        raise HTTPException(status_code=422, detail="Cada avaliação pode ter no máximo 3 fotos")
+    loja = (await db.execute(select(Loja).where(Loja.id == loja_id))).scalar_one_or_none()
+    if loja is None:
+        raise HTTPException(status_code=404, detail="Loja não encontrada")
+    intencao, ja_avaliou = await _obter_elegibilidade(db, profile.id, loja_id)
+    if ja_avaliou:
+        raise HTTPException(status_code=409, detail="Você já avaliou esta loja")
+    if intencao is None:
+        raise HTTPException(status_code=403, detail="É necessária uma compra validada para avaliar esta loja")
+
+    validated = [await _validate_image(arquivo) for arquivo in arquivos]
+    avaliacao_id = uuid.uuid4()
+    uploaded: list[str] = []
+    fotos: list[AvaliacaoFoto] = []
+    try:
+        for content, content_type, extension in validated:
+            foto_id = uuid.uuid4()
+            object_path = f"{profile.id}/{avaliacao_id}/{foto_id}.{extension}"
+            url = await storage.upload(object_path, content, content_type)
+            uploaded.append(object_path)
+            fotos.append(AvaliacaoFoto(id=foto_id, avaliacao_id=avaliacao_id, url=url, criado_em=datetime.now(UTC)))
+        avaliacao = Avaliacao(
+            id=avaliacao_id, loja_id=loja_id, usuario_id=profile.id,
+            intencao_id=intencao.id, nota=nota, comentario=comentario,
+            foto_url="", criado_em=datetime.now(UTC),
+        )
+        db.add(avaliacao)
+        for foto in fotos:
+            db.add(foto)
+        await db.commit()
+    except IntegrityError:
+        await db.rollback()
+        for path in uploaded:
+            try:
+                await storage.remove(path)
+            except ReviewStorageError:
+                logger.exception("Falha ao compensar upload: %s", path)
+        raise HTTPException(status_code=409, detail="Você já avaliou esta loja")
+    except (ReviewStorageError, SQLAlchemyError) as error:
+        await db.rollback()
+        for path in uploaded:
+            try:
+                await storage.remove(path)
+            except ReviewStorageError:
+                logger.exception("Falha ao compensar upload: %s", path)
+        if isinstance(error, ReviewStorageError):
+            raise HTTPException(status_code=502, detail=str(error))
+        raise HTTPException(status_code=500, detail="Não foi possível publicar a avaliação")
+    return ConsumerAvaliacaoOut(
+        id=avaliacao.id, loja_id=avaliacao.loja_id, nota=avaliacao.nota,
+        comentario=avaliacao.comentario, foto_url=avaliacao.foto_url,
+        criado_em=avaliacao.criado_em, fotos=fotos,
+    )
 
 
 @router.patch("/{avaliacao_id}", response_model=ConsumerAvaliacaoOut)

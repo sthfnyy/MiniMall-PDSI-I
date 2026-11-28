@@ -974,6 +974,7 @@ export default function App() {
           (currentUser?.role === "consumidor" ? (
             <ReviewForm
               store={reviewStore}
+              useRealApi={Boolean(authSession?.access_token)}
               onCancel={() => go(`loja/${reviewStore.id}`)}
               onPublish={async (values) => {
                 if (authSession?.access_token) {
@@ -987,6 +988,7 @@ export default function App() {
                     loja_id: reviewStore.id,
                     nota: Number(values.rating),
                     comentario: values.comment.trim(),
+                    photos: values.photos,
                   });
                   setToast("Avaliação publicada com sucesso.");
                   go("consumidor/avaliacoes");

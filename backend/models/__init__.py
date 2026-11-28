@@ -286,6 +286,9 @@ class Avaliacao(Base):
         ForeignKey("auth.users.id", ondelete="CASCADE"),
         nullable=False,
     )
+    intencao_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("intencoes_compra.id", ondelete="RESTRICT")
+    )
     nota: Mapped[int] = mapped_column(
         SmallInteger,
         nullable=False,
