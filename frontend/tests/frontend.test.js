@@ -8,6 +8,7 @@ import {
   getConsumerCatalog,
   isRealCatalogId,
   loadCatalogForMode,
+  normalizeCatalogVariations,
   selectCatalogHighlights,
 } from "../services/catalogApi.js";
 import {
@@ -136,6 +137,45 @@ test("catálogo real preserva UUIDs e vínculo produto para loja", () => {
   assert.equal(catalog.stores[0].id, payload.lojas[0].id);
   assert.equal(catalog.products[0].id, payload.produtos[0].id);
   assert.equal(catalog.products[0].store, catalog.stores[0].id);
+});
+
+test("catálogo real converte tamanhos de roupas, calçados e tamanho único", () => {
+  assert.deepEqual(
+    normalizeCatalogVariations([
+      { tamanho: "P", ativo: true },
+      { tamanho: "M", ativo: true },
+      { tamanho: "G", ativo: true },
+      { tamanho: "GG", ativo: true },
+    ]),
+    ["P", "M", "G", "GG"],
+  );
+  assert.deepEqual(
+    normalizeCatalogVariations([
+      { tamanho: "37", ativo: true },
+      { tamanho: "38", ativo: true },
+      { tamanho: "39", ativo: true },
+      { tamanho: "40", ativo: true },
+      { tamanho: "41", ativo: false },
+    ]),
+    ["37", "38", "39", "40"],
+  );
+  assert.deepEqual(
+    normalizeCatalogVariations([{ tamanho: "Tamanho Único", ativo: true }]),
+    ["Tamanho Único"],
+  );
+  assert.deepEqual(normalizeCatalogVariations([]), []);
+});
+
+test("adaptador do catálogo entrega as variações existentes ao detalhe do produto", () => {
+  const payload = realCatalogPayload();
+  payload.produtos[0].variacoes = [
+    { id: "v1", tamanho: "P", ativo: true },
+    { id: "v2", tamanho: "M", ativo: true },
+  ];
+
+  const product = adaptConsumerCatalog(payload).products[0];
+
+  assert.deepEqual(product.variations, ["P", "M"]);
 });
 
 test("catálogo real trata resposta vazia", () => {

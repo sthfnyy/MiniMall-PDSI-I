@@ -30,6 +30,16 @@ function formatHours(hours) {
     .join(" · ");
 }
 
+export function normalizeCatalogVariations(variations = []) {
+  if (!Array.isArray(variations)) return [];
+
+  return variations
+    .filter((variation) => variation && variation.ativo !== false)
+    .map((variation) => variation.tamanho || variation.cor || variation.sku || "")
+    .map((value) => String(value).trim())
+    .filter(Boolean);
+}
+
 export function adaptConsumerCatalog(payload = {}) {
   const categories = (payload.categorias || []).map((category) => ({
     id: category.id,
@@ -62,7 +72,7 @@ export function adaptConsumerCatalog(payload = {}) {
       price: Number(product.preco_base),
       sale: 0,
       image: product.foto_principal_url || "",
-      variations: [],
+      variations: normalizeCatalogVariations(product.variacoes),
       active: product.ativo,
     })),
     categories: categories.map((category) => category.name),
