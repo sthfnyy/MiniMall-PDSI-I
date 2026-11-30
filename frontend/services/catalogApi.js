@@ -51,7 +51,8 @@ export function adaptConsumerCatalog(payload = {}) {
     stores: (payload.lojas || []).map((store) => ({
       id: store.id,
       name: store.nome_loja,
-      category: "",
+      categoryId: store.categoria_id || null,
+      category: store.categoria_nome || "",
       description: store.descricao || "",
       address: formatAddress(store),
       hours: formatHours(store.horario_funcionamento),

@@ -33,6 +33,7 @@ import ConsumerReviews from "./views/consumer/ConsumerReviews";
 import ConsumerPurchaseIntents from "./views/consumer/PurchaseIntents";
 import ReviewForm from "./views/consumer/ReviewForm";
 import StoreSettings from "./views/merchant/StoreSettings";
+import StoreDashboard from "./views/merchant/StoreDashboard";
 import ProductList from "./views/merchant/ProductList";
 import ProductForm from "./views/merchant/ProductForm";
 import StoreReviews from "./views/merchant/StoreReviews";
@@ -1049,6 +1050,27 @@ export default function App() {
             />
           ))}
 
+        {/* VISÃO GERAL / MÉTRICAS DO LOJISTA */}
+        {route === "lojista/painel" &&
+          (currentUser?.role === "lojista" ? (
+            <StoreDashboard
+              user={currentUser}
+              data={data}
+              go={go}
+              useRealApi={Boolean(authSession?.access_token)}
+            />
+          ) : (
+            <Empty
+              title="Acesso restrito"
+              text="Entre com uma conta de lojista para consultar as métricas da loja."
+              action={
+                <button className="primary" onClick={() => go("login")}>
+                  Entrar
+                </button>
+              }
+            />
+          ))}
+
         {/* PAINEL DO LOJISTA / CONFIGURAÇÃO DA LOJA */}
         {route === "lojista" &&
           (currentUser?.role === "lojista" ? (
@@ -1201,6 +1223,7 @@ export default function App() {
           "consumidor/avaliacoes",
           "consumidor/intencoes-compra",
           "lojista",
+          "lojista/painel",
           "lojista/produtos",
           "lojista/produtos/novo",
           "lojista/avaliacoes",

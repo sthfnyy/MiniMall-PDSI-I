@@ -9,7 +9,19 @@ export const storeIdentity = (id) =>
   })[id] || { name: "atelier", paper: "#eee2dc", ink: "#745044" };
 
 export default function StoreIdentity({ store, className = "" }) {
-  const identity = storeIdentity(store.id);
+  const identity = storeIdentity(store?.id);
+  const logoUrl = store?.logo_url || store?.logo || "";
+
+  if (logoUrl) {
+    return (
+      <span
+        className={`store-emblem store-emblem-logo identity-${identity.name} ${className}`}
+      >
+        <img src={logoUrl} alt={`Logo de ${store?.name || "loja"}`} />
+      </span>
+    );
+  }
+
   return (
     <span
       className={`store-emblem identity-${identity.name} ${className}`}

@@ -133,6 +133,12 @@ export function normalizeStoreFromApi(apiStore) {
     hours,
     instagram: apiStore.instagram || "",
     facebook: apiStore.facebook || "",
+    logo_url: apiStore.logo_url || null,
+    logo: apiStore.logo_url || "",
+    categoria_id: apiStore.categoria_id || null,
+    categoryId: apiStore.categoria_id || null,
+    categoria_nome: apiStore.categoria_nome || null,
+    category: apiStore.categoria_nome || apiStore.category || "",
     status: apiStore.status || "pendente",
     motivo_rejeicao: apiStore.motivo_rejeicao || null,
     initials: generateInitials(apiStore.nome_loja || apiStore.name || ""),
@@ -174,6 +180,7 @@ export async function createMerchantStore(values, request = apiRequest) {
     instagram: clean.instagram || null,
     facebook: values.facebook || null,
     logo_url: values.logo_url || null,
+    categoria_id: values.categoryId || values.categoria_id || null,
   };
 
   const response = await request("/lojista/loja", {
@@ -204,6 +211,9 @@ export async function updateMerchantStore(values, request = apiRequest) {
   if (values.endereco_cep !== undefined) payload.endereco_cep = values.endereco_cep || null;
   if (values.facebook !== undefined) payload.facebook = values.facebook || null;
   if (values.logo_url !== undefined) payload.logo_url = values.logo_url || null;
+  if (values.categoryId !== undefined || values.categoria_id !== undefined) {
+    payload.categoria_id = values.categoryId || values.categoria_id || null;
+  }
 
   const response = await request("/lojista/loja", {
     method: "PATCH",
@@ -216,6 +226,26 @@ export async function updateMerchantStore(values, request = apiRequest) {
 export async function requestStoreApproval(request = apiRequest) {
   const response = await request("/lojista/loja/solicitar-aprovacao", {
     method: "POST",
+  });
+
+  return normalizeStoreFromApi(response);
+}
+
+export async function uploadMerchantStoreLogo(file, request = apiRequest) {
+  const formData = new FormData();
+  formData.append("arquivo", file);
+
+  const response = await request("/lojista/loja/logo", {
+    method: "POST",
+    body: formData,
+  });
+
+  return normalizeStoreFromApi(response);
+}
+
+export async function deleteMerchantStoreLogo(request = apiRequest) {
+  const response = await request("/lojista/loja/logo", {
+    method: "DELETE",
   });
 
   return normalizeStoreFromApi(response);
@@ -631,6 +661,26 @@ export async function uploadMerchantProductPhoto(file, request = apiRequest) {
     method: "POST",
     body: formData,
   });
+}
+
+export async function uploadMerchantProductGalleryPhoto(productId, file, request = apiRequest) {
+  const formData = new FormData();
+  formData.append("arquivo", file);
+
+  return request(`/lojista/produtos/${productId}/fotos`, {
+    method: "POST",
+    body: formData,
+  });
+}
+
+export async function deleteMerchantProductGalleryPhoto(productId, photoId, request = apiRequest) {
+  return request(`/lojista/produtos/${productId}/fotos/${photoId}`, {
+    method: "DELETE",
+  });
+}
+
+export async function fetchMerchantMetrics(request = apiRequest) {
+  return request("/lojista/metricas");
 }
 
 export function normalizeReviewFromApi(review) {

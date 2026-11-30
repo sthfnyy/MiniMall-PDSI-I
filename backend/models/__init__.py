@@ -108,6 +108,9 @@ class Loja(Base):
     instagram: Mapped[str | None] = mapped_column(Text)
     facebook: Mapped[str | None] = mapped_column(Text)
     logo_url: Mapped[str | None] = mapped_column(Text)
+    categoria_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("categorias.id", ondelete="SET NULL")
+    )
     status: Mapped[StatusLoja] = mapped_column(
         Enum(StatusLoja, name="status_loja", schema="public"),
         default=StatusLoja.pendente,

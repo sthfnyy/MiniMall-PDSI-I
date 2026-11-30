@@ -1,0 +1,278 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 980" width="1320" height="980">
+  <defs>
+    <filter id="shadow-window" x="-3%" y="-2%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#20261f" flood-opacity="0.14" />
+    </filter>
+    <filter id="shadow-float" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#000000" flood-opacity="0.22" />
+    </filter>
+    <filter id="shadow-sticker" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.18" />
+    </filter>
+  </defs>
+
+  <style>
+    .font-sans { font-family: "Helvetica Neue", Arial, -apple-system, sans-serif; }
+    .font-serif { font-family: Georgia, serif; }
+    .ink { fill: #20261f; }
+    .lime-bg { fill: #d9f66f; }
+    .paper-bg { fill: #fafbf7; }
+    .muted { fill: #666962; }
+  </style>
+
+  <g class="font-sans" filter="url(#shadow-window)">
+    <!-- Base da Janela do Navegador -->
+    <rect x="20" y="15" width="1280" height="950" rx="12" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+
+    <!-- Top Browser Chrome -->
+    <path d="M 20 27 Q 20 15 32 15 L 1288 15 Q 1300 15 1300 27 L 1300 56 L 20 56 Z" fill="#20261f" />
+    <circle cx="44" cy="35" r="5" fill="#ef4444" />
+    <circle cx="60" cy="35" r="5" fill="#f59e0b" />
+    <circle cx="76" cy="35" r="5" fill="#10b981" />
+
+    <!-- Barra de URL no topo -->
+    <rect x="180" y="25" width="940" height="22" rx="4" fill="#293228" />
+    <text x="200" y="40" font-size="11" fill="#b4bfaa" font-weight="500">https://minimall.local/#inicio</text>
+    <text x="1050" y="40" font-size="10" fill="#d9f66f" letter-spacing="1">MODA / CASA / BELEZA</text>
+
+    <!-- ================= NAVBAR OFICIAL MINIMALL ================= -->
+    <g transform="translate(60, 75)">
+      <!-- Símbolo da Marca (Círculo Limão com monograma mm) -->
+      <g transform="translate(0, 0)">
+        <circle cx="21.5" cy="21.5" r="21.5" fill="#d9f66f" />
+        <!-- Monograma MM de dois arcos -->
+        <path d="M 12 28 V 17 A 4.5 4.5 0 0 1 21 17 V 28 V 17 A 4.5 4.5 0 0 1 30 17 V 28" fill="none" stroke="#20261f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 10 29 H 32" stroke="#20261f" stroke-width="1.8" stroke-linecap="round" />
+        
+        <!-- Texto da Marca -->
+        <text x="54" y="29" font-size="34" font-weight="750" fill="#20261f" letter-spacing="-2px">mini<tspan font-weight="750">mall</tspan></text>
+        <!-- Ponto quadrado 'i' característico do tema -->
+        <rect x="175" y="21" width="7" height="7" fill="#20261f" />
+      </g>
+
+      <!-- Barra de Pesquisa Pill (radius 100px, fundo branco) -->
+      <g transform="translate(340, -4)">
+        <rect x="0" y="0" width="360" height="48" rx="24" fill="#ffffff" stroke="#d9dcd3" stroke-width="1" />
+        <circle cx="24" cy="24" r="6.5" fill="none" stroke="#666962" stroke-width="1.6" />
+        <line x1="29" y1="29" x2="34" y2="34" stroke="#666962" stroke-width="1.6" stroke-linecap="round" />
+        <text x="46" y="29" font-size="14" fill="#666962">Buscar produtos</text>
+        <!-- Botão submit circular escuro -->
+        <circle cx="334" cy="24" r="16" fill="#20261f" />
+        <path d="M 330 24 L 338 24 M 335 20 L 339 24 L 335 28" fill="none" stroke="#d9f66f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+      <!-- Links de Navegação e Status -->
+      <g transform="translate(830, 10)">
+        <text x="0" y="16" font-size="13" font-weight="600" fill="#20261f">Início</text>
+        <text x="55" y="16" font-size="13" font-weight="500" fill="#666962">Produtos</text>
+        <text x="135" y="16" font-size="13" font-weight="500" fill="#666962">Lojas</text>
+        <text x="195" y="16" font-size="13" font-weight="500" fill="#666962">Favoritos</text>
+
+        <!-- Botão Entrar -->
+        <rect x="270" y="-8" width="80" height="38" rx="19" fill="#ffffff" stroke="#d9dcd3" stroke-width="1" />
+        <text x="292" y="15" font-size="12" font-weight="600" fill="#20261f">Entrar</text>
+
+        <!-- Botão Sou Lojista (Pill em limão #d9f66f) -->
+        <rect x="360" y="-8" width="115" height="38" rx="19" fill="#d9f66f" />
+        <text x="382" y="15" font-size="12" font-weight="700" fill="#20261f">Sou Lojista</text>
+      </g>
+    </g>
+
+    <!-- ================= HERO EDITORIAL ESCURO (#20261f) ================= -->
+    <g transform="translate(20, 140)">
+      <!-- Fundo do Hero -->
+      <rect x="0" y="0" width="1280" height="490" fill="#20261f" />
+
+      <!-- Linha Topo do Hero: Kicker e Localização -->
+      <g transform="translate(60, 24)">
+        <text x="0" y="0" font-size="10" font-weight="600" fill="#d9f66f" letter-spacing="1.6">● COMÉRCIO LOCAL / PICOS - PI</text>
+        <text x="1160" y="0" text-anchor="end" font-size="10" font-weight="500" fill="#b4bfaa" letter-spacing="1.6">EDIÇÃO REGIONAL 2026</text>
+      </g>
+
+      <!-- Coluna da Esquerda: Headline & CTAs -->
+      <g transform="translate(60, 80)">
+        <!-- Pretitle com bolinha neon -->
+        <g transform="translate(0, 0)">
+          <circle cx="4" cy="4" r="3" fill="#d9f66f" />
+          <text x="14" y="8" font-size="11" font-weight="600" fill="#c8d0bf" letter-spacing="1.5">MODA / CASA / BELEZA</text>
+        </g>
+
+        <!-- Título Gigante -->
+        <text x="0" y="75" font-size="78" font-weight="650" fill="#f4f6eb" letter-spacing="-4.5px" line-height="0.95">MiniMall.</text>
+        <text x="0" y="145" font-size="78" class="font-serif" font-weight="400" font-style="italic" fill="#d9f66f" letter-spacing="-3.5px">Compre local.</text>
+        
+        <!-- Asterisco Lilás Giratório Oficial (#c29cfb) -->
+        <text x="470" y="130" font-size="58" fill="#c29cfb">✳</text>
+
+        <!-- Descrição -->
+        <text x="0" y="195" font-size="16" fill="#bdc7b3" line-height="1.6">
+          Conectamos você diretamente às lojas, ateliês e artesãos de Picos.
+        </text>
+        <text x="0" y="218" font-size="16" fill="#bdc7b3">
+          Compre pelo WhatsApp sem intermediários.
+        </text>
+
+        <!-- Botões de Ação do Hero -->
+        <g transform="translate(0, 250)">
+          <!-- Botão CTA Principal (.home-cta: #d9f66f, border-radius 50px) -->
+          <rect x="0" y="0" width="180" height="52" rx="26" fill="#d9f66f" />
+          <text x="26" y="32" font-size="14" font-weight="650" fill="#222b19">Ver produtos</text>
+          <!-- ArrowUpRight -->
+          <path d="M 140 23 L 148 23 M 148 23 L 148 31 M 148 23 L 138 33" fill="none" stroke="#222b19" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Botão Secundário com Sublinhado (.home-secondary) -->
+          <g transform="translate(210, 16)">
+            <text x="0" y="16" font-size="13" font-weight="500" fill="#d4ddcb">Conhecer as lojas</text>
+            <path d="M 125 12 L 135 12 M 131 8 L 135 12 L 131 16" fill="none" stroke="#d4ddcb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="0" y1="24" x2="140" y2="24" stroke="#68765e" stroke-width="1" />
+          </g>
+        </g>
+
+        <!-- Local Proof (Avatares em Georgia itálico) -->
+        <g transform="translate(0, 335)">
+          <g transform="translate(0, 0)">
+            <!-- Avatar 1 -->
+            <circle cx="16" cy="16" r="16" fill="#ede4d7" stroke="#20261f" stroke-width="2" />
+            <text x="12" y="22" class="font-serif" font-size="16" font-style="italic" fill="#303d28">b</text>
+            <!-- Avatar 2 -->
+            <circle cx="36" cy="16" r="16" fill="#dce8ed" stroke="#20261f" stroke-width="2" />
+            <text x="32" y="22" class="font-serif" font-size="16" font-style="italic" fill="#303d28">d</text>
+            <!-- Avatar 3 -->
+            <circle cx="56" cy="16" r="16" fill="#f2e2e9" stroke="#20261f" stroke-width="2" />
+            <text x="52" y="22" class="font-serif" font-size="16" font-style="italic" fill="#303d28">a</text>
+          </g>
+          <g transform="translate(86, 6)">
+            <text x="0" y="10" font-size="12" font-weight="600" fill="#dde5d4">+38 lojistas cadastrados em Picos</text>
+            <text x="0" y="24" font-size="11" fill="#98a68b">Comércio 100% regional e autêntico</text>
+          </g>
+        </g>
+      </g>
+
+      <!-- Coluna da Direita: Floating Stage Oficial (.floating-stage) -->
+      <g transform="translate(680, 40)">
+        <!-- Órbita elíptica 1 (sólida fina #68785c45) -->
+        <ellipse cx="280" cy="220" rx="250" ry="160" fill="none" stroke="#68785c" stroke-opacity="0.35" stroke-width="1" transform="rotate(-23 280 220)" />
+        <!-- Órbita elíptica 2 (tracejada #orbit-two) -->
+        <ellipse cx="280" cy="220" rx="190" ry="190" fill="none" stroke="#68785c" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="6,6" transform="rotate(26 280 220)" />
+
+        <!-- Marca d'água central gigante "m." -->
+        <text x="210" y="270" font-size="180" font-weight="700" fill="#d9f66f" fill-opacity="0.05" letter-spacing="-15px">m.</text>
+
+        <!-- Card Flutuante 0 (.float-0: Vestido Linho, rotate -11deg) -->
+        <g transform="translate(20, 40) rotate(-11)" filter="url(#shadow-float)">
+          <rect x="0" y="0" width="180" height="190" rx="8" fill="#f4f5ed" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1" />
+          <rect x="9" y="9" width="162" height="120" rx="5" fill="#e8eee0" />
+          <text x="75" y="78" font-size="42">👗</text>
+          <!-- Seta no canto da imagem -->
+          <circle cx="155" cy="24" r="11" fill="#ffffff" fill-opacity="0.85" />
+          <path d="M 152 24 L 158 24 M 158 24 L 158 18 M 158 24 L 152 18" fill="none" stroke="#35442b" stroke-width="1.4" stroke-linecap="round" />
+          <text x="12" y="152" font-size="12" font-weight="600" fill="#293322">Vestido Linho Midi</text>
+          <text x="12" y="172" font-size="12" font-weight="700" fill="#56634a">R$ 149,90</text>
+        </g>
+
+        <!-- Card Flutuante 1 (.float-1: Vaso Cerâmica, rotate 11deg) -->
+        <g transform="translate(360, 60) rotate(11)" filter="url(#shadow-float)">
+          <rect x="0" y="0" width="170" height="180" rx="8" fill="#e9ddce" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1" />
+          <rect x="9" y="9" width="152" height="110" rx="5" fill="#f3eae0" />
+          <text x="70" y="72" font-size="42">🏺</text>
+          <circle cx="145" cy="24" r="11" fill="#ffffff" fill-opacity="0.85" />
+          <path d="M 142 24 L 148 24 M 148 24 L 148 18 M 148 24 L 142 18" fill="none" stroke="#35442b" stroke-width="1.4" stroke-linecap="round" />
+          <text x="12" y="142" font-size="12" font-weight="600" fill="#293322">Vaso Cerâmica Picos</text>
+          <text x="12" y="162" font-size="12" font-weight="700" fill="#56634a">R$ 68,00</text>
+        </g>
+
+        <!-- Card Flutuante 2 (.float-2: Difusor Lavanda, rotate -7deg) -->
+        <g transform="translate(60, 240) rotate(-7)" filter="url(#shadow-float)">
+          <rect x="0" y="0" width="165" height="175" rx="8" fill="#e6d8f6" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1" />
+          <rect x="9" y="9" width="147" height="105" rx="5" fill="#f0e6fa" />
+          <text x="68" y="70" font-size="40">🌿</text>
+          <circle cx="140" cy="24" r="11" fill="#ffffff" fill-opacity="0.85" />
+          <path d="M 137 24 L 143 24 M 143 24 L 143 18 M 143 24 L 137 18" fill="none" stroke="#35442b" stroke-width="1.4" stroke-linecap="round" />
+          <text x="12" y="138" font-size="12" font-weight="600" fill="#293322">Difusor Lavanda</text>
+          <text x="12" y="158" font-size="12" font-weight="700" fill="#56634a">R$ 52,00</text>
+        </g>
+
+        <!-- Card Flutuante 3 (.float-3: Sandália Couro, rotate 9deg) -->
+        <g transform="translate(350, 260) rotate(9)" filter="url(#shadow-float)">
+          <rect x="0" y="0" width="170" height="180" rx="8" fill="#e1ecc7" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1" />
+          <rect x="9" y="9" width="152" height="110" rx="5" fill="#edf4dc" />
+          <text x="70" y="72" font-size="42">👡</text>
+          <circle cx="145" cy="24" r="11" fill="#ffffff" fill-opacity="0.85" />
+          <path d="M 142 24 L 148 24 M 148 24 L 148 18 M 148 24 L 142 18" fill="none" stroke="#35442b" stroke-width="1.4" stroke-linecap="round" />
+          <text x="12" y="142" font-size="12" font-weight="600" fill="#293322">Sandália Rasteira</text>
+          <text x="12" y="162" font-size="12" font-weight="700" fill="#56634a">R$ 119,90</text>
+        </g>
+
+        <!-- Sticker Flutuante Central Girado (.floating-sticker: #d9f66f, rotate 8deg) -->
+        <g transform="translate(230, 160) rotate(8)" filter="url(#shadow-sticker)">
+          <circle cx="48" cy="48" r="48" fill="#d9f66f" />
+          <text x="48" y="38" text-anchor="middle" font-size="12" font-weight="750" fill="#25331b">PRODUTOS</text>
+          <text x="48" y="58" text-anchor="middle" class="font-serif" font-size="18" font-style="italic" fill="#25331b">locais</text>
+          <text x="48" y="74" text-anchor="middle" font-size="14" fill="#25331b">✦</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- ================= MARQUEE EDITORIAL LIMÃO (#d9f66f) ================= -->
+    <g transform="translate(20, 630)">
+      <rect x="0" y="0" width="1280" height="42" fill="#d9f66f" stroke="#b6cd66" stroke-width="1" />
+      <text x="60" y="27" font-size="15" font-weight="700" fill="#29351d" letter-spacing="1">
+        MODA  ✦  CASA E DECORAÇÃO  ✦  PERFUMARIA  ✦  ACESSÓRIOS  ✦  CALÇADOS  ✦  ARTESANATO REGIONAL  ✦  PICOS - PI
+      </text>
+    </g>
+
+    <!-- ================= SEÇÃO DE CATEGORIAS (.home-discover) ================= -->
+    <g transform="translate(80, 700)">
+      <!-- Cabeçalho da Seção -->
+      <g transform="translate(0, 0)">
+        <text x="0" y="12" font-size="10" font-weight="600" fill="#666962" letter-spacing="1.8">01 — EXPLORE</text>
+        <text x="0" y="44" font-size="34" font-weight="550" fill="#20261f" letter-spacing="-1.2px">Categorias</text>
+        <text x="1160" y="35" text-anchor="end" font-size="13" font-weight="600" fill="#20261f">Explorar tudo ↗</text>
+      </g>
+
+      <!-- 3 Cards de Categorias em Tons Pastéis -->
+      <g transform="translate(0, 60)">
+        <!-- Card 1: Vestuário (.category-0: #edeedc) -->
+        <g transform="translate(0, 0)">
+          <rect x="0" y="0" width="365" height="165" rx="6" fill="#edeedc" stroke="#dfe1d1" stroke-width="1" />
+          <text x="24" y="32" font-size="10" font-weight="600" fill="#566048" letter-spacing="1.5">01 / MODA</text>
+          <text x="180" y="90" font-size="52">👗</text>
+          <g transform="translate(24, 130)">
+            <text x="0" y="15" font-size="20" font-weight="500" fill="#20261f">Vestuário</text>
+            <!-- Círculo com seta -->
+            <circle cx="295" cy="6" r="16" fill="none" stroke="#8d947f" stroke-width="1" />
+            <path d="M 291 10 L 299 2 M 299 2 L 299 8 M 299 2 L 293 2" fill="none" stroke="#20261f" stroke-width="1.6" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- Card 2: Casa e Decoração (.category-1: #e2d8ec) -->
+        <g transform="translate(395, 0)">
+          <rect x="0" y="0" width="365" height="165" rx="6" fill="#e2d8ec" stroke="#ddd0e8" stroke-width="1" />
+          <text x="24" y="32" font-size="10" font-weight="600" fill="#566048" letter-spacing="1.5">02 / CASA</text>
+          <text x="180" y="90" font-size="52">🏺</text>
+          <g transform="translate(24, 130)">
+            <text x="0" y="15" font-size="20" font-weight="500" fill="#20261f">Casa e decoração</text>
+            <circle cx="295" cy="6" r="16" fill="none" stroke="#8d947f" stroke-width="1" />
+            <path d="M 291 10 L 299 2 M 299 2 L 299 8 M 299 2 L 293 2" fill="none" stroke="#20261f" stroke-width="1.6" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- Card 3: Perfumaria (.category-2: #e9d5c5) -->
+        <g transform="translate(790, 0)">
+          <rect x="0" y="0" width="365" height="165" rx="6" fill="#e9d5c5" stroke="#e2c9b5" stroke-width="1" />
+          <text x="24" y="32" font-size="10" font-weight="600" fill="#566048" letter-spacing="1.5">03 / CUIDADO</text>
+          <text x="180" y="90" font-size="52">🌿</text>
+          <g transform="translate(24, 130)">
+            <text x="0" y="15" font-size="20" font-weight="500" fill="#20261f">Perfumaria</text>
+            <circle cx="295" cy="6" r="16" fill="none" stroke="#8d947f" stroke-width="1" />
+            <path d="M 291 10 L 299 2 M 299 2 L 299 8 M 299 2 L 293 2" fill="none" stroke="#20261f" stroke-width="1.6" stroke-linecap="round" />
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- Rodapé Editorial -->
+    <rect x="20" y="930" width="1280" height="35" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+    <text x="60" y="952" font-size="11" fill="#666962">MiniMall — Editorial Commerce Regional © 2026 • Picos - PI</text>
+  </g>
+</svg>

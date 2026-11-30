@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 980" width="1320" height="980">
+  <defs>
+    <filter id="shadow-window" x="-3%" y="-2%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#20261f" flood-opacity="0.14" />
+    </filter>
+  </defs>
+
+  <style>
+    .font-sans { font-family: "Helvetica Neue", Arial, -apple-system, sans-serif; }
+    .font-serif { font-family: Georgia, serif; }
+    .ink { fill: #20261f; }
+    .muted { fill: #666962; }
+  </style>
+
+  <g class="font-sans" filter="url(#shadow-window)">
+    <!-- Base da Janela -->
+    <rect x="20" y="15" width="1280" height="950" rx="12" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+
+    <!-- Top Chrome -->
+    <path d="M 20 27 Q 20 15 32 15 L 1288 15 Q 1300 15 1300 27 L 1300 56 L 20 56 Z" fill="#20261f" />
+    <circle cx="44" cy="35" r="5" fill="#ef4444" />
+    <circle cx="60" cy="35" r="5" fill="#f59e0b" />
+    <circle cx="76" cy="35" r="5" fill="#10b981" />
+
+    <rect x="180" y="25" width="940" height="22" rx="4" fill="#293228" />
+    <text x="200" y="40" font-size="11" fill="#b4bfaa" font-weight="500">https://minimall.local/#lojas</text>
+    <text x="1060" y="40" font-size="10" fill="#d9f66f" letter-spacing="1">LOJAS LOCAIS</text>
+
+    <!-- ================= NAVBAR ================= -->
+    <g transform="translate(60, 75)">
+      <g transform="translate(0, 0)">
+        <circle cx="21.5" cy="21.5" r="21.5" fill="#d9f66f" />
+        <path d="M 12 28 V 17 A 4.5 4.5 0 0 1 21 17 V 28 V 17 A 4.5 4.5 0 0 1 30 17 V 28" fill="none" stroke="#20261f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 10 29 H 32" stroke="#20261f" stroke-width="1.8" stroke-linecap="round" />
+        <text x="54" y="29" font-size="34" font-weight="750" fill="#20261f" letter-spacing="-2px">mini<tspan font-weight="750">mall</tspan></text>
+        <rect x="175" y="21" width="7" height="7" fill="#20261f" />
+      </g>
+
+      <g transform="translate(340, -4)">
+        <rect x="0" y="0" width="360" height="48" rx="24" fill="#ffffff" stroke="#d9dcd3" stroke-width="1" />
+        <circle cx="24" cy="24" r="6.5" fill="none" stroke="#666962" stroke-width="1.6" />
+        <line x1="29" y1="29" x2="34" y2="34" stroke="#666962" stroke-width="1.6" stroke-linecap="round" />
+        <text x="46" y="29" font-size="14" fill="#666962">Buscar lojas ou produtos...</text>
+        <circle cx="334" cy="24" r="16" fill="#20261f" />
+        <path d="M 330 24 L 338 24 M 335 20 L 339 24 L 335 28" fill="none" stroke="#d9f66f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+      <g transform="translate(830, 10)">
+        <text x="0" y="16" font-size="13" font-weight="500" fill="#666962">Início</text>
+        <text x="55" y="16" font-size="13" font-weight="500" fill="#666962">Produtos</text>
+        <text x="135" y="16" font-size="13" font-weight="650" fill="#20261f">Lojas</text>
+        <circle cx="152" cy="24" r="2.5" fill="#d9f66f" stroke="#20261f" stroke-width="1" />
+        <text x="195" y="16" font-size="13" font-weight="500" fill="#666962">Favoritos</text>
+
+        <rect x="270" y="-8" width="80" height="38" rx="19" fill="#ffffff" stroke="#d9dcd3" stroke-width="1" />
+        <text x="292" y="15" font-size="12" font-weight="600" fill="#20261f">Entrar</text>
+
+        <rect x="360" y="-8" width="115" height="38" rx="19" fill="#d9f66f" />
+        <text x="382" y="15" font-size="12" font-weight="700" fill="#20261f">Sou Lojista</text>
+      </g>
+    </g>
+
+    <line x1="20" y1="135" x2="1300" y2="135" stroke="#dedfd8" stroke-width="1" />
+
+    <!-- ================= CONTEÚDO: LISTAGEM DE LOJAS ================= -->
+    <g transform="translate(80, 160)">
+      <text x="0" y="32" font-size="44" font-weight="650" fill="#20261f" letter-spacing="-1.8px">Lojas</text>
+      <text x="0" y="58" font-size="15" fill="#666962">Conheça o comércio parceiro cadastrado no MiniMall em Picos - PI</text>
+
+      <!-- ================= GRID DE LOJAS (.all-stores .store-grid) ================= -->
+      <g transform="translate(0, 90)">
+        <!-- LOJA 1: Bella Modas (padding 32px, avatar 65px) -->
+        <g transform="translate(0, 0)">
+          <rect x="0" y="0" width="560" height="155" rx="6" fill="#ffffff" stroke="#dedfd8" stroke-width="1" />
+          
+          <!-- Avatar da Loja (.store-avatar: #ede4d7 com letra Georgia itálico) -->
+          <circle cx="65" cy="77" r="33" fill="#ede4d7" />
+          <text x="56" y="88" class="font-serif" font-size="32" font-style="italic" fill="#20261f">bm</text>
+
+          <!-- Dados da Loja -->
+          <g transform="translate(125, 38)">
+            <text x="0" y="16" font-size="24" font-weight="550" fill="#20261f" letter-spacing="-0.5px">Bella Modas</text>
+            <text x="0" y="38" font-size="14" fill="#666962">Vestuário e Moda Feminina</text>
+            <g transform="translate(0, 60)">
+              <text x="0" y="14" font-size="13" font-weight="600" fill="#53692e">★ 4.9</text>
+              <text x="40" y="14" font-size="12" fill="#7b8372">• 18 avaliações de clientes</text>
+            </g>
+          </g>
+
+          <!-- Seta ArrowUpRight -->
+          <circle cx="515" cy="77" r="18" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+          <path d="M 511 81 L 519 73 M 519 73 L 519 79 M 519 73 L 513 73" fill="none" stroke="#20261f" stroke-width="2" stroke-linecap="round" />
+        </g>
+
+        <!-- LOJA 2: Dona Chica Artesanatos -->
+        <g transform="translate(590, 0)">
+          <rect x="0" y="0" width="560" height="155" rx="6" fill="#ffffff" stroke="#dedfd8" stroke-width="1" />
+          <circle cx="65" cy="77" r="33" fill="#dce8ed" />
+          <text x="56" y="88" class="font-serif" font-size="32" font-style="italic" fill="#20261f">dc</text>
+
+          <g transform="translate(125, 38)">
+            <text x="0" y="16" font-size="24" font-weight="550" fill="#20261f" letter-spacing="-0.5px">Dona Chica Artesanatos</text>
+            <text x="0" y="38" font-size="14" fill="#666962">Casa e Decoração Regional</text>
+            <g transform="translate(0, 60)">
+              <text x="0" y="14" font-size="13" font-weight="600" fill="#53692e">★ 5.0</text>
+              <text x="40" y="14" font-size="12" fill="#7b8372">• 12 avaliações de clientes</text>
+            </g>
+          </g>
+
+          <circle cx="515" cy="77" r="18" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+          <path d="M 511 81 L 519 73 M 519 73 L 519 79 M 519 73 L 513 73" fill="none" stroke="#20261f" stroke-width="2" stroke-linecap="round" />
+        </g>
+
+        <!-- LOJA 3: Aromas do Sertão -->
+        <g transform="translate(0, 180)">
+          <rect x="0" y="0" width="560" height="155" rx="6" fill="#ffffff" stroke="#dedfd8" stroke-width="1" />
+          <circle cx="65" cy="77" r="33" fill="#f2e2e9" />
+          <text x="56" y="88" class="font-serif" font-size="32" font-style="italic" fill="#20261f">as</text>
+
+          <g transform="translate(125, 38)">
+            <text x="0" y="16" font-size="24" font-weight="550" fill="#20261f" letter-spacing="-0.5px">Aromas do Sertão</text>
+            <text x="0" y="38" font-size="14" fill="#666962">Perfumaria, Saboaria e Cosméticos</text>
+            <g transform="translate(0, 60)">
+              <text x="0" y="14" font-size="13" font-weight="600" fill="#53692e">★ 4.8</text>
+              <text x="40" y="14" font-size="12" fill="#7b8372">• 9 avaliações de clientes</text>
+            </g>
+          </g>
+
+          <circle cx="515" cy="77" r="18" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+          <path d="M 511 81 L 519 73 M 519 73 L 519 79 M 519 73 L 513 73" fill="none" stroke="#20261f" stroke-width="2" stroke-linecap="round" />
+        </g>
+
+        <!-- LOJA 4: Sapataria Central Picos -->
+        <g transform="translate(590, 180)">
+          <rect x="0" y="0" width="560" height="155" rx="6" fill="#ffffff" stroke="#dedfd8" stroke-width="1" />
+          <circle cx="65" cy="77" r="33" fill="#e2e8d9" />
+          <text x="56" y="88" class="font-serif" font-size="32" font-style="italic" fill="#20261f">sc</text>
+
+          <g transform="translate(125, 38)">
+            <text x="0" y="16" font-size="24" font-weight="550" fill="#20261f" letter-spacing="-0.5px">Sapataria Central Picos</text>
+            <text x="0" y="38" font-size="14" fill="#666962">Calçados e Artigos em Couro</text>
+            <g transform="translate(0, 60)">
+              <text x="0" y="14" font-size="13" font-weight="600" fill="#53692e">★ 4.9</text>
+              <text x="40" y="14" font-size="12" fill="#7b8372">• 15 avaliações de clientes</text>
+            </g>
+          </g>
+
+          <circle cx="515" cy="77" r="18" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+          <path d="M 511 81 L 519 73 M 519 73 L 519 79 M 519 73 L 513 73" fill="none" stroke="#20261f" stroke-width="2" stroke-linecap="round" />
+        </g>
+      </g>
+
+      <!-- Banner de Pontos no Rodapé (.points-banner: #20261f com texto #d9f66f) -->
+      <g transform="translate(0, 480)">
+        <rect x="0" y="0" width="1150" height="150" rx="6" fill="#20261f" />
+        <g transform="translate(45, 30)">
+          <text x="0" y="12" font-size="11" font-weight="700" fill="#d9f66f" letter-spacing="1.5">PROGRAMA DE FIDELIDADE</text>
+          <text x="0" y="44" class="font-serif" font-size="28" font-style="italic" fill="#ffffff" letter-spacing="-0.5px">Compre e ganhe pontos nas lojas locais.</text>
+          <text x="0" y="70" font-size="14" fill="#b5bfaa">Avalie compras e acumule créditos direto pelo MiniMall.</text>
+        </g>
+        <!-- Botão banner -->
+        <g transform="translate(940, 50)">
+          <rect x="0" y="0" width="160" height="48" rx="24" fill="#d9f66f" />
+          <text x="28" y="29" font-size="13" font-weight="700" fill="#20261f">Saiba mais ↗</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Rodapé -->
+    <rect x="20" y="930" width="1280" height="35" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+    <text x="60" y="952" font-size="11" fill="#666962">MiniMall — Lojas Parceiras e Comércio Regional • Picos - PI</text>
+  </g>
+</svg>

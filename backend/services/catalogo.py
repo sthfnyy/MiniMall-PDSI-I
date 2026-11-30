@@ -4,7 +4,12 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..models import Categoria, Loja, Produto, StatusLoja, VariacaoProduto
-from ..schemas import ConsumerCatalogoOut, ConsumerCatalogoProdutoOut, VariacaoProdutoOut
+from ..schemas import (
+    ConsumerCatalogoLojaOut,
+    ConsumerCatalogoOut,
+    ConsumerCatalogoProdutoOut,
+    VariacaoProdutoOut,
+)
 
 
 async def montar_catalogo_publico(db: AsyncSession) -> ConsumerCatalogoOut:
@@ -44,8 +49,30 @@ async def montar_catalogo_publico(db: AsyncSession) -> ConsumerCatalogoOut:
                 VariacaoProdutoOut.model_validate(variacao)
             )
 
+    lojas = lojas_result.scalars().all()
+    categorias_lojas_ids = {
+        getattr(loja, "categoria_id", None)
+        for loja in lojas
+        if getattr(loja, "categoria_id", None) is not None
+    }
+    nomes_categorias_lojas: dict[uuid.UUID, str] = {}
+    if categorias_lojas_ids:
+        categorias_lojas_result = await db.execute(
+            select(Categoria).where(Categoria.id.in_(categorias_lojas_ids))
+        )
+        nomes_categorias_lojas = {
+            categoria.id: categoria.nome
+            for categoria in categorias_lojas_result.scalars().all()
+        }
+
+    lojas_out = []
+    for loja in lojas:
+        loja_out = ConsumerCatalogoLojaOut.model_validate(loja)
+        loja_out.categoria_nome = nomes_categorias_lojas.get(loja_out.categoria_id)
+        lojas_out.append(loja_out)
+
     return ConsumerCatalogoOut(
-        lojas=lojas_result.scalars().all(),
+        lojas=lojas_out,
         produtos=[
             ConsumerCatalogoProdutoOut(
                 id=produto.id,

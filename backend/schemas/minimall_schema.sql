@@ -52,6 +52,7 @@ create table public.lojas (
     instagram               text,
     facebook                text,
     logo_url                text,
+    categoria_id            uuid,
     status                  public.status_loja not null default 'pendente',
     motivo_rejeicao         text,
     aprovado_por            uuid references auth.users(id) on delete set null,
@@ -90,6 +91,12 @@ create table public.categorias (
     nome        text not null unique,
     criado_em   timestamptz not null default now()
 );
+
+alter table public.lojas
+    add constraint lojas_categoria_id_fkey
+    foreign key (categoria_id) references public.categorias(id) on delete set null;
+
+create index idx_lojas_categoria on public.lojas (categoria_id);
 
 create table public.produtos (
     id                  uuid primary key default gen_random_uuid(),

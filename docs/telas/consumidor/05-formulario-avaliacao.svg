@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 980" width="1320" height="980">
+  <defs>
+    <filter id="shadow-window" x="-3%" y="-2%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#20261f" flood-opacity="0.14" />
+    </filter>
+    <filter id="shadow-card" x="-4%" y="-3%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="12" flood-color="#20261f" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <style>
+    .font-sans { font-family: "Helvetica Neue", Arial, -apple-system, sans-serif; }
+    .font-serif { font-family: Georgia, serif; }
+    .ink { fill: #20261f; }
+    .muted { fill: #666962; }
+  </style>
+
+  <g class="font-sans" filter="url(#shadow-window)">
+    <!-- Base da Janela -->
+    <rect x="20" y="15" width="1280" height="950" rx="12" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+
+    <!-- Top Chrome -->
+    <path d="M 20 27 Q 20 15 32 15 L 1288 15 Q 1300 15 1300 27 L 1300 56 L 20 56 Z" fill="#20261f" />
+    <circle cx="44" cy="35" r="5" fill="#ef4444" />
+    <circle cx="60" cy="35" r="5" fill="#f59e0b" />
+    <circle cx="76" cy="35" r="5" fill="#10b981" />
+
+    <rect x="180" y="25" width="940" height="22" rx="4" fill="#293228" />
+    <text x="200" y="40" font-size="11" fill="#b4bfaa" font-weight="500">https://minimall.local/#lojas/1/avaliar</text>
+    <text x="1040" y="40" font-size="10" fill="#d9f66f" letter-spacing="1">AVALIAR LOJA</text>
+
+    <!-- ================= NAVBAR ================= -->
+    <g transform="translate(60, 75)">
+      <g transform="translate(0, 0)">
+        <circle cx="21.5" cy="21.5" r="21.5" fill="#d9f66f" />
+        <path d="M 12 28 V 17 A 4.5 4.5 0 0 1 21 17 V 28 V 17 A 4.5 4.5 0 0 1 30 17 V 28" fill="none" stroke="#20261f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 10 29 H 32" stroke="#20261f" stroke-width="1.8" stroke-linecap="round" />
+        <text x="54" y="29" font-size="34" font-weight="750" fill="#20261f" letter-spacing="-2px">mini<tspan font-weight="750">mall</tspan></text>
+        <rect x="175" y="21" width="7" height="7" fill="#20261f" />
+      </g>
+
+      <g transform="translate(340, -4)">
+        <rect x="0" y="0" width="360" height="48" rx="24" fill="#ffffff" stroke="#d9dcd3" stroke-width="1" />
+        <circle cx="24" cy="24" r="6.5" fill="none" stroke="#666962" stroke-width="1.6" />
+        <line x1="29" y1="29" x2="34" y2="34" stroke="#666962" stroke-width="1.6" stroke-linecap="round" />
+        <text x="46" y="29" font-size="14" fill="#666962">Buscar produtos ou lojas</text>
+        <circle cx="334" cy="24" r="16" fill="#20261f" />
+        <path d="M 330 24 L 338 24 M 335 20 L 339 24 L 335 28" fill="none" stroke="#d9f66f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+      <g transform="translate(830, 10)">
+        <text x="0" y="16" font-size="13" font-weight="500" fill="#666962">Início</text>
+        <text x="55" y="16" font-size="13" font-weight="500" fill="#666962">Produtos</text>
+        <text x="135" y="16" font-size="13" font-weight="500" fill="#666962">Lojas</text>
+        
+        <g transform="translate(200, -8)">
+          <rect x="0" y="0" width="165" height="38" rx="19" fill="#edf2e1" stroke="#d1d8c8" stroke-width="1" />
+          <circle cx="19" cy="19" r="13" fill="#d9f66f" />
+          <path d="M 19 15 A 3 3 0 1 0 19 9 A 3 3 0 1 0 19 15 Z M 13 24 A 6 6 0 0 1 25 24" fill="none" stroke="#20261f" stroke-width="1.4" stroke-linecap="round" />
+          <text x="40" y="23" font-size="12" font-weight="650" fill="#20261f">Ana Clara</text>
+        </g>
+
+        <g transform="translate(380, 0)">
+          <text x="0" y="15" font-size="13" fill="#666962">Sair</text>
+        </g>
+      </g>
+    </g>
+
+    <line x1="20" y1="135" x2="1300" y2="135" stroke="#dedfd8" stroke-width="1" />
+
+    <!-- ================= CONTEÚDO AVALIAR LOJA ================= -->
+    <g transform="translate(290, 165)">
+      <!-- Back Link -->
+      <g transform="translate(0, 0)">
+        <text x="0" y="12" font-size="13" font-weight="600" fill="#666962" cursor="pointer">← Voltar à loja</text>
+      </g>
+
+      <!-- Page Title -->
+      <g transform="translate(0, 30)">
+        <text x="0" y="14" font-size="11" font-weight="700" fill="#666962" letter-spacing="1.6">MINHA CONTA</text>
+        <text x="0" y="58" font-size="52" font-weight="500" fill="#20261f" letter-spacing="-2.4px">Avaliar loja</text>
+        <text x="0" y="88" font-size="16" fill="#666962">
+          Compartilhe como foi sua experiência na Bella Modas.
+        </text>
+      </g>
+
+      <!-- Form Panel (.review-form.panel) -->
+      <g transform="translate(0, 130)" filter="url(#shadow-card)">
+        <rect x="0" y="0" width="740" height="580" rx="8" fill="#ffffff" stroke="#dedfd8" stroke-width="1" />
+
+        <g transform="translate(36, 32)">
+          <!-- Cabeçalho da Loja (.review-form-store) -->
+          <g transform="translate(0, 0)">
+            <text x="0" y="12" font-size="11" font-weight="700" fill="#666962" letter-spacing="1.4">LOJA SELECIONADA</text>
+            <g transform="translate(0, 24)">
+              <!-- Avatar Loja -->
+              <circle cx="24" cy="24" r="24" fill="#f0f3e9" stroke="#d5dfba" stroke-width="1" />
+              <text x="24" y="32" font-family="Georgia, serif" font-size="22" font-style="italic" font-weight="bold" fill="#20261f" text-anchor="middle">B</text>
+              <text x="62" y="24" font-size="24" font-weight="600" fill="#20261f">Bella Modas</text>
+              <rect x="62" y="32" width="150" height="20" rx="10" fill="#edf2e1" />
+              <text x="137" y="46" font-size="11" font-weight="600" fill="#465239" text-anchor="middle">Moda Feminina &amp; Linho</text>
+            </g>
+          </g>
+
+          <line x1="0" y1="90" x2="668" y2="90" stroke="#dedfd8" stroke-width="1" />
+
+          <!-- Campo de Avaliação (.review-rating-field) -->
+          <g transform="translate(0, 115)">
+            <text x="0" y="16" font-size="16" font-weight="600" fill="#20261f">Como foi sua experiência?</text>
+
+            <!-- 5 Estrelas Selecionáveis (size=32) -->
+            <g transform="translate(0, 30)">
+              <!-- Estrela 1 (Selecionada) -->
+              <g transform="translate(0, 0)">
+                <rect x="0" y="0" width="44" height="44" rx="6" fill="#fcf9ee" />
+                <path d="M 22 8 L 26.5 17.5 L 37 19 L 29.5 26.5 L 31.5 37 L 22 32 L 12.5 37 L 14.5 26.5 L 7 19 L 17.5 17.5 Z" fill="#b98518" stroke="#b98518" stroke-width="1.2" stroke-linejoin="round" />
+              </g>
+
+              <!-- Estrela 2 (Selecionada) -->
+              <g transform="translate(52, 0)">
+                <rect x="0" y="0" width="44" height="44" rx="6" fill="#fcf9ee" />
+                <path d="M 22 8 L 26.5 17.5 L 37 19 L 29.5 26.5 L 31.5 37 L 22 32 L 12.5 37 L 14.5 26.5 L 7 19 L 17.5 17.5 Z" fill="#b98518" stroke="#b98518" stroke-width="1.2" stroke-linejoin="round" />
+              </g>
+
+              <!-- Estrela 3 (Selecionada) -->
+              <g transform="translate(104, 0)">
+                <rect x="0" y="0" width="44" height="44" rx="6" fill="#fcf9ee" />
+                <path d="M 22 8 L 26.5 17.5 L 37 19 L 29.5 26.5 L 31.5 37 L 22 32 L 12.5 37 L 14.5 26.5 L 7 19 L 17.5 17.5 Z" fill="#b98518" stroke="#b98518" stroke-width="1.2" stroke-linejoin="round" />
+              </g>
+
+              <!-- Estrela 4 (Selecionada) -->
+              <g transform="translate(156, 0)">
+                <rect x="0" y="0" width="44" height="44" rx="6" fill="#fcf9ee" />
+                <path d="M 22 8 L 26.5 17.5 L 37 19 L 29.5 26.5 L 31.5 37 L 22 32 L 12.5 37 L 14.5 26.5 L 7 19 L 17.5 17.5 Z" fill="#b98518" stroke="#b98518" stroke-width="1.2" stroke-linejoin="round" />
+              </g>
+
+              <!-- Estrela 5 (Selecionada com destaque) -->
+              <g transform="translate(208, 0)">
+                <rect x="0" y="0" width="44" height="44" rx="6" fill="#fcf9ee" stroke="#b98518" stroke-width="1.2" />
+                <path d="M 22 8 L 26.5 17.5 L 37 19 L 29.5 26.5 L 31.5 37 L 22 32 L 12.5 37 L 14.5 26.5 L 7 19 L 17.5 17.5 Z" fill="#b98518" stroke="#b98518" stroke-width="1.2" stroke-linejoin="round" />
+              </g>
+            </g>
+
+            <!-- Status do Rating -->
+            <text x="0" y="96" font-size="13" font-weight="600" fill="#20261f">5 de 5 estrelas — <tspan font-weight="400" fill="#666962">Excelente experiência de compra</tspan></text>
+          </g>
+
+          <!-- Campo de Texto: Sua Avaliação (.field textarea) -->
+          <g transform="translate(0, 240)">
+            <text x="0" y="16" font-size="14" font-weight="600" fill="#20261f">Sua avaliação</text>
+
+            <rect x="0" y="28" width="668" height="150" rx="8" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+            <text x="16" y="58" font-size="14" fill="#20261f" line-height="1.5">
+              Atendimento impecável! O vestido de linho cru é lindo, com costuras muito bem acabadas
+            </text>
+            <text x="16" y="82" font-size="14" fill="#20261f" line-height="1.5">
+              e caimento perfeito. Chegou com embalagem perfumada, nota e um bilhete atencioso.
+            </text>
+            <text x="16" y="106" font-size="14" fill="#20261f" line-height="1.5">
+              Recomendo com toda certeza e voltarei a comprar!
+            </text>
+
+            <!-- Helper e contador -->
+            <text x="0" y="196" font-size="12" fill="#666962">Sua avaliação ajudará outros consumidores e gerará pontos de fidelidade.</text>
+            <text x="668" y="196" font-size="12" fill="#666962" text-anchor="end">214 / 2000 caracteres</text>
+          </g>
+
+          <!-- Ações do Formulário (.review-form-actions) -->
+          <g transform="translate(0, 465)">
+            <line x1="0" y1="0" x2="668" y2="0" stroke="#dedfd8" stroke-width="1" />
+
+            <g transform="translate(380, 20)">
+              <!-- Botão Cancelar -->
+              <rect x="0" y="0" width="110" height="42" rx="6" fill="#ffffff" stroke="#dedfd8" stroke-width="1" />
+              <text x="55" y="26" font-size="14" font-weight="600" fill="#20261f" text-anchor="middle">Cancelar</text>
+
+              <!-- Botão Publicar Avaliação (Primary) -->
+              <rect x="122" y="0" width="166" height="42" rx="6" fill="#d9f66f" />
+              <text x="205" y="26" font-size="14" font-weight="650" fill="#20261f" text-anchor="middle">Publicar avaliação</text>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
