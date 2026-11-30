@@ -47,6 +47,7 @@ import { loadData, saveData } from "./services/storage";
 import { saveConsumerProfile } from "./services/profile.js";
 import {
   getCatalogForRole,
+  getPublicCatalog,
   isRealCatalogId,
   roleUsesRealCatalog,
 } from "./services/catalogApi.js";
@@ -202,10 +203,25 @@ export default function App() {
     const isRealConsumer = catalogRole === "consumidor";
 
     if (!shouldLoadRealCatalog) {
-      setRealCatalog(null);
-      setCatalogLoading(Boolean(authSession?.access_token) && !backendProfile);
-      setCatalogError("");
       setRealFavoriteIds([]);
+      if (!authSession?.access_token && !user) {
+        setCatalogLoading(true);
+        setCatalogError("");
+        getPublicCatalog()
+          .then((catalog) => {
+            if (active) setRealCatalog(catalog);
+          })
+          .catch(() => {
+            if (active) setRealCatalog(null);
+          })
+          .finally(() => {
+            if (active) setCatalogLoading(false);
+          });
+      } else {
+        setRealCatalog(null);
+        setCatalogLoading(Boolean(authSession?.access_token) && !backendProfile);
+        setCatalogError("");
+      }
       return () => {
         active = false;
       };
@@ -240,7 +256,7 @@ export default function App() {
     return () => {
       active = false;
     };
-  }, [authSession?.access_token, backendProfile, catalogAttempt]);
+  }, [authSession?.access_token, backendProfile, user, catalogAttempt]);
 
   useEffect(() => {
     if (authLoading) return;
@@ -333,9 +349,10 @@ export default function App() {
     setData((prev) => fn(structuredClone(prev)));
 
   const useRealCatalog = Boolean(authSession?.access_token) && roleUsesRealCatalog(backendProfile?.role);
+  const hasPublicRealCatalog = !authSession?.access_token && !user && Boolean(realCatalog);
   const useRealConsumerCatalog = useRealCatalog && backendProfile?.role === "consumidor";
   const awaitingRealProfile = Boolean(authSession?.access_token) && !backendProfile;
-  const catalogData = useRealCatalog || awaitingRealProfile
+  const catalogData = useRealCatalog || awaitingRealProfile || hasPublicRealCatalog
     ? {
         ...data,
         stores: realCatalog?.stores || [],
@@ -716,7 +733,7 @@ export default function App() {
             }}
             onStores={() => go("lojas")}
             storeCard={storeCard}
-            useRealCatalog={useRealCatalog}
+            useRealCatalog={useRealCatalog || hasPublicRealCatalog}
           />
         )}
 

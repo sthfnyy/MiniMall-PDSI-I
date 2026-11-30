@@ -5,7 +5,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from .config.database import async_session, get_db
 from .models import Categoria
-from .schemas import CategoriaOut
+from .schemas import CategoriaOut, ConsumerCatalogoOut
+from .services.catalogo import montar_catalogo_publico
 from .controllers import (
     auth_profile,
     admin_categorias,
@@ -72,6 +73,11 @@ async def health():
 async def listar_categorias(db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(Categoria).order_by(Categoria.nome))
     return result.scalars().all()
+
+
+@app.get("/catalogo", response_model=ConsumerCatalogoOut, tags=["catálogo público"])
+async def consultar_catalogo_publico(db: AsyncSession = Depends(get_db)):
+    return await montar_catalogo_publico(db)
 
 
 @app.get("/db-test")

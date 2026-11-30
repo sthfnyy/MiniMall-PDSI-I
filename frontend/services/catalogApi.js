@@ -101,6 +101,16 @@ export async function getMerchantCatalog(request = apiRequest) {
   return adaptConsumerCatalog(payload);
 }
 
+export async function getPublicCatalog(fetcher = fetch) {
+  const apiUrl = import.meta.env?.VITE_API_URL || "http://127.0.0.1:8000";
+  const response = await fetcher(`${apiUrl}/catalogo`);
+  if (!response.ok) {
+    throw new Error(`Erro na API: HTTP ${response.status}`);
+  }
+  const payload = await response.json();
+  return adaptConsumerCatalog(payload);
+}
+
 export function roleUsesRealCatalog(role) {
   return role === "consumidor" || role === "admin" || role === "lojista";
 }
