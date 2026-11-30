@@ -377,8 +377,10 @@ class ConsumerCatalogoProdutoOut(BaseModel):
     titulo: str
     descricao: str | None
     preco_base: Decimal
+    preco_promocional: Decimal | None = None
     foto_principal_url: str | None
     ativo: bool
+    variacoes: list["VariacaoProdutoOut"] = Field(default_factory=list)
 
 
 class ConsumerCatalogoOut(BaseModel):
