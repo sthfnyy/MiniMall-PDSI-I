@@ -13,13 +13,13 @@ Este documento apresenta o **roteiro completo em 10 slides** para a apresentaç�
 * **Layout limpo e centralizado (ou alinhado à esquerda com bloco de destaque):**
   * **Topo:** Nome do projeto (`MiniMall — Plataforma de Vitrine Local`) em fonte grande e negrito, com o subtítulo da disciplina logo abaixo.
   * **Centro:** Lista horizontal ou em linha única com os nomes dos 4 integrantes e seus usuários do GitHub.
-  * **Rodapé (faixa de métricas):** 3 pequenos cartões/badges lado a lado destacando os números gerais do repositório (`72 Issues`, `41 PRs (40 mergeados)`, `~11 semanas`) para causar impacto logo na abertura.
+  * **Rodapé (faixa de métricas):** 3 pequenos cartões/badges lado a lado destacando os números gerais do repositório (`74 Issues`, `45 PRs (44 mergeados)`, `420 testes automatizados`) para causar impacto logo na abertura.
 
 ### Texto do Slide
 * **Título:** MiniMall — Plataforma de Vitrine Local
 * **Subtítulo:** Projeto e Desenvolvimento de Sistemas de Informação I (UFPI)
 * **Equipe:** Sthefany Moura (`sthfnyy`), Eurikelly Delmondes (`Kellyy-E`), Rober Batista (`roberbsa`) e Caio Rubens (`Crubensf`)
-* **Números do Repositório:** 72 Issues | 41 Pull Requests (40 mergeados) | ~11 semanas
+* **Números do Repositório:** 74 Issues | 45 Pull Requests (44 mergeados) | 420 testes automatizados | ~12 semanas
 
 ### O que falar
 > "Apresentamos o MiniMall, uma plataforma web desenvolvida ao longo da disciplina para conectar pequenos e médios lojistas locais a consumidores, organizada por meio de um fluxo ágil e versionado no GitHub."
@@ -77,8 +77,8 @@ Este documento apresenta o **roteiro completo em 10 slides** para a apresentaç�
 ### Texto do Slide
 1. **Planejamento:** Abertura de Issues com labels (`FrontEnd`, `BackEnd`, `Reunião de alinhamento`) e responsáveis.
 2. **Isolamento:** Criação de branches por tarefa (`feature/35-...`, `fix/whatsapp-...`, `test/...`).
-3. **Integração:** Entrega via Pull Requests (40 PRs mergeados na `main`).
-4. **Qualidade:** Testes automatizados (`node --test` no front e testes de API no back) e reuniões de alinhamento (`#38`).
+3. **Integração:** Entrega via Pull Requests (44 PRs mergeados na `main`).
+4. **Qualidade:** 420 testes automatizados (`256` no backend + `164` no frontend) e reuniões de alinhamento (`#38`).
 
 ### O que falar
 > "Todo o desenvolvimento seguiu o fluxo Issue → Branch → Pull Request → Merge na `main`. Isso garantiu rastreabilidade completa de cada funcionalidade entregue e permitiu integrar os quatro módulos do sistema — Público, Consumidor, Lojista e Administrador — sobre a mesma base FastAPI e Supabase."
@@ -89,18 +89,18 @@ Este documento apresenta o **roteiro completo em 10 slides** para a apresentaç�
 
 ### Como estruturar as informações no slide
 * **Layout de panorama cronológico (`linha-do-tempo-desenvolvimento.svg`):**
-  * **Topo:** Título + faixa temporal (`10/09/2026 – 29/11/2026 • 5 Fases • 11 Semanas`).
+  * **Topo:** Título + faixa temporal (`10/09/2026 – 30/11/2026 • 5 Fases • 12 Semanas`).
   * **Área principal:** Inserir o SVG [`docs/linha-do-tempo-desenvolvimento.svg`](linha-do-tempo-desenvolvimento.svg) em tela cheia. Ele alterna os marcos acima e abaixo da linha central para equilibrar a densidade visual.
   * **Função na apresentação:** Serve como slide de transição entre a visão estrutural do projeto e o detalhamento cronológico das entregas nos Slides 6 a 9.
 
 ### Texto do Slide
-* **Período:** `10/09/2026` a `29/11/2026` (~11 semanas de projeto).
+* **Período:** `10/09/2026` a `30/11/2026` (~12 semanas de projeto).
 * **5 Macro-Fases:**
   1. **Concepção & Design** (10/09 – 25/09)
   2. **Fundação Técnica** (24/09 – 03/10)
   3. **APIs & Integrações** (05/10 – 18/10)
   4. **Lojista, Segurança & Catálogo Real** (24/10 – 08/11)
-  5. **Ciclo Ponta a Ponta & Entrega Final** (09/11 – 29/11)
+  5. **Ciclo Ponta a Ponta & Entrega Final** (09/11 – 30/11)
 
 ### O que falar
 > "Ao longo de 11 semanas, dividimos o desenvolvimento em cinco fases incrementais: começamos pela modelagem e prototipagem, erguemos as telas e o banco base, integramos as APIs principais, reforçamos a segurança com testes e upload real, e fechamos o ciclo completo de compra, contestação e avaliação."
@@ -168,26 +168,28 @@ Este documento apresenta o **roteiro completo em 10 slides** para a apresentaç�
 
 ---
 
-## Slide 9: Fase 5 — Fluxo Ponta a Ponta e Entrega Final (09/11 – 29/11)
+## Slide 9: Fase 5 — Fluxo Ponta a Ponta e Entrega Final (09/11 – 30/11)
 
 ### Como estruturar as informações no slide
-* **Layout em fluxo sequencial (5 etapas conectadas da esquerda para a direita ou em escada) + rodapé de validação:**
+* **Layout em fluxo sequencial (5 etapas conectadas da esquerda para a direita ou em escada) + rodapé de fechamento:**
   * Mostre o ciclo de confiança como **5 passos numerados ligados por setas**:
     1. **Consumidor:** Registra Intenção de Contato → WhatsApp (`PR #114`, `#116`)
     2. **Lojista:** Confirma ou não reconhece a venda (`PR #115`) + acompanha reviews (`PR #104`)
     3. **Consumidor:** Contesta compra com comprovante (`PR #117`)
-    4. **Administrador:** Analisa e decide a contestação (`PR #118`)
+    4. **Administrador:** Analisa e decide a contestação (`PR #118`) + analisa catálogo real das lojas (`PRs #123–#124`)
     5. **Sistema:** Libera avaliação e pontos apenas para compras elegíveis (`PR #120`)
-  * **Rodapé do slide:** Caixa discreta informando a **Validação Final** (`#119` — revisão geral do backend e atualização do `README.md`).
+  * **Rodapé do slide (Fechamento Final):** Destacar a finalização 100% do Painel do Lojista (`#125` / `PR #126`: categoria persistida, upload de logo, galeria de fotos e dashboard de métricas) e a revisão geral do backend (`#119`).
 
 ### Texto do Slide
 * **Fechamento do Ciclo de Compra e Confiança:**
   * Consumidor clica em contato → registra **Intenção de Contato** antes de abrir o WhatsApp (`PR #114`, `#116`).
   * Lojista visualiza o painel e **confirma ou não reconhece** a compra (`PR #115`) + acompanha avaliações (`PR #104`).
-  * Consumidor pode **contestar compra** com comprovante (`PR #117`).
-  * Administrador **analisa a contestação** (`PR #118`).
+  * Consumidor pode **contestar compra** com comprovante (`PR #117`) e Administrador **analisa a contestação** (`PR #118`).
   * Avaliação restrita a **compras elegíveis** (`PR #120`).
-* **Validação Final:** Revisão geral do backend (`#119`) e atualização do `README.md`.
+* **Refinamentos Finais (30/11):**
+  * Exibição de tamanhos no catálogo (`PR #122`) e análise de catálogo das lojas pelo Admin (`#121`, `PRs #123–#124`).
+  * Integração 100% do Painel do Lojista: categoria da loja, upload de logo, galeria de fotos e **Dashboard de Métricas / Visão Geral** (`#125`, `PR #126`).
+  * Revisão geral do backend (`#119`) e suíte com **420 testes automatizados**.
 
 ### O que falar
 > "Na reta final, fechamos a regra de negócio mais importante do MiniMall: garantir que avaliações e pontos venham de compras reais, integrando consumidor, lojista e administrador em um ciclo auditável."

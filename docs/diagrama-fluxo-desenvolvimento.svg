@@ -26,7 +26,7 @@
   </text>
   <rect x="970" y="25" width="262" height="36" rx="18" fill="#d9f66f"/>
   <text x="1101" y="48" class="sans" font-size="13" font-weight="700" fill="#182f22" text-anchor="middle">
-    72 Issues • 41 PRs • 40 Mergeados
+    74 Issues • 45 PRs • 44 Mergeados
   </text>
 
   <!-- SECTION 1: GITHUB WORKFLOW -->
@@ -83,7 +83,7 @@
   <text x="820" y="204" class="sans" font-size="12" fill="#4f564c">Abertura de PR vinculado</text>
   <text x="820" y="220" class="sans" font-size="12" fill="#4f564c">à Issue para revisão:</text>
   <rect x="820" y="232" width="180" height="22" rx="6" fill="#eaf1d4"/>
-  <text x="910" y="247" class="sans" font-size="11" font-weight="700" fill="#254b35" text-anchor="middle">41 PRs • PR #24 ao #120</text>
+  <text x="910" y="247" class="sans" font-size="11" font-weight="700" fill="#254b35" text-anchor="middle">45 PRs • PR #24 ao #126</text>
 
   <!-- Arrow 4->5 -->
   <line x1="1020" y1="206" x2="1050" y2="206" stroke="#d9f66f" stroke-width="2.5" marker-end="url(#arrow-lime)"/>
@@ -93,7 +93,7 @@
   <rect x="1072" y="156" width="28" height="28" rx="14" fill="#182f22"/>
   <text x="1086" y="175" class="sans" font-size="14" font-weight="700" fill="#d9f66f" text-anchor="middle">5</text>
   <text x="1108" y="175" class="sans" font-size="15" font-weight="700" fill="#182f22">Merge main</text>
-  <text x="1072" y="204" class="sans" font-size="12" font-weight="600" fill="#20261f">40 PRs integrados</text>
+  <text x="1072" y="204" class="sans" font-size="12" font-weight="600" fill="#20261f">44 PRs integrados</text>
   <text x="1072" y="220" class="sans" font-size="12" font-weight="600" fill="#20261f">com fechamento</text>
   <text x="1072" y="236" class="sans" font-size="12" font-weight="600" fill="#20261f">automático da Issue</text>
 
@@ -146,12 +146,12 @@
   <text x="680" y="398" class="sans" font-size="12" font-weight="700" fill="#254b35">Responsável:</text>
   <text x="680" y="415" class="sans" font-size="10" fill="#20261f">Eurikelly Delmondes (Kellyy-E) • sthfnyy (#115)</text>
   <line x1="680" y1="428" x2="908" y2="428" stroke="#dedfd8" stroke-width="1"/>
-  <text x="680" y="448" class="sans" font-size="12" fill="#4f564c">• Perfil da loja e aprovação</text>
-  <text x="680" y="468" class="sans" font-size="12" fill="#4f564c">• CRUD de produtos + Storage</text>
-  <text x="680" y="488" class="sans" font-size="12" fill="#4f564c">• Painel de avaliações da loja</text>
+  <text x="680" y="448" class="sans" font-size="12" fill="#4f564c">• Loja, categoria e logo (#125)</text>
+  <text x="680" y="468" class="sans" font-size="12" fill="#4f564c">• CRUD + galeria de fotos</text>
+  <text x="680" y="488" class="sans" font-size="12" fill="#4f564c">• Visão Geral/métricas e reviews</text>
   <text x="680" y="508" class="sans" font-size="12" fill="#4f564c">• Confirmação de compra (#115)</text>
   <rect x="680" y="520" width="228" height="22" rx="6" fill="#eaf1d4"/>
-  <text x="794" y="535" class="sans" font-size="11" font-weight="600" fill="#254b35" text-anchor="middle">PR #49–#51, #89, #93–#104, #115</text>
+  <text x="794" y="535" class="sans" font-size="11" font-weight="600" fill="#254b35" text-anchor="middle">PR #49–#51, #89–#104, #115, #126</text>
 
   <!-- Arrow M3 -> M4 -->
   <line x1="932" y1="442" x2="960" y2="442" stroke="#d9f66f" stroke-width="2.5" marker-end="url(#arrow-lime)"/>
@@ -169,7 +169,7 @@
   <text x="986" y="488" class="sans" font-size="12" fill="#4f564c">• Usuários, Categorias e Reviews</text>
   <text x="986" y="508" class="sans" font-size="12" fill="#4f564c">• Análise de contestações (#118)</text>
   <rect x="986" y="520" width="226" height="22" rx="6" fill="#eaf1d4"/>
-  <text x="1099" y="535" class="sans" font-size="11" font-weight="600" fill="#254b35" text-anchor="middle">PR #24, #25, #56, #58, #118</text>
+  <text x="1099" y="535" class="sans" font-size="11" font-weight="600" fill="#254b35" text-anchor="middle">PR #24, #25, #56, #58, #118, #123</text>
 
   <!-- SECTION 3: INFRASTRUCTURE BAR -->
   <rect x="48" y="582" width="1184" height="102" rx="16" fill="#182f22" stroke="#3b684e" stroke-width="1.5"/>

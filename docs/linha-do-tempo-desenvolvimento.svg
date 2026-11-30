@@ -20,7 +20,7 @@
   </text>
   <rect x="1010" y="25" width="222" height="36" rx="18" fill="#d9f66f"/>
   <text x="1121" y="48" class="sans" font-size="13" font-weight="700" fill="#182f22" text-anchor="middle">
-    5 Fases • 11 Semanas
+    5 Fases • 12 Semanas
   </text>
 
   <!-- Central Horizontal Timeline Axis -->
@@ -89,12 +89,12 @@
   <line x1="1120" y1="350" x2="1120" y2="310" stroke="#fafbf7" stroke-width="2.5"/>
   <rect x="912" y="114" width="320" height="196" rx="16" fill="#d9f66f" stroke="#182f22" stroke-width="1.5"/>
   <rect x="928" y="128" width="128" height="24" rx="12" fill="#182f22"/>
-  <text x="992" y="144" class="sans" font-size="11" font-weight="700" fill="#d9f66f" text-anchor="middle">09/11 – 29/11</text>
+  <text x="992" y="144" class="sans" font-size="11" font-weight="700" fill="#d9f66f" text-anchor="middle">09/11 – 30/11</text>
   <text x="928" y="174" class="sans" font-size="16" font-weight="700" fill="#182f22">Fase 5: Ponta a Ponta &amp; Final</text>
-  <text x="928" y="198" class="sans" font-size="12" font-weight="500" fill="#20261f">• Painel de avaliações Lojista (PR #104)</text>
-  <text x="928" y="218" class="sans" font-size="12" font-weight="500" fill="#20261f">• Intenção WhatsApp &amp; Compra (PR #114–#116)</text>
-  <text x="928" y="238" class="sans" font-size="12" font-weight="500" fill="#20261f">• Contestações + Análise Admin (PR #117–#118)</text>
-  <text x="928" y="258" class="sans" font-size="12" font-weight="500" fill="#20261f">• Avaliação elegível (#120) &amp; Revisão (#119)</text>
+  <text x="928" y="198" class="sans" font-size="12" font-weight="500" fill="#20261f">• WhatsApp, Compras e Contestações (#114–#118)</text>
+  <text x="928" y="218" class="sans" font-size="12" font-weight="500" fill="#20261f">• Avaliação elegível (#120) &amp; Revisão (#119)</text>
+  <text x="928" y="238" class="sans" font-size="12" font-weight="500" fill="#20261f">• Análise/Catálogo lojas Admin (#122–#124)</text>
+  <text x="928" y="258" class="sans" font-size="12" font-weight="500" fill="#20261f">• 100% Lojista: Logo, Galeria e Métricas (#126)</text>
   <text x="928" y="288" class="sans" font-size="11" font-weight="700" fill="#182f22">Kellyy-E • sthfnyy • roberbsa</text>
 
   <!-- Bottom Summary Banner -->

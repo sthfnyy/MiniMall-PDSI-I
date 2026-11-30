@@ -96,13 +96,19 @@ export async function getAdminCatalog(request = apiRequest) {
   return adaptConsumerCatalog(payload);
 }
 
+export async function getMerchantCatalog(request = apiRequest) {
+  const payload = await request("/lojista/catalogo");
+  return adaptConsumerCatalog(payload);
+}
+
 export function roleUsesRealCatalog(role) {
-  return role === "consumidor" || role === "admin";
+  return role === "consumidor" || role === "admin" || role === "lojista";
 }
 
 export async function getCatalogForRole(role, request = apiRequest) {
   if (role === "consumidor") return getConsumerCatalog(request);
   if (role === "admin") return getAdminCatalog(request);
+  if (role === "lojista") return getMerchantCatalog(request);
   return null;
 }
 

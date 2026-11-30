@@ -157,10 +157,10 @@ test("admin usa endpoint real e preserva preços e variações", async () => {
   assert.deepEqual(catalog.products[0].variations, ["38"]);
 });
 
-test("seleção do catálogo real inclui admin e consumidor, mas não visitante ou lojista", async () => {
+test("seleção do catálogo real inclui admin, consumidor e lojista, mas não visitante", async () => {
   assert.equal(roleUsesRealCatalog("admin"), true);
   assert.equal(roleUsesRealCatalog("consumidor"), true);
-  assert.equal(roleUsesRealCatalog("lojista"), false);
+  assert.equal(roleUsesRealCatalog("lojista"), true);
   assert.equal(roleUsesRealCatalog(undefined), false);
 
   const calls = [];
@@ -170,8 +170,9 @@ test("seleção do catálogo real inclui admin e consumidor, mas não visitante 
   };
   await getCatalogForRole("admin", request);
   await getCatalogForRole("consumidor", request);
-  assert.equal(await getCatalogForRole("lojista", request), null);
-  assert.deepEqual(calls, ["/admin/catalogo", "/consumidor/catalogo"]);
+  await getCatalogForRole("lojista", request);
+  assert.equal(await getCatalogForRole(undefined, request), null);
+  assert.deepEqual(calls, ["/admin/catalogo", "/consumidor/catalogo", "/lojista/catalogo"]);
 });
 
 test("App não retorna admin ao catálogo demo/localStorage", () => {

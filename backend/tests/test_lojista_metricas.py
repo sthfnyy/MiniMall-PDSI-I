@@ -170,6 +170,33 @@ class LojistaMetricasTestCase(unittest.TestCase):
 
         self.assertEqual(response.status_code, 403)
 
+    def test_lojista_consulta_catalogo_real(self):
+        class EmptyScalars:
+            def all(self):
+                return []
+
+        class EmptyResult:
+            def scalars(self):
+                return EmptyScalars()
+
+        class CatalogSession:
+            async def execute(self, _stmt):
+                return EmptyResult()
+
+        async def override_profile():
+            return SimpleNamespace(id=uuid.uuid4(), role=UserRole.lojista)
+
+        async def override_db():
+            yield CatalogSession()
+
+        app.dependency_overrides[get_current_profile] = override_profile
+        app.dependency_overrides[get_db] = override_db
+
+        response = self.client.get("/lojista/catalogo")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {"lojas": [], "produtos": [], "categorias": []})
+
 
 if __name__ == "__main__":
     unittest.main()
