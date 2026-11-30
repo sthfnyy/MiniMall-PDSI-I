@@ -209,23 +209,7 @@ export default function Moderation({ notify }) {
                 </small>
               </div>
 
-              <div className="row">
-                <button
-                  className="outline"
-                  disabled={processing}
-                  onClick={() => openRejectModal(store)}
-                >
-                  Rejeitar
-                </button>
-
-                <button
-                  className="primary"
-                  disabled={processing}
-                  onClick={() => handleApprove(store)}
-                >
-                  Aprovar
-                </button>
-              </div>
+              <small>Analise os dados e o catálogo na aba Lojas.</small>
             </article>
           ))}
       </section>

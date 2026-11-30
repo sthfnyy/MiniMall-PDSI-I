@@ -37,14 +37,23 @@ export async function getPendingStores() {
   return apiRequest("/admin/lojas?status_filtro=pendente");
 }
 
-export async function approveAdminStore(id) {
-  return apiRequest(`/admin/lojas/${id}/aprovar`, {
+export async function getAdminStores(status = "", request = apiRequest) {
+  const query = status ? `?status_filtro=${encodeURIComponent(status)}` : "";
+  return request(`/admin/lojas${query}`);
+}
+
+export async function getAdminStoreDetail(id, request = apiRequest) {
+  return request(`/admin/lojas/${id}`);
+}
+
+export async function approveAdminStore(id, request = apiRequest) {
+  return request(`/admin/lojas/${id}/aprovar`, {
     method: "PATCH",
   });
 }
 
-export async function rejectAdminStore(id, motivo_rejeicao) {
-  return apiRequest(`/admin/lojas/${id}/rejeitar`, {
+export async function rejectAdminStore(id, motivo_rejeicao, request = apiRequest) {
+  return request(`/admin/lojas/${id}/rejeitar`, {
     method: "PATCH",
     body: JSON.stringify({ motivo_rejeicao }),
   });

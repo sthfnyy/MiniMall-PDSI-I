@@ -30,7 +30,62 @@ class LojaOut(BaseModel):
 
 
 class RejeitarLojaIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     motivo_rejeicao: str
+
+    @field_validator("motivo_rejeicao")
+    @classmethod
+    def validar_motivo(cls, value: str) -> str:
+        value = value.strip()
+        if not 3 <= len(value) <= 1000:
+            raise ValueError("O motivo deve ter entre 3 e 1000 caracteres")
+        return value
+
+
+class AdminLojistaResumoOut(BaseModel):
+    id: uuid.UUID
+    nome_completo: str
+    telefone: str | None = None
+
+
+class AdminLojaProdutoOut(BaseModel):
+    id: uuid.UUID
+    titulo: str
+    descricao: str | None = None
+    preco_base: Decimal
+    preco_promocional: Decimal | None = None
+    categoria: str
+    foto_principal_url: str | None = None
+    ativo: bool
+    fotos: list["ProdutoFotoOut"] = Field(default_factory=list)
+    variacoes: list["VariacaoProdutoOut"] = Field(default_factory=list)
+
+
+class AdminLojaDetalheOut(BaseModel):
+    id: uuid.UUID
+    nome_loja: str
+    descricao: str | None = None
+    endereco_logradouro: str | None = None
+    endereco_numero: str | None = None
+    endereco_bairro: str | None = None
+    endereco_cidade: str
+    endereco_uf: str
+    endereco_cep: str | None = None
+    horario_funcionamento: dict | None = None
+    whatsapp: str
+    instagram: str | None = None
+    facebook: str | None = None
+    logo_url: str | None = None
+    status: StatusLoja
+    motivo_rejeicao: str | None = None
+    aprovado_por: uuid.UUID | None = None
+    aprovado_em: datetime | None = None
+    criado_em: datetime
+    atualizado_em: datetime
+    lojista: AdminLojistaResumoOut
+    produtos: list[AdminLojaProdutoOut] = Field(default_factory=list)
+    quantidade_produtos: int = 0
 
 
 class UsuarioOut(BaseModel):

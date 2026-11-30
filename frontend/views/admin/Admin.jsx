@@ -4,11 +4,13 @@ import Dashboard from "./Dashboard";
 import Moderation from "./Moderation";
 import PurchaseContests from "./PurchaseContests";
 import Registrations from "./Registrations";
+import Stores from "./Stores";
 export default function Admin(props) {
   const [page, setPage] = useState("dashboard");
   const pages = [
     ["dashboard", "Dados da Plataforma"],
     ["moderation", "Moderação"],
+    ["stores", "Lojas"],
     ["registrations", "Gestão de Cadastros"],
     ["purchase-contests", "Contestações de compras"],
   ];
@@ -35,6 +37,8 @@ export default function Admin(props) {
         <Moderation {...props} />
       ) : page === "purchase-contests" ? (
         <PurchaseContests notify={props.notify} />
+      ) : page === "stores" ? (
+        <Stores notify={props.notify} />
       ) : (
         <Registrations {...props} />
       )}
