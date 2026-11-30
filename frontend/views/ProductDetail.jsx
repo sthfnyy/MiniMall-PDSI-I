@@ -63,7 +63,7 @@ export default function ProductDetail({
           <p>{p.description}</p>
           <h4>Opções disponíveis</h4>
           <div className="variation-list">
-            {p.variations.map((v) => (
+            {(p.variations || []).map((v) => (
               <button
                 className={variation === v ? "selected" : ""}
                 key={v}
@@ -72,6 +72,9 @@ export default function ProductDetail({
                 {v}
               </button>
             ))}
+            {(!p.variations || p.variations.length === 0) && (
+              <span className="muted">Indisponível</span>
+            )}
           </div>
           <small>Consulte a disponibilidade com a loja.</small>
           <button

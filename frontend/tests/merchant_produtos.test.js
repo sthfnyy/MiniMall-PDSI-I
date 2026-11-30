@@ -231,6 +231,10 @@ test("updateMerchantProduct envia PATCH /lojista/produtos/{id}", async () => {
       preco_base: "130.00",
       preco_promocional: null,
       ativo: false,
+      variacoes: [
+        { id: "v1", tamanho: "P", ativo: true },
+        { id: "v2", tamanho: "M", ativo: true },
+      ],
     };
   };
 
@@ -242,6 +246,7 @@ test("updateMerchantProduct envia PATCH /lojista/produtos/{id}", async () => {
       price: 130,
       hasPromotion: false,
       active: false,
+      variations: ["P", "M"],
     },
     request,
   );
@@ -255,8 +260,13 @@ test("updateMerchantProduct envia PATCH /lojista/produtos/{id}", async () => {
   assert.equal(body.preco_base, 130);
   assert.equal(body.preco_promocional, null);
   assert.equal(body.ativo, false);
+  assert.deepEqual(body.variacoes, [
+    { tamanho: "P", ativo: true },
+    { tamanho: "M", ativo: true },
+  ]);
 
   assert.equal(updated.name, "Vestido Floral Atualizado");
+  assert.deepEqual(updated.variations, ["P", "M"]);
 });
 
 test("deleteMerchantProduct envia DELETE /lojista/produtos/{id}", async () => {

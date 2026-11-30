@@ -76,6 +76,18 @@ def criar_produto(loja_id, categoria_id, ativo=True):
     )
 
 
+def criar_variacao(produto_id, tamanho, ativo=True):
+    return SimpleNamespace(
+        id=uuid.uuid4(),
+        produto_id=produto_id,
+        tamanho=tamanho,
+        cor=None,
+        preco=None,
+        sku=None,
+        ativo=ativo,
+    )
+
+
 class ConsumerCatalogoTestCase(unittest.TestCase):
     def setUp(self):
         app.dependency_overrides.clear()
@@ -102,7 +114,13 @@ class ConsumerCatalogoTestCase(unittest.TestCase):
         loja = criar_loja()
         categoria = SimpleNamespace(id=uuid.uuid4(), nome="Vestuário")
         produto = criar_produto(loja.id, categoria.id)
-        self.autenticar([[loja], [produto], [categoria]])
+        variacoes = [
+            criar_variacao(produto.id, "P"),
+            criar_variacao(produto.id, "M"),
+            criar_variacao(produto.id, "G"),
+            criar_variacao(produto.id, "GG"),
+        ]
+        self.autenticar([[loja], [produto], [categoria], variacoes])
 
         response = self.client.get("/consumidor/catalogo")
 
@@ -114,6 +132,45 @@ class ConsumerCatalogoTestCase(unittest.TestCase):
         self.assertEqual(body["categorias"][0]["id"], str(categoria.id))
         self.assertNotIn("lojista_id", body["lojas"][0])
         self.assertNotIn("motivo_rejeicao", body["lojas"][0])
+        self.assertEqual(
+            [variacao["tamanho"] for variacao in body["produtos"][0]["variacoes"]],
+            ["P", "M", "G", "GG"],
+        )
+
+    def test_catalogo_retorna_numeracoes_tamanho_unico_e_ignora_inativas(self):
+        loja = criar_loja()
+        categoria = SimpleNamespace(id=uuid.uuid4(), nome="Calçados")
+        calcado = criar_produto(loja.id, categoria.id)
+        calcado.titulo = "Sandália"
+        unico = criar_produto(loja.id, categoria.id)
+        unico.titulo = "Vestido"
+        sem_tamanho = criar_produto(loja.id, categoria.id)
+        sem_tamanho.titulo = "Bolsa"
+        variacoes = [
+            criar_variacao(calcado.id, "37"),
+            criar_variacao(calcado.id, "38"),
+            criar_variacao(calcado.id, "39"),
+            criar_variacao(calcado.id, "40"),
+            criar_variacao(unico.id, "Tamanho Único"),
+        ]
+        session = self.autenticar(
+            [[loja], [calcado, unico, sem_tamanho], [categoria], variacoes]
+        )
+
+        response = self.client.get("/consumidor/catalogo")
+
+        self.assertEqual(response.status_code, 200)
+        produtos = {produto["titulo"]: produto for produto in response.json()["produtos"]}
+        self.assertEqual(
+            [v["tamanho"] for v in produtos["Sandália"]["variacoes"]],
+            ["37", "38", "39", "40"],
+        )
+        self.assertEqual(
+            [v["tamanho"] for v in produtos["Vestido"]["variacoes"]],
+            ["Tamanho Único"],
+        )
+        self.assertEqual(produtos["Bolsa"]["variacoes"], [])
+        self.assertIn("variacoes_produto.ativo IS true", str(session.statements[3]))
 
     def test_consultas_filtram_lojas_aprovadas_e_produtos_ativos(self):
         session = self.autenticar([[], [], []])
