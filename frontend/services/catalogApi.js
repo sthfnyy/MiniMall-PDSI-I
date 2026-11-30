@@ -71,9 +71,15 @@ export function adaptConsumerCatalog(payload = {}) {
       name: product.titulo,
       description: product.descricao || "",
       price: Number(product.preco_base),
-      sale: 0,
+      sale: product.preco_promocional != null ? Number(product.preco_promocional) : 0,
       image: product.foto_principal_url || "",
-      variations: normalizeCatalogVariations(product.variacoes),
+      variations: Array.isArray(product.variacoes)
+        ? product.variacoes
+            .filter((variation) => variation?.ativo !== false)
+            .map((variation) => variation.tamanho || variation.cor || variation.sku || "")
+            .map((value) => String(value).trim())
+            .filter(Boolean)
+        : [],
       active: product.ativo,
     })),
     categories: categories.map((category) => category.name),
@@ -83,6 +89,21 @@ export function adaptConsumerCatalog(payload = {}) {
 export async function getConsumerCatalog(request = apiRequest) {
   const payload = await request("/consumidor/catalogo");
   return adaptConsumerCatalog(payload);
+}
+
+export async function getAdminCatalog(request = apiRequest) {
+  const payload = await request("/admin/catalogo");
+  return adaptConsumerCatalog(payload);
+}
+
+export function roleUsesRealCatalog(role) {
+  return role === "consumidor" || role === "admin";
+}
+
+export async function getCatalogForRole(role, request = apiRequest) {
+  if (role === "consumidor") return getConsumerCatalog(request);
+  if (role === "admin") return getAdminCatalog(request);
+  return null;
 }
 
 export async function loadCatalogForMode(useRealApi, request = apiRequest) {
