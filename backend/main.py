@@ -9,6 +9,7 @@ from .schemas import CategoriaOut
 from .controllers import (
     auth_profile,
     admin_categorias,
+    admin_catalogo,
     admin_contestacoes,
     admin_lojas,
     admin_moderacao,
@@ -39,6 +40,7 @@ app.add_middleware(
 )
 
 app.include_router(auth_profile.router)
+app.include_router(admin_catalogo.router)
 app.include_router(admin_lojas.router)
 app.include_router(admin_moderacao.router)
 app.include_router(admin_categorias.router)

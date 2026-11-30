@@ -71,8 +71,21 @@ def criar_produto(loja_id, categoria_id, ativo=True):
         titulo="Camisa",
         descricao="Camisa de algodão",
         preco_base=Decimal("59.90"),
+        preco_promocional=Decimal("49.90"),
         foto_principal_url="https://example.com/camisa.png",
         ativo=ativo,
+    )
+
+
+def criar_variacao(produto_id, tamanho="M"):
+    return SimpleNamespace(
+        id=uuid.uuid4(),
+        produto_id=produto_id,
+        tamanho=tamanho,
+        cor=None,
+        preco=None,
+        sku=None,
+        ativo=True,
     )
 
 
@@ -102,7 +115,8 @@ class ConsumerCatalogoTestCase(unittest.TestCase):
         loja = criar_loja()
         categoria = SimpleNamespace(id=uuid.uuid4(), nome="Vestuário")
         produto = criar_produto(loja.id, categoria.id)
-        self.autenticar([[loja], [produto], [categoria]])
+        variacao = criar_variacao(produto.id)
+        self.autenticar([[loja], [produto], [categoria], [variacao]])
 
         response = self.client.get("/consumidor/catalogo")
 
@@ -114,6 +128,33 @@ class ConsumerCatalogoTestCase(unittest.TestCase):
         self.assertEqual(body["categorias"][0]["id"], str(categoria.id))
         self.assertNotIn("lojista_id", body["lojas"][0])
         self.assertNotIn("motivo_rejeicao", body["lojas"][0])
+        self.assertEqual(body["produtos"][0]["preco_promocional"], "49.90")
+        self.assertEqual(body["produtos"][0]["variacoes"][0]["tamanho"], "M")
+
+    def test_admin_consulta_o_mesmo_catalogo_real(self):
+        loja = criar_loja()
+        categoria = SimpleNamespace(id=uuid.uuid4(), nome="Calçados")
+        produto = criar_produto(loja.id, categoria.id)
+        produto.titulo = "Tênis Real"
+        variacao = criar_variacao(produto.id, "38")
+        self.autenticar(
+            [[loja], [produto], [categoria], [variacao]],
+            UserRole.admin,
+        )
+
+        response = self.client.get("/admin/catalogo")
+
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertEqual(body["lojas"][0]["nome_loja"], "Loja Centro")
+        self.assertEqual(body["produtos"][0]["titulo"], "Tênis Real")
+        self.assertEqual(body["produtos"][0]["variacoes"][0]["tamanho"], "38")
+
+    def test_catalogo_admin_exige_admin(self):
+        self.assertEqual(self.client.get("/admin/catalogo").status_code, 401)
+        for role in (UserRole.consumidor, UserRole.lojista):
+            self.autenticar([], role)
+            self.assertEqual(self.client.get("/admin/catalogo").status_code, 403)
 
     def test_consultas_filtram_lojas_aprovadas_e_produtos_ativos(self):
         session = self.autenticar([[], [], []])

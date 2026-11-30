@@ -5,9 +5,12 @@ import { seed, rating } from "../services/catalog.js";
 import { searchProducts } from "../services/search.js";
 import {
   adaptConsumerCatalog,
+  getAdminCatalog,
+  getCatalogForRole,
   getConsumerCatalog,
   isRealCatalogId,
   loadCatalogForMode,
+  roleUsesRealCatalog,
   selectCatalogHighlights,
 } from "../services/catalogApi.js";
 import {
@@ -69,11 +72,11 @@ import {
 } from "../services/merchant.js";
 const fresh = () => structuredClone(seed);
 
-test("página da loja recebe o modo de API real do catálogo", () => {
+test("página da loja mantém APIs de avaliação exclusivas do consumidor", () => {
   const appSource = readFileSync(new URL("../App.jsx", import.meta.url), "utf8");
   const storePage = appSource.match(/<StorePage[\s\S]*?\/>/)?.[0] || "";
 
-  assert.match(storePage, /useRealApi=\{useRealCatalog\}/);
+  assert.match(storePage, /useRealApi=\{useRealConsumerCatalog\}/);
 });
 
 test("página e formulário consultam compras elegíveis no backend", () => {
@@ -136,6 +139,46 @@ test("catálogo real preserva UUIDs e vínculo produto para loja", () => {
   assert.equal(catalog.stores[0].id, payload.lojas[0].id);
   assert.equal(catalog.products[0].id, payload.produtos[0].id);
   assert.equal(catalog.products[0].store, catalog.stores[0].id);
+});
+
+test("admin usa endpoint real e preserva preços e variações", async () => {
+  const payload = realCatalogPayload();
+  payload.produtos[0].preco_promocional = "79.90";
+  payload.produtos[0].variacoes = [{ id: "v1", tamanho: "38", ativo: true }];
+  const calls = [];
+
+  const catalog = await getAdminCatalog(async (...args) => {
+    calls.push(args);
+    return payload;
+  });
+
+  assert.deepEqual(calls, [["/admin/catalogo"]]);
+  assert.equal(catalog.products[0].sale, 79.9);
+  assert.deepEqual(catalog.products[0].variations, ["38"]);
+});
+
+test("seleção do catálogo real inclui admin e consumidor, mas não visitante ou lojista", async () => {
+  assert.equal(roleUsesRealCatalog("admin"), true);
+  assert.equal(roleUsesRealCatalog("consumidor"), true);
+  assert.equal(roleUsesRealCatalog("lojista"), false);
+  assert.equal(roleUsesRealCatalog(undefined), false);
+
+  const calls = [];
+  const request = async (url) => {
+    calls.push(url);
+    return realCatalogPayload();
+  };
+  await getCatalogForRole("admin", request);
+  await getCatalogForRole("consumidor", request);
+  assert.equal(await getCatalogForRole("lojista", request), null);
+  assert.deepEqual(calls, ["/admin/catalogo", "/consumidor/catalogo"]);
+});
+
+test("App não retorna admin ao catálogo demo/localStorage", () => {
+  const appSource = readFileSync(new URL("../App.jsx", import.meta.url), "utf8");
+  assert.match(appSource, /roleUsesRealCatalog\(backendProfile\?\.role\)/);
+  assert.match(appSource, /getCatalogForRole\(catalogRole\)/);
+  assert.doesNotMatch(appSource, /const useRealCatalog =[^;]+role === "consumidor"/);
 });
 
 test("catálogo real trata resposta vazia", () => {

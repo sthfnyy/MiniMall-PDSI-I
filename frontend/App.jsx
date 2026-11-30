@@ -44,7 +44,11 @@ import { Modal, Empty } from "./components/ui";
 import { money, price } from "./services/catalog";
 import { loadData, saveData } from "./services/storage";
 import { saveConsumerProfile } from "./services/profile.js";
-import { getConsumerCatalog, isRealCatalogId } from "./services/catalogApi.js";
+import {
+  getCatalogForRole,
+  isRealCatalogId,
+  roleUsesRealCatalog,
+} from "./services/catalogApi.js";
 import {
   addConsumerFavorite,
   deleteConsumerFavorite,
@@ -192,9 +196,11 @@ export default function App() {
 
   useEffect(() => {
     let active = true;
-    const isRealConsumer = Boolean(authSession?.access_token) && backendProfile?.role === "consumidor";
+    const catalogRole = backendProfile?.role;
+    const shouldLoadRealCatalog = Boolean(authSession?.access_token) && roleUsesRealCatalog(catalogRole);
+    const isRealConsumer = catalogRole === "consumidor";
 
-    if (!isRealConsumer) {
+    if (!shouldLoadRealCatalog) {
       setRealCatalog(null);
       setCatalogLoading(Boolean(authSession?.access_token) && !backendProfile);
       setCatalogError("");
@@ -207,7 +213,7 @@ export default function App() {
     setRealCatalog(null);
     setCatalogLoading(true);
     setCatalogError("");
-    getConsumerCatalog()
+    getCatalogForRole(catalogRole)
       .then((catalog) => {
         if (active) setRealCatalog(catalog);
       })
@@ -218,13 +224,17 @@ export default function App() {
         if (active) setCatalogLoading(false);
       });
 
-    listConsumerFavorites()
-      .then((favorites) => {
-        if (active) setRealFavoriteIds(favorites.map((favorite) => favorite.produto.id));
-      })
-      .catch(() => {
-        if (active) setRealFavoriteIds([]);
-      });
+    if (isRealConsumer) {
+      listConsumerFavorites()
+        .then((favorites) => {
+          if (active) setRealFavoriteIds(favorites.map((favorite) => favorite.produto.id));
+        })
+        .catch(() => {
+          if (active) setRealFavoriteIds([]);
+        });
+    } else {
+      setRealFavoriteIds([]);
+    }
 
     return () => {
       active = false;
@@ -321,7 +331,8 @@ export default function App() {
   const update = (fn) =>
     setData((prev) => fn(structuredClone(prev)));
 
-  const useRealCatalog = Boolean(authSession?.access_token) && backendProfile?.role === "consumidor";
+  const useRealCatalog = Boolean(authSession?.access_token) && roleUsesRealCatalog(backendProfile?.role);
+  const useRealConsumerCatalog = useRealCatalog && backendProfile?.role === "consumidor";
   const awaitingRealProfile = Boolean(authSession?.access_token) && !backendProfile;
   const catalogData = useRealCatalog || awaitingRealProfile
     ? {
@@ -362,7 +373,7 @@ export default function App() {
     go(`loja/${id}`);
 
   const isFavorite = (productId) => {
-    if (useRealCatalog) return realFavoriteIds.includes(productId);
+    if (useRealConsumerCatalog) return realFavoriteIds.includes(productId);
 
     if (!currentUser || currentUser.role !== "consumidor") {
       return false;
@@ -393,7 +404,7 @@ export default function App() {
       return;
     }
 
-    if (useRealCatalog) {
+    if (useRealConsumerCatalog) {
       if (!isRealCatalogId(product.id)) {
         setToast("Este produto de demonstração não pode ser enviado à API.");
         return;
@@ -513,7 +524,7 @@ export default function App() {
         return;
       }
 
-      if (!useRealCatalog) {
+      if (!useRealConsumerCatalog) {
         setContact(selectedProduct);
         return;
       }
@@ -717,7 +728,7 @@ export default function App() {
             onStore={onStore}
             isFavorite={isFavorite}
             onToggleFavorite={toggleFavorite}
-            useRealApi={useRealCatalog}
+            useRealApi={useRealConsumerCatalog}
           />
         )}
 
@@ -746,7 +757,7 @@ export default function App() {
             }
             isFavorite={isFavorite}
             onToggleFavorite={toggleFavorite}
-            useRealApi={useRealCatalog}
+            useRealApi={useRealConsumerCatalog}
           />
         )}
 
