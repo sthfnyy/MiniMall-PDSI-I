@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <style>
+      .sans { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+      .serif-italic { font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
+    </style>
+    <marker id="arrow-lime" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d9f66f"/>
+    </marker>
+    <marker id="arrow-light" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fafbf7"/>
+    </marker>
+  </defs>
+
+  <!-- Green Background -->
+  <rect width="1280" height="720" fill="#254b35"/>
+
+  <!-- Top Header Bar -->
+  <rect x="0" y="0" width="1280" height="86" fill="#182f22"/>
+  <line x1="0" y1="86" x2="1280" y2="86" stroke="#3b684e" stroke-width="1.5"/>
+  <text x="48" y="54" class="sans" font-size="28" font-weight="700" fill="#fafbf7" letter-spacing="-0.5">
+    minimall<tspan fill="#d9f66f">.</tspan>
+  </text>
+  <text x="200" y="52" class="sans" font-size="20" font-weight="600" fill="#fafbf7">
+    Fluxo de Desenvolvimento no GitHub &amp; Arquitetura Integrada
+  </text>
+  <rect x="970" y="25" width="262" height="36" rx="18" fill="#d9f66f"/>
+  <text x="1101" y="48" class="sans" font-size="13" font-weight="700" fill="#182f22" text-anchor="middle">
+    72 Issues • 41 PRs • 40 Mergeados
+  </text>
+
+  <!-- SECTION 1: GITHUB WORKFLOW -->
+  <text x="48" y="126" class="sans" font-size="13" font-weight="700" fill="#d9f66f" letter-spacing="1.2">
+    1. CICLO DE ENGENHARIA E VERSIONAMENTO (GITFLOW SIMPLIFICADO)
+  </text>
+
+  <!-- Step 1: Issue -->
+  <rect x="48" y="142" width="212" height="128" rx="14" fill="#fafbf7" stroke="#182f22" stroke-width="1.5"/>
+  <rect x="64" y="156" width="28" height="28" rx="14" fill="#d9f66f"/>
+  <text x="78" y="175" class="sans" font-size="14" font-weight="700" fill="#182f22" text-anchor="middle">1</text>
+  <text x="102" y="175" class="sans" font-size="15" font-weight="700" fill="#20261f">Issue &amp; Escopo</text>
+  <text x="64" y="204" class="sans" font-size="12" fill="#4f564c">Abertura de demanda com</text>
+  <text x="64" y="220" class="sans" font-size="12" fill="#4f564c">responsável e labels:</text>
+  <rect x="64" y="232" width="66" height="22" rx="11" fill="#eaf1d4"/>
+  <text x="97" y="247" class="sans" font-size="10.5" font-weight="600" fill="#254b35" text-anchor="middle">FrontEnd</text>
+  <rect x="136" y="232" width="64" height="22" rx="11" fill="#eaf1d4"/>
+  <text x="168" y="247" class="sans" font-size="10.5" font-weight="600" fill="#254b35" text-anchor="middle">BackEnd</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="264" y1="206" x2="294" y2="206" stroke="#d9f66f" stroke-width="2.5" marker-end="url(#arrow-lime)"/>
+
+  <!-- Step 2: Branch -->
+  <rect x="300" y="142" width="212" height="128" rx="14" fill="#fafbf7" stroke="#182f22" stroke-width="1.5"/>
+  <rect x="316" y="156" width="28" height="28" rx="14" fill="#d9f66f"/>
+  <text x="330" y="175" class="sans" font-size="14" font-weight="700" fill="#182f22" text-anchor="middle">2</text>
+  <text x="354" y="175" class="sans" font-size="15" font-weight="700" fill="#20261f">Branch Isolada</text>
+  <text x="316" y="204" class="sans" font-size="12" fill="#4f564c">Desenvolvimento separado</text>
+  <text x="316" y="220" class="sans" font-size="12" fill="#4f564c">da branch principal:</text>
+  <rect x="316" y="232" width="180" height="22" rx="6" fill="#eaf1d4"/>
+  <text x="406" y="247" class="sans" font-size="11" font-weight="600" fill="#254b35" text-anchor="middle">feature/* • feat/* • fix/*</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="516" y1="206" x2="546" y2="206" stroke="#d9f66f" stroke-width="2.5" marker-end="url(#arrow-lime)"/>
+
+  <!-- Step 3: Code & Tests -->
+  <rect x="552" y="142" width="212" height="128" rx="14" fill="#fafbf7" stroke="#182f22" stroke-width="1.5"/>
+  <rect x="568" y="156" width="28" height="28" rx="14" fill="#d9f66f"/>
+  <text x="582" y="175" class="sans" font-size="14" font-weight="700" fill="#182f22" text-anchor="middle">3</text>
+  <text x="606" y="175" class="sans" font-size="15" font-weight="700" fill="#20261f">Código &amp; Testes</text>
+  <text x="568" y="204" class="sans" font-size="12" fill="#4f564c">Commits semânticos e</text>
+  <text x="568" y="220" class="sans" font-size="12" fill="#4f564c">validação automatizada:</text>
+  <rect x="568" y="232" width="180" height="22" rx="6" fill="#eaf1d4"/>
+  <text x="658" y="247" class="sans" font-size="11" font-weight="600" fill="#254b35" text-anchor="middle">node --test • pytest</text>
+
+  <!-- Arrow 3->4 -->
+  <line x1="768" y1="206" x2="798" y2="206" stroke="#d9f66f" stroke-width="2.5" marker-end="url(#arrow-lime)"/>
+
+  <!-- Step 4: PR -->
+  <rect x="804" y="142" width="212" height="128" rx="14" fill="#fafbf7" stroke="#182f22" stroke-width="1.5"/>
+  <rect x="820" y="156" width="28" height="28" rx="14" fill="#d9f66f"/>
+  <text x="834" y="175" class="sans" font-size="14" font-weight="700" fill="#182f22" text-anchor="middle">4</text>
+  <text x="858" y="175" class="sans" font-size="15" font-weight="700" fill="#20261f">Pull Request</text>
+  <text x="820" y="204" class="sans" font-size="12" fill="#4f564c">Abertura de PR vinculado</text>
+  <text x="820" y="220" class="sans" font-size="12" fill="#4f564c">à Issue para revisão:</text>
+  <rect x="820" y="232" width="180" height="22" rx="6" fill="#eaf1d4"/>
+  <text x="910" y="247" class="sans" font-size="11" font-weight="700" fill="#254b35" text-anchor="middle">41 PRs • PR #24 ao #120</text>
+
+  <!-- Arrow 4->5 -->
+  <line x1="1020" y1="206" x2="1050" y2="206" stroke="#d9f66f" stroke-width="2.5" marker-end="url(#arrow-lime)"/>
+
+  <!-- Step 5: Main -->
+  <rect x="1056" y="142" width="176" height="128" rx="14" fill="#d9f66f" stroke="#182f22" stroke-width="1.5"/>
+  <rect x="1072" y="156" width="28" height="28" rx="14" fill="#182f22"/>
+  <text x="1086" y="175" class="sans" font-size="14" font-weight="700" fill="#d9f66f" text-anchor="middle">5</text>
+  <text x="1108" y="175" class="sans" font-size="15" font-weight="700" fill="#182f22">Merge main</text>
+  <text x="1072" y="204" class="sans" font-size="12" font-weight="600" fill="#20261f">40 PRs integrados</text>
+  <text x="1072" y="220" class="sans" font-size="12" font-weight="600" fill="#20261f">com fechamento</text>
+  <text x="1072" y="236" class="sans" font-size="12" font-weight="600" fill="#20261f">automático da Issue</text>
+
+  <!-- SECTION 2: END-TO-END FLOW & OWNERSHIP -->
+  <text x="48" y="314" class="sans" font-size="13" font-weight="700" fill="#d9f66f" letter-spacing="1.2">
+    2. DIVISÃO POR MÓDULOS E FLUXO PONTA A PONTA DO SISTEMA
+  </text>
+
+  <!-- Module 1: Publico -->
+  <rect x="48" y="332" width="268" height="220" rx="16" fill="#fafbf7" stroke="#182f22" stroke-width="1.5"/>
+  <rect x="48" y="332" width="268" height="44" rx="16" fill="#182f22"/>
+  <rect x="48" y="360" width="268" height="16" fill="#182f22"/>
+  <text x="68" y="360" class="sans" font-size="15" font-weight="700" fill="#fafbf7">1. Vitrine Pública &amp; Auth</text>
+  <text x="68" y="398" class="sans" font-size="12" font-weight="700" fill="#254b35">Responsáveis:</text>
+  <text x="68" y="415" class="sans" font-size="12" fill="#20261f">Crubensf • Kellyy-E • sthfnyy</text>
+  <line x1="68" y1="428" x2="296" y2="428" stroke="#dedfd8" stroke-width="1"/>
+  <text x="68" y="448" class="sans" font-size="12" fill="#4f564c">• Vitrine, Busca e Filtros reais</text>
+  <text x="68" y="468" class="sans" font-size="12" fill="#4f564c">• Páginas de Lojas e Produtos</text>
+  <text x="68" y="488" class="sans" font-size="12" fill="#4f564c">• Login e Cadastro (Supabase)</text>
+  <text x="68" y="508" class="sans" font-size="12" fill="#4f564c">• Registro de visualizações (#85)</text>
+  <rect x="68" y="520" width="228" height="22" rx="6" fill="#eaf1d4"/>
+  <text x="182" y="535" class="sans" font-size="11" font-weight="600" fill="#254b35" text-anchor="middle">PR #25, #87, #88, #97, #99</text>
+
+  <!-- Arrow M1 -> M2 -->
+  <line x1="320" y1="442" x2="348" y2="442" stroke="#d9f66f" stroke-width="2.5" marker-end="url(#arrow-lime)"/>
+
+  <!-- Module 2: Consumidor -->
+  <rect x="354" y="332" width="268" height="220" rx="16" fill="#fafbf7" stroke="#182f22" stroke-width="1.5"/>
+  <rect x="354" y="332" width="268" height="44" rx="16" fill="#d9f66f"/>
+  <rect x="354" y="360" width="268" height="16" fill="#d9f66f"/>
+  <text x="374" y="360" class="sans" font-size="15" font-weight="700" fill="#182f22">2. Área do Consumidor</text>
+  <text x="374" y="398" class="sans" font-size="12" font-weight="700" fill="#254b35">Responsável:</text>
+  <text x="374" y="415" class="sans" font-size="12" fill="#20261f">Sthefany Moura (sthfnyy)</text>
+  <line x1="374" y1="428" x2="602" y2="428" stroke="#dedfd8" stroke-width="1"/>
+  <text x="374" y="448" class="sans" font-size="12" fill="#4f564c">• Perfil, Favoritos e Pontos</text>
+  <text x="374" y="468" class="sans" font-size="12" fill="#4f564c">• Intenção de contato WhatsApp</text>
+  <text x="374" y="488" class="sans" font-size="12" fill="#4f564c">• Contestação com comprovante</text>
+  <text x="374" y="508" class="sans" font-size="12" fill="#4f564c">• Avaliação + fotos (+pontos)</text>
+  <rect x="374" y="520" width="228" height="22" rx="6" fill="#eaf1d4"/>
+  <text x="488" y="535" class="sans" font-size="11" font-weight="600" fill="#254b35" text-anchor="middle">PR #46–#71, #114, #117, #120</text>
+
+  <!-- Arrow M2 -> M3 -->
+  <line x1="626" y1="442" x2="654" y2="442" stroke="#d9f66f" stroke-width="2.5" marker-end="url(#arrow-lime)"/>
+
+  <!-- Module 3: Lojista -->
+  <rect x="660" y="332" width="268" height="220" rx="16" fill="#fafbf7" stroke="#182f22" stroke-width="1.5"/>
+  <rect x="660" y="332" width="268" height="44" rx="16" fill="#182f22"/>
+  <rect x="660" y="360" width="268" height="16" fill="#182f22"/>
+  <text x="680" y="360" class="sans" font-size="15" font-weight="700" fill="#d9f66f">3. Painel do Lojista</text>
+  <text x="680" y="398" class="sans" font-size="12" font-weight="700" fill="#254b35">Responsável:</text>
+  <text x="680" y="415" class="sans" font-size="10" fill="#20261f">Eurikelly Delmondes (Kellyy-E) • sthfnyy (#115)</text>
+  <line x1="680" y1="428" x2="908" y2="428" stroke="#dedfd8" stroke-width="1"/>
+  <text x="680" y="448" class="sans" font-size="12" fill="#4f564c">• Perfil da loja e aprovação</text>
+  <text x="680" y="468" class="sans" font-size="12" fill="#4f564c">• CRUD de produtos + Storage</text>
+  <text x="680" y="488" class="sans" font-size="12" fill="#4f564c">• Painel de avaliações da loja</text>
+  <text x="680" y="508" class="sans" font-size="12" fill="#4f564c">• Confirmação de compra (#115)</text>
+  <rect x="680" y="520" width="228" height="22" rx="6" fill="#eaf1d4"/>
+  <text x="794" y="535" class="sans" font-size="11" font-weight="600" fill="#254b35" text-anchor="middle">PR #49–#51, #89, #93–#104, #115</text>
+
+  <!-- Arrow M3 -> M4 -->
+  <line x1="932" y1="442" x2="960" y2="442" stroke="#d9f66f" stroke-width="2.5" marker-end="url(#arrow-lime)"/>
+
+  <!-- Module 4: Admin -->
+  <rect x="966" y="332" width="266" height="220" rx="16" fill="#fafbf7" stroke="#182f22" stroke-width="1.5"/>
+  <rect x="966" y="332" width="266" height="44" rx="16" fill="#d9f66f"/>
+  <rect x="966" y="360" width="266" height="16" fill="#d9f66f"/>
+  <text x="986" y="360" class="sans" font-size="15" font-weight="700" fill="#182f22">4. Painel Administrativo</text>
+  <text x="986" y="398" class="sans" font-size="12" font-weight="700" fill="#254b35">Responsáveis:</text>
+  <text x="986" y="415" class="sans" font-size="12" fill="#20261f">Rober Batista • Crubensf • sthfnyy</text>
+  <line x1="986" y1="428" x2="1212" y2="428" stroke="#dedfd8" stroke-width="1"/>
+  <text x="986" y="448" class="sans" font-size="12" fill="#4f564c">• Dashboard e KPIs gerais</text>
+  <text x="986" y="468" class="sans" font-size="12" fill="#4f564c">• Aprovação/rejeição de lojas</text>
+  <text x="986" y="488" class="sans" font-size="12" fill="#4f564c">• Usuários, Categorias e Reviews</text>
+  <text x="986" y="508" class="sans" font-size="12" fill="#4f564c">• Análise de contestações (#118)</text>
+  <rect x="986" y="520" width="226" height="22" rx="6" fill="#eaf1d4"/>
+  <text x="1099" y="535" class="sans" font-size="11" font-weight="600" fill="#254b35" text-anchor="middle">PR #24, #25, #56, #58, #118</text>
+
+  <!-- SECTION 3: INFRASTRUCTURE BAR -->
+  <rect x="48" y="582" width="1184" height="102" rx="16" fill="#182f22" stroke="#3b684e" stroke-width="1.5"/>
+  <text x="76" y="614" class="sans" font-size="13" font-weight="700" fill="#d9f66f" letter-spacing="1">
+    BASE TECNOLÓGICA DESACOPLADA
+  </text>
+
+  <rect x="76" y="628" width="260" height="38" rx="8" fill="#254b35"/>
+  <text x="206" y="652" class="sans" font-size="13" font-weight="600" fill="#fafbf7" text-anchor="middle">
+    Frontend: React 19 + Vite 6 + Tailwind
+  </text>
+
+  <rect x="358" y="628" width="276" height="38" rx="8" fill="#254b35"/>
+  <text x="496" y="652" class="sans" font-size="13" font-weight="600" fill="#fafbf7" text-anchor="middle">
+    Backend: FastAPI 0.115 + SQLAlchemy 2
+  </text>
+
+  <rect x="656" y="628" width="286" height="38" rx="8" fill="#254b35"/>
+  <text x="799" y="652" class="sans" font-size="13" font-weight="600" fill="#fafbf7" text-anchor="middle">
+    Dados/Auth: Supabase PostgreSQL + JWT
+  </text>
+
+  <rect x="964" y="628" width="240" height="38" rx="8" fill="#d9f66f"/>
+  <text x="1084" y="652" class="sans" font-size="13" font-weight="700" fill="#182f22" text-anchor="middle">
+    Docs &amp; Protótipos: /docs (31 SVGs)
+  </text>
+</svg>

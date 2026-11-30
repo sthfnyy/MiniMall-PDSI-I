@@ -77,6 +77,8 @@ class AdminLojaDetalheOut(BaseModel):
     instagram: str | None = None
     facebook: str | None = None
     logo_url: str | None = None
+    categoria_id: uuid.UUID | None = None
+    categoria_nome: str | None = None
     status: StatusLoja
     motivo_rejeicao: str | None = None
     aprovado_por: uuid.UUID | None = None
@@ -366,6 +368,8 @@ class ConsumerCatalogoLojaOut(BaseModel):
     facebook: str | None
     logo_url: str | None
     status: StatusLoja
+    categoria_id: uuid.UUID | None = None
+    categoria_nome: str | None = None
 
 
 class ConsumerCatalogoProdutoOut(BaseModel):
@@ -507,6 +511,8 @@ class LojaDetailOut(BaseModel):
     instagram: str | None = None
     facebook: str | None = None
     logo_url: str | None = None
+    categoria_id: uuid.UUID | None = None
+    categoria_nome: str | None = None
     status: StatusLoja
     motivo_rejeicao: str | None = None
     aprovado_por: uuid.UUID | None = None
@@ -533,6 +539,7 @@ class LojaCreateIn(BaseModel):
     instagram: str | None = None
     facebook: str | None = None
     logo_url: str | None = None
+    categoria_id: uuid.UUID | None = None
 
     @field_validator("nome_loja")
     @classmethod
@@ -581,6 +588,7 @@ class LojaUpdateIn(BaseModel):
     instagram: str | None = None
     facebook: str | None = None
     logo_url: str | None = None
+    categoria_id: uuid.UUID | None = None
 
     @field_validator("nome_loja")
     @classmethod
@@ -749,4 +757,33 @@ class LojistaAvaliacaoOut(BaseModel):
     criado_em: datetime
     consumidor_nome: str
     fotos: list[LojistaAvaliacaoFotoOut] = Field(default_factory=list)
+
+
+class LojistaProdutoMaisVisualizadoOut(BaseModel):
+    produto_id: uuid.UUID
+    titulo: str
+    visualizacoes: int
+    preco_base: Decimal
+    preco_promocional: Decimal | None = None
+    foto_principal_url: str | None = None
+
+
+class LojistaMetricasOut(BaseModel):
+    total_produtos: int
+    produtos_ativos: int
+    visualizacoes_loja: int
+    visualizacoes_produtos: int
+    visualizacoes_total: int
+    visualizacoes_30_dias: int
+    intencoes_total: int
+    intencoes_pendentes: int
+    intencoes_confirmadas: int
+    intencoes_nao_reconhecidas: int
+    taxa_conversao: float
+    avaliacoes_total: int
+    nota_media: float
+    produtos_mais_visualizados: list[LojistaProdutoMaisVisualizadoOut] = Field(
+        default_factory=list
+    )
+
 

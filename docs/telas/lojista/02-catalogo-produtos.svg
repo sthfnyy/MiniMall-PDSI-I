@@ -1,0 +1,358 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 1020" width="1320" height="1020">
+  <defs>
+    <filter id="shadow-window" x="-3%" y="-2%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#20261f" flood-opacity="0.14" />
+    </filter>
+    <filter id="shadow-card" x="-4%" y="-3%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="12" flood-color="#20261f" flood-opacity="0.05" />
+    </filter>
+  </defs>
+
+  <style>
+    .font-sans { font-family: "Helvetica Neue", Arial, -apple-system, sans-serif; }
+    .font-serif { font-family: Georgia, serif; }
+    .ink { fill: #20261f; }
+    .muted { fill: #666962; }
+  </style>
+
+  <g class="font-sans" filter="url(#shadow-window)">
+    <!-- Base da Janela -->
+    <rect x="20" y="15" width="1280" height="990" rx="12" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+
+    <!-- Top Chrome -->
+    <path d="M 20 27 Q 20 15 32 15 L 1288 15 Q 1300 15 1300 27 L 1300 56 L 20 56 Z" fill="#20261f" />
+    <circle cx="44" cy="35" r="5" fill="#ef4444" />
+    <circle cx="60" cy="35" r="5" fill="#f59e0b" />
+    <circle cx="76" cy="35" r="5" fill="#10b981" />
+
+    <rect x="180" y="25" width="940" height="22" rx="4" fill="#293228" />
+    <text x="200" y="40" font-size="11" fill="#b4bfaa" font-weight="500">https://minimall.local/#lojista/produtos</text>
+    <text x="980" y="40" font-size="10" fill="#d9f66f" letter-spacing="1">PRODUTOS DO LOJISTA</text>
+
+    <!-- ================= NAVBAR ================= -->
+    <g transform="translate(60, 75)">
+      <g transform="translate(0, 0)">
+        <circle cx="21.5" cy="21.5" r="21.5" fill="#d9f66f" />
+        <path d="M 12 28 V 17 A 4.5 4.5 0 0 1 21 17 V 28 V 17 A 4.5 4.5 0 0 1 30 17 V 28" fill="none" stroke="#20261f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 10 29 H 32" stroke="#20261f" stroke-width="1.8" stroke-linecap="round" />
+        <text x="54" y="29" font-size="34" font-weight="750" fill="#20261f" letter-spacing="-2px">mini<tspan font-weight="750">mall</tspan></text>
+        <rect x="175" y="21" width="7" height="7" fill="#20261f" />
+      </g>
+
+      <g transform="translate(340, -4)">
+        <rect x="0" y="0" width="360" height="48" rx="24" fill="#ffffff" stroke="#d9dcd3" stroke-width="1" />
+        <circle cx="24" cy="24" r="6.5" fill="none" stroke="#666962" stroke-width="1.6" />
+        <line x1="29" y1="29" x2="34" y2="34" stroke="#666962" stroke-width="1.6" stroke-linecap="round" />
+        <text x="46" y="29" font-size="14" fill="#666962">Buscar produtos ou lojas</text>
+        <circle cx="334" cy="24" r="16" fill="#20261f" />
+        <path d="M 330 24 L 338 24 M 335 20 L 339 24 L 335 28" fill="none" stroke="#d9f66f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+      <g transform="translate(830, 10)">
+        <text x="0" y="16" font-size="13" font-weight="500" fill="#666962">Início</text>
+        <text x="55" y="16" font-size="13" font-weight="500" fill="#666962">Produtos</text>
+        <text x="135" y="16" font-size="13" font-weight="500" fill="#666962">Lojas</text>
+        
+        <!-- Badge Lojista Logado -->
+        <g transform="translate(200, -8)">
+          <rect x="0" y="0" width="180" height="38" rx="19" fill="#edf2e1" stroke="#d1d8c8" stroke-width="1" />
+          <circle cx="19" cy="19" r="13" fill="#d9f66f" />
+          <text x="19" y="24" font-family="Georgia, serif" font-size="13" font-weight="bold" font-style="italic" fill="#20261f" text-anchor="middle">B</text>
+          <text x="40" y="23" font-size="12" font-weight="650" fill="#20261f">Bella Modas (Lojista)</text>
+        </g>
+
+        <g transform="translate(395, 0)">
+          <text x="0" y="15" font-size="13" fill="#666962">Sair</text>
+        </g>
+      </g>
+    </g>
+
+    <line x1="20" y1="135" x2="1300" y2="135" stroke="#dedfd8" stroke-width="1" />
+
+    <!-- ================= CONTEÚDO PRINCIPAL (CATÁLOGO DE PRODUTOS) ================= -->
+    <g transform="translate(90, 160)">
+      <!-- Page Title -->
+      <g transform="translate(0, 0)">
+        <text x="0" y="14" font-size="11" font-weight="700" fill="#666962" letter-spacing="1.6">PAINEL DO LOJISTA</text>
+        <text x="0" y="58" font-size="52" font-weight="500" fill="#20261f" letter-spacing="-2.4px">Catálogo de Produtos</text>
+        <text x="0" y="88" font-size="16" fill="#666962">
+          Gerencie os produtos da sua loja, consulte detalhes, edite valores ou adicione novos itens.
+        </text>
+      </g>
+
+      <!-- Merchant Navigation Tabs -->
+      <g transform="translate(0, 120)">
+        <!-- Tab 1: Configuração da Loja -->
+        <g transform="translate(0, 0)">
+          <rect x="0" y="0" width="200" height="44" rx="6" fill="#ffffff" stroke="#dedfd8" stroke-width="1" />
+          <path d="M 22 28 V 20 M 34 28 V 20 M 20 28 H 36 M 18 16 L 28 12 L 38 16 V 20 H 18 Z" fill="none" stroke="#20261f" stroke-width="1.6" stroke-linejoin="round" />
+          <text x="48" y="27" font-size="14" font-weight="500" fill="#20261f">Configuração da Loja</text>
+        </g>
+
+        <!-- Tab 2: Catálogo de Produtos (ACTIVE) -->
+        <g transform="translate(210, 0)">
+          <rect x="0" y="0" width="200" height="44" rx="6" fill="#20261f" />
+          <path d="M 20 16 L 28 12 L 36 16 L 28 20 Z M 20 16 V 26 L 28 30 V 20 M 36 16 V 26 L 28 30" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" />
+          <text x="46" y="27" font-size="14" font-weight="600" fill="#ffffff">Catálogo de Produtos</text>
+        </g>
+
+        <!-- Tab 3: Avaliações -->
+        <g transform="translate(420, 0)">
+          <rect x="0" y="0" width="140" height="44" rx="6" fill="#ffffff" stroke="#dedfd8" stroke-width="1" />
+          <path d="M 26 14 L 28.5 20 L 35 21 L 30 25.5 L 31.5 32 L 26 29 L 20.5 32 L 22 25.5 L 17 21 L 23.5 20 Z" fill="none" stroke="#20261f" stroke-width="1.4" />
+          <text x="44" y="27" font-size="14" font-weight="500" fill="#20261f">Avaliações</text>
+        </g>
+
+        <!-- Tab 4: Intenções de contato -->
+        <g transform="translate(570, 0)">
+          <rect x="0" y="0" width="190" height="44" rx="6" fill="#ffffff" stroke="#dedfd8" stroke-width="1" />
+          <path d="M 22 14 H 34 C 36 14 37 15 37 17 V 26 C 37 28 36 29 34 29 H 26 L 20 33 V 17 C 20 15 21 14 22 14 Z" fill="none" stroke="#20261f" stroke-width="1.5" />
+          <text x="48" y="27" font-size="14" font-weight="500" fill="#20261f">Intenções de contato</text>
+        </g>
+      </g>
+
+      <!-- Toolbar de Ações e Filtros (.merchant-products-toolbar) -->
+      <g transform="translate(0, 185)" filter="url(#shadow-card)">
+        <rect x="0" y="0" width="1140" height="72" rx="18" fill="#ffffff" stroke="#dedfd8" stroke-width="1" />
+        
+        <g transform="translate(20, 15)">
+          <!-- Search box (.merchant-search-box) -->
+          <g transform="translate(0, 0)">
+            <rect x="0" y="0" width="360" height="42" rx="21" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+            <circle cx="20" cy="21" r="5.5" fill="none" stroke="#666962" stroke-width="1.5" />
+            <line x1="24" y1="25" x2="29" y2="30" stroke="#666962" stroke-width="1.5" stroke-linecap="round" />
+            <text x="40" y="26" font-size="13" fill="#666962">Buscar produtos por nome...</text>
+          </g>
+
+          <!-- Select Categoria -->
+          <g transform="translate(380, 0)">
+            <rect x="0" y="0" width="200" height="42" rx="21" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+            <text x="18" y="26" font-size="13" fill="#20261f">Todas as categorias</text>
+            <path d="M 172 19 L 178 25 L 184 19" fill="none" stroke="#666962" stroke-width="1.5" />
+          </g>
+
+          <!-- Contagem e Botão Novo Produto -->
+          <g transform="translate(720, 0)">
+            <text x="120" y="26" font-size="13" font-weight="500" fill="#666962" text-anchor="end">6 produtos cadastrados</text>
+            
+            <g transform="translate(136, 0)">
+              <rect x="0" y="0" width="190" height="42" rx="6" fill="#d9f66f" />
+              <path d="M 22 21 H 34 M 28 15 V 27" stroke="#20261f" stroke-width="2" stroke-linecap="round" />
+              <text x="44" y="26" font-size="14" font-weight="650" fill="#20261f">Cadastrar produto</text>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- Grade de Produtos (.merchant-products-grid) -->
+      <g transform="translate(0, 280)">
+        <!-- PRODUTO 1: Vestido Linho (Com Promoção) -->
+        <g transform="translate(0, 0)" filter="url(#shadow-card)">
+          <rect x="0" y="0" width="360" height="450" rx="20" fill="#ffffff" stroke="#dedfd8" stroke-width="1" />
+          
+          <!-- Imagem / Mídia (200px) -->
+          <rect x="0" y="0" width="360" height="200" rx="20" fill="#f6f3eb" />
+          <path d="M 0 180 Q 0 200 20 200 L 340 200 Q 360 200 360 180 L 360 200 L 0 200 Z" fill="#f6f3eb" />
+          <!-- Ilustração artística do vestido -->
+          <g transform="translate(145, 25)">
+            <path d="M 25 15 L 35 15 L 50 45 L 60 140 L 10 140 L 20 45 Z" fill="#ded5c4" />
+            <path d="M 30 20 L 40 20 L 35 38 Z" fill="#c7baa4" />
+            <path d="M 12 140 Q 35 148 58 140" fill="none" stroke="#b2a28b" stroke-width="2" />
+          </g>
+          
+          <!-- Tag Promoção -->
+          <g transform="translate(14, 14)">
+            <rect x="0" y="0" width="96" height="24" rx="12" fill="#b91c1c" />
+            <text x="14" y="16" font-size="10" font-weight="800" fill="#ffffff" letter-spacing="0.5">% PROMOÇÃO</text>
+          </g>
+
+          <!-- Informações (.merchant-card-info) -->
+          <g transform="translate(20, 222)">
+            <text x="0" y="12" font-size="11" font-weight="700" fill="#666962" letter-spacing="1">VESTUÁRIO</text>
+            <text x="0" y="34" font-size="18" font-weight="600" fill="#20261f">Vestido Midi Linho Cru</text>
+            
+            <!-- Preços -->
+            <g transform="translate(0, 60)">
+              <text x="0" y="16" font-size="20" font-weight="700" fill="#b91c1c">R$ 189,90</text>
+              <text x="96" y="14" font-size="13" font-weight="400" fill="#666962" text-decoration="line-through">R$ 229,90</text>
+            </g>
+
+            <!-- Variações -->
+            <g transform="translate(0, 95)">
+              <rect x="0" y="0" width="30" height="22" rx="4" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+              <text x="15" y="15" font-size="11" font-weight="600" fill="#20261f" text-anchor="middle">P</text>
+
+              <rect x="36" y="0" width="30" height="22" rx="4" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+              <text x="51" y="15" font-size="11" font-weight="600" fill="#20261f" text-anchor="middle">M</text>
+
+              <rect x="72" y="0" width="30" height="22" rx="4" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+              <text x="87" y="15" font-size="11" font-weight="600" fill="#20261f" text-anchor="middle">G</text>
+            </g>
+          </g>
+
+          <!-- Ações do Card (.merchant-card-actions) -->
+          <g transform="translate(0, 400)">
+            <line x1="0" y1="0" x2="360" y2="0" stroke="#dedfd8" stroke-width="1" />
+            <rect x="0" y="0" width="360" height="50" rx="0" fill="#fafbfa" />
+            <path d="M 0 30 Q 0 50 20 50 L 340 50 Q 360 50 360 30 L 360 50 L 0 50 Z" fill="#fafbfa" />
+            
+            <!-- Botão Consultar -->
+            <g transform="translate(24, 18)">
+              <circle cx="10" cy="8" r="4.5" fill="none" stroke="#20261f" stroke-width="1.4" />
+              <circle cx="10" cy="8" r="1.5" fill="#20261f" />
+              <path d="M 2 8 C 5 4 15 4 18 8 C 15 12 5 12 2 8 Z" fill="none" stroke="#20261f" stroke-width="1.4" />
+              <text x="24" y="12" font-size="13" font-weight="500" fill="#20261f">Consultar</text>
+            </g>
+
+            <line x1="120" y1="0" x2="120" y2="50" stroke="#dedfd8" stroke-width="1" />
+
+            <!-- Botão Editar -->
+            <g transform="translate(148, 18)">
+              <path d="M 4 14 L 14 4 L 17 7 L 7 17 L 3 18 Z" fill="none" stroke="#20261f" stroke-width="1.4" />
+              <text x="24" y="12" font-size="13" font-weight="500" fill="#20261f">Editar</text>
+            </g>
+
+            <line x1="240" y1="0" x2="240" y2="50" stroke="#dedfd8" stroke-width="1" />
+
+            <!-- Botão Excluir -->
+            <g transform="translate(268, 18)">
+              <path d="M 4 6 H 18 M 7 6 V 16 H 15 V 6 M 9 3 H 13" fill="none" stroke="#dc2626" stroke-width="1.4" />
+              <text x="24" y="12" font-size="13" font-weight="500" fill="#dc2626">Excluir</text>
+            </g>
+          </g>
+        </g>
+
+        <!-- PRODUTO 2: Calça Alfaiataria -->
+        <g transform="translate(390, 0)" filter="url(#shadow-card)">
+          <rect x="0" y="0" width="360" height="450" rx="20" fill="#ffffff" stroke="#dedfd8" stroke-width="1" />
+          
+          <!-- Imagem / Mídia (200px) -->
+          <rect x="0" y="0" width="360" height="200" rx="20" fill="#eceff1" />
+          <g transform="translate(150, 30)">
+            <path d="M 20 15 L 45 15 L 55 135 L 36 135 L 32.5 55 L 29 135 L 10 135 Z" fill="#b0bec5" />
+            <line x1="20" y1="24" x2="45" y2="24" stroke="#78909c" stroke-width="2" />
+          </g>
+
+          <!-- Informações -->
+          <g transform="translate(20, 222)">
+            <text x="0" y="12" font-size="11" font-weight="700" fill="#666962" letter-spacing="1">CALÇADOS &amp; MODA</text>
+            <text x="0" y="34" font-size="18" font-weight="600" fill="#20261f">Calça Pantalona Alfaiataria</text>
+            
+            <g transform="translate(0, 60)">
+              <text x="0" y="16" font-size="20" font-weight="700" fill="#20261f">R$ 159,00</text>
+            </g>
+
+            <g transform="translate(0, 95)">
+              <rect x="0" y="0" width="30" height="22" rx="4" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+              <text x="15" y="15" font-size="11" font-weight="600" fill="#20261f" text-anchor="middle">36</text>
+
+              <rect x="36" y="0" width="30" height="22" rx="4" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+              <text x="51" y="15" font-size="11" font-weight="600" fill="#20261f" text-anchor="middle">38</text>
+
+              <rect x="72" y="0" width="30" height="22" rx="4" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+              <text x="87" y="15" font-size="11" font-weight="600" fill="#20261f" text-anchor="middle">40</text>
+
+              <rect x="108" y="0" width="30" height="22" rx="4" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+              <text x="123" y="15" font-size="11" font-weight="600" fill="#20261f" text-anchor="middle">42</text>
+            </g>
+          </g>
+
+          <!-- Ações do Card -->
+          <g transform="translate(0, 400)">
+            <line x1="0" y1="0" x2="360" y2="0" stroke="#dedfd8" stroke-width="1" />
+            <rect x="0" y="0" width="360" height="50" rx="0" fill="#fafbfa" />
+            <path d="M 0 30 Q 0 50 20 50 L 340 50 Q 360 50 360 30 L 360 50 L 0 50 Z" fill="#fafbfa" />
+            
+            <g transform="translate(24, 18)">
+              <circle cx="10" cy="8" r="4.5" fill="none" stroke="#20261f" stroke-width="1.4" />
+              <circle cx="10" cy="8" r="1.5" fill="#20261f" />
+              <path d="M 2 8 C 5 4 15 4 18 8 C 15 12 5 12 2 8 Z" fill="none" stroke="#20261f" stroke-width="1.4" />
+              <text x="24" y="12" font-size="13" font-weight="500" fill="#20261f">Consultar</text>
+            </g>
+
+            <line x1="120" y1="0" x2="120" y2="50" stroke="#dedfd8" stroke-width="1" />
+
+            <g transform="translate(148, 18)">
+              <path d="M 4 14 L 14 4 L 17 7 L 7 17 L 3 18 Z" fill="none" stroke="#20261f" stroke-width="1.4" />
+              <text x="24" y="12" font-size="13" font-weight="500" fill="#20261f">Editar</text>
+            </g>
+
+            <line x1="240" y1="0" x2="240" y2="50" stroke="#dedfd8" stroke-width="1" />
+
+            <g transform="translate(268, 18)">
+              <path d="M 4 6 H 18 M 7 6 V 16 H 15 V 6 M 9 3 H 13" fill="none" stroke="#dc2626" stroke-width="1.4" />
+              <text x="24" y="12" font-size="13" font-weight="500" fill="#dc2626">Excluir</text>
+            </g>
+          </g>
+        </g>
+
+        <!-- PRODUTO 3: Camisa Seda (Com Promoção) -->
+        <g transform="translate(780, 0)" filter="url(#shadow-card)">
+          <rect x="0" y="0" width="360" height="450" rx="20" fill="#ffffff" stroke="#dedfd8" stroke-width="1" />
+          
+          <!-- Imagem / Mídia (200px) -->
+          <rect x="0" y="0" width="360" height="200" rx="20" fill="#fdf0ed" />
+          <g transform="translate(145, 30)">
+            <path d="M 20 15 L 50 15 L 68 50 L 52 58 L 48 130 L 22 130 L 18 58 L 2 50 Z" fill="#e0b8b1" />
+            <path d="M 28 15 L 35 32 L 42 15 Z" fill="#ca9d95" />
+          </g>
+
+          <g transform="translate(14, 14)">
+            <rect x="0" y="0" width="96" height="24" rx="12" fill="#b91c1c" />
+            <text x="14" y="16" font-size="10" font-weight="800" fill="#ffffff" letter-spacing="0.5">% PROMOÇÃO</text>
+          </g>
+
+          <!-- Informações -->
+          <g transform="translate(20, 222)">
+            <text x="0" y="12" font-size="11" font-weight="700" fill="#666962" letter-spacing="1">VESTUÁRIO</text>
+            <text x="0" y="34" font-size="18" font-weight="600" fill="#20261f">Camisa Manga Longa Seda</text>
+            
+            <g transform="translate(0, 60)">
+              <text x="0" y="16" font-size="20" font-weight="700" fill="#b91c1c">R$ 139,90</text>
+              <text x="96" y="14" font-size="13" font-weight="400" fill="#666962" text-decoration="line-through">R$ 179,00</text>
+            </g>
+
+            <g transform="translate(0, 95)">
+              <rect x="0" y="0" width="30" height="22" rx="4" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+              <text x="15" y="15" font-size="11" font-weight="600" fill="#20261f" text-anchor="middle">P</text>
+
+              <rect x="36" y="0" width="30" height="22" rx="4" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+              <text x="51" y="15" font-size="11" font-weight="600" fill="#20261f" text-anchor="middle">M</text>
+
+              <rect x="72" y="0" width="30" height="22" rx="4" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+              <text x="87" y="15" font-size="11" font-weight="600" fill="#20261f" text-anchor="middle">G</text>
+            </g>
+          </g>
+
+          <!-- Ações do Card -->
+          <g transform="translate(0, 400)">
+            <line x1="0" y1="0" x2="360" y2="0" stroke="#dedfd8" stroke-width="1" />
+            <rect x="0" y="0" width="360" height="50" rx="0" fill="#fafbfa" />
+            <path d="M 0 30 Q 0 50 20 50 L 340 50 Q 360 50 360 30 L 360 50 L 0 50 Z" fill="#fafbfa" />
+            
+            <g transform="translate(24, 18)">
+              <circle cx="10" cy="8" r="4.5" fill="none" stroke="#20261f" stroke-width="1.4" />
+              <circle cx="10" cy="8" r="1.5" fill="#20261f" />
+              <path d="M 2 8 C 5 4 15 4 18 8 C 15 12 5 12 2 8 Z" fill="none" stroke="#20261f" stroke-width="1.4" />
+              <text x="24" y="12" font-size="13" font-weight="500" fill="#20261f">Consultar</text>
+            </g>
+
+            <line x1="120" y1="0" x2="120" y2="50" stroke="#dedfd8" stroke-width="1" />
+
+            <g transform="translate(148, 18)">
+              <path d="M 4 14 L 14 4 L 17 7 L 7 17 L 3 18 Z" fill="none" stroke="#20261f" stroke-width="1.4" />
+              <text x="24" y="12" font-size="13" font-weight="500" fill="#20261f">Editar</text>
+            </g>
+
+            <line x1="240" y1="0" x2="240" y2="50" stroke="#dedfd8" stroke-width="1" />
+
+            <g transform="translate(268, 18)">
+              <path d="M 4 6 H 18 M 7 6 V 16 H 15 V 6 M 9 3 H 13" fill="none" stroke="#dc2626" stroke-width="1.4" />
+              <text x="24" y="12" font-size="13" font-weight="500" fill="#dc2626">Excluir</text>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

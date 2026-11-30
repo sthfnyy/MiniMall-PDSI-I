@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 980" width="1320" height="980">
+  <defs>
+    <filter id="shadow-window" x="-3%" y="-2%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#20261f" flood-opacity="0.14" />
+    </filter>
+    <filter id="shadow-modal" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="24" stdDeviation="30" flood-color="#141813" flood-opacity="0.32" />
+    </filter>
+    <filter id="shadow-card" x="-4%" y="-3%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="12" flood-color="#20261f" flood-opacity="0.05" />
+    </filter>
+  </defs>
+
+  <style>
+    .font-sans { font-family: "Helvetica Neue", Arial, -apple-system, sans-serif; }
+    .font-serif { font-family: Georgia, serif; }
+    .ink { fill: #20261f; }
+    .muted { fill: #666962; }
+  </style>
+
+  <g class="font-sans" filter="url(#shadow-window)">
+    <!-- Base da Janela -->
+    <rect x="20" y="15" width="1280" height="950" rx="12" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+
+    <!-- Top Chrome -->
+    <path d="M 20 27 Q 20 15 32 15 L 1288 15 Q 1300 15 1300 27 L 1300 56 L 20 56 Z" fill="#20261f" />
+    <circle cx="44" cy="35" r="5" fill="#ef4444" />
+    <circle cx="60" cy="35" r="5" fill="#f59e0b" />
+    <circle cx="76" cy="35" r="5" fill="#10b981" />
+
+    <rect x="180" y="25" width="940" height="22" rx="4" fill="#293228" />
+    <text x="200" y="40" font-size="11" fill="#b4bfaa" font-weight="500">https://minimall.local/#produtos/1?contato=whatsapp</text>
+    <text x="965" y="40" font-size="10" fill="#d9f66f" letter-spacing="1">CONTATO VIA WHATSAPP</text>
+
+    <!-- ================= NAVBAR ================= -->
+    <g transform="translate(60, 75)">
+      <g transform="translate(0, 0)">
+        <circle cx="21.5" cy="21.5" r="21.5" fill="#d9f66f" />
+        <path d="M 12 28 V 17 A 4.5 4.5 0 0 1 21 17 V 28 V 17 A 4.5 4.5 0 0 1 30 17 V 28" fill="none" stroke="#20261f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 10 29 H 32" stroke="#20261f" stroke-width="1.8" stroke-linecap="round" />
+        <text x="54" y="29" font-size="34" font-weight="750" fill="#20261f" letter-spacing="-2px">mini<tspan font-weight="750">mall</tspan></text>
+        <rect x="175" y="21" width="7" height="7" fill="#20261f" />
+      </g>
+
+      <g transform="translate(340, -4)">
+        <rect x="0" y="0" width="360" height="48" rx="24" fill="#ffffff" stroke="#d9dcd3" stroke-width="1" />
+        <circle cx="24" cy="24" r="6.5" fill="none" stroke="#666962" stroke-width="1.6" />
+        <line x1="29" y1="29" x2="34" y2="34" stroke="#666962" stroke-width="1.6" stroke-linecap="round" />
+        <text x="46" y="29" font-size="14" fill="#666962">Buscar produtos ou lojas</text>
+        <circle cx="334" cy="24" r="16" fill="#20261f" />
+        <path d="M 330 24 L 338 24 M 335 20 L 339 24 L 335 28" fill="none" stroke="#d9f66f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+      <g transform="translate(830, 10)">
+        <text x="0" y="16" font-size="13" font-weight="500" fill="#666962">Início</text>
+        <text x="55" y="16" font-size="13" font-weight="500" fill="#20261f">Produtos</text>
+        <text x="135" y="16" font-size="13" font-weight="500" fill="#666962">Lojas</text>
+        
+        <g transform="translate(200, -8)">
+          <rect x="0" y="0" width="165" height="38" rx="19" fill="#edf2e1" stroke="#d1d8c8" stroke-width="1" />
+          <circle cx="19" cy="19" r="13" fill="#d9f66f" />
+          <text x="40" y="23" font-size="12" font-weight="650" fill="#20261f">Ana Clara</text>
+        </g>
+
+        <g transform="translate(380, 0)">
+          <text x="0" y="15" font-size="13" fill="#666962">Sair</text>
+        </g>
+      </g>
+    </g>
+
+    <line x1="20" y1="135" x2="1300" y2="135" stroke="#dedfd8" stroke-width="1" />
+
+    <!-- ================= CONTEÚDO DE FUNDO (DETALHE DO PRODUTO) ================= -->
+    <g transform="translate(130, 165)">
+      <text x="0" y="12" font-size="13" font-weight="600" fill="#666962">← Voltar ao catálogo</text>
+
+      <g transform="translate(0, 35)">
+        <!-- Imagem do Produto de fundo -->
+        <rect x="0" y="0" width="480" height="520" rx="12" fill="#f6f3eb" stroke="#dedfd8" stroke-width="1" />
+
+        <!-- Lado Direito -->
+        <g transform="translate(520, 10)">
+          <text x="0" y="16" font-size="12" font-weight="700" fill="#666962" letter-spacing="1.2">BELLA MODAS · VESTUÁRIO</text>
+          <text x="0" y="56" font-size="38" font-weight="600" fill="#20261f">Vestido Midi Linho Cru</text>
+          <text x="0" y="105" font-size="32" font-weight="750" fill="#b91c1c">R$ 189,90</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- ================= BACKDROP TRANSLÚCIDO ================= -->
+    <rect x="20" y="56" width="1280" height="909" fill="#1d261c" fill-opacity="0.48" />
+
+    <!-- ================= MODAL CONTATO WHATSAPP (.modal) ================= -->
+    <g transform="translate(370, 200)" filter="url(#shadow-modal)">
+      <rect x="0" y="0" width="580" height="490" rx="10" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+
+      <!-- Modal Head -->
+      <g transform="translate(36, 28)">
+        <text x="0" y="20" font-size="24" font-weight="650" fill="#20261f">Contato com a loja</text>
+        <text x="0" y="44" font-size="13" fill="#666962">
+          Inicie uma conversa direta no WhatsApp da <tspan font-weight="700" fill="#20261f">Bella Modas</tspan>.
+        </text>
+
+        <!-- Botão Fechar X -->
+        <g transform="translate(480, 0)">
+          <circle cx="14" cy="14" r="14" fill="#edf2e1" />
+          <path d="M 9 9 L 19 19 M 19 9 L 9 19" stroke="#20261f" stroke-width="1.8" stroke-linecap="round" />
+        </g>
+      </g>
+
+      <line x1="36" y1="92" x2="544" y2="92" stroke="#dedfd8" stroke-width="1" />
+
+      <!-- Modal Body -->
+      <g transform="translate(36, 115)">
+        <text x="0" y="14" font-size="12" font-weight="700" fill="#666962" letter-spacing="1">MENSAGEM PRÉ-FORMATADA</text>
+
+        <!-- Caixa de Preview da Mensagem (.message-preview) -->
+        <g transform="translate(0, 26)">
+          <rect x="0" y="0" width="508" height="150" rx="8" fill="#ffffff" stroke="#dedfd8" stroke-width="1" />
+          <text x="20" y="32" font-size="14" fill="#20261f" line-height="1.6">
+            Olá, Bella Modas! Vi o Vestido Midi Linho Cru (R$ 189,90)
+          </text>
+          <text x="20" y="56" font-size="14" fill="#20261f" line-height="1.6">
+            anunciado no MiniMall e gostaria de saber se está disponível
+          </text>
+          <text x="20" y="80" font-size="14" fill="#20261f" line-height="1.6">
+            para entrega no Centro de Picos – PI.
+          </text>
+          <text x="20" y="112" font-size="13" font-weight="600" fill="#65774a">
+            Código da intenção de compra: #INT-2026-9041
+          </text>
+        </g>
+
+        <!-- Botão Abrir WhatsApp (.primary.full.whatsapp: Forest Green #254b35) -->
+        <g transform="translate(0, 200)">
+          <rect x="0" y="0" width="508" height="52" rx="8" fill="#254b35" />
+          
+          <!-- Ícone WhatsApp / MessageCircle -->
+          <g transform="translate(160, 16)">
+            <circle cx="10" cy="10" r="9" fill="none" stroke="#ffffff" stroke-width="1.8" />
+            <path d="M 6 15 L 5 19 L 9 18" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round" />
+            <circle cx="10" cy="10" r="3" fill="#ffffff" />
+          </g>
+          
+          <text x="264" y="32" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">
+            Abrir WhatsApp da Loja
+          </text>
+        </g>
+
+        <!-- Informação de Contato e Pontos -->
+        <g transform="translate(0, 275)">
+          <rect x="0" y="0" width="508" height="60" rx="6" fill="#f0f4ea" />
+          <circle cx="24" cy="30" r="8" fill="#d0ed62" />
+          <text x="42" y="26" font-size="12" font-weight="700" fill="#276738">Garantia de Fidelidade MiniMall</text>
+          <text x="42" y="44" font-size="12" fill="#465239">
+            Ao finalizar esta compra na loja, você receberá pontos no programa de recompensas.
+          </text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

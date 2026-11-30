@@ -24,6 +24,7 @@ from .controllers import (
     lojista_produtos,
     lojista_avaliacoes,
     lojista_intencoes_compra,
+    lojista_metricas,
     visualizacoes,
 )
 
@@ -55,6 +56,7 @@ app.include_router(lojista_loja.router)
 app.include_router(lojista_produtos.router)
 app.include_router(lojista_avaliacoes.router)
 app.include_router(lojista_intencoes_compra.router)
+app.include_router(lojista_metricas.router)
 app.include_router(visualizacoes.router)
 
 @app.get("/health")

@@ -371,6 +371,70 @@ class LojistaLojaTestCase(unittest.TestCase):
         self.assertEqual(response.status_code, 400)
         self.assertIn("já está em análise", response.json()["detail"])
 
+    def test_atualizar_categoria_principal_da_loja(self):
+        profile = criar_profile(UserRole.lojista)
+        loja = criar_loja(lojista_id=profile.id)
+        cat_id = uuid.uuid4()
+        categoria = SimpleNamespace(id=cat_id, nome="Vestuário")
+        session = FakeSession(results=[loja, categoria, categoria])
+        self.autenticar(profile=profile, session=session)
+
+        response = self.client.patch(
+            "/lojista/loja",
+            json={"categoria_id": str(cat_id)},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertEqual(body["categoria_id"], str(cat_id))
+        self.assertEqual(body["categoria_nome"], "Vestuário")
+
+    def test_enviar_e_remover_logo_da_loja(self):
+        from backend.services.product_storage import get_product_storage
+
+        class FakeStorage:
+            def __init__(self):
+                self.uploaded = []
+                self.removed = []
+
+            async def upload(self, path, content, content_type):
+                self.uploaded.append((path, content_type))
+                return f"https://storage.example.com/fotos-produtos/{path}"
+
+            def object_path(self, url):
+                return url.split("/fotos-produtos/")[-1]
+
+            async def remove(self, path):
+                self.removed.append(path)
+
+        storage = FakeStorage()
+        profile = criar_profile(UserRole.lojista)
+        loja = criar_loja(lojista_id=profile.id)
+        loja.logo_url = None
+        session = FakeSession(results=[loja])
+        self.autenticar(profile=profile, session=session)
+        app.dependency_overrides[get_product_storage] = lambda: storage
+
+        png_bytes = b"\x89PNG\r\n\x1a\n" + b"\x00" * 32
+        response = self.client.post(
+            "/lojista/loja/logo",
+            files={"arquivo": ("logo.png", png_bytes, "image/png")},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.json()["logo_url"].startswith("https://storage.example.com/"))
+        self.assertEqual(len(storage.uploaded), 1)
+
+        session_del = FakeSession(results=[loja])
+        self.autenticar(profile=profile, session=session_del)
+        app.dependency_overrides[get_product_storage] = lambda: storage
+
+        del_response = self.client.delete("/lojista/loja/logo")
+
+        self.assertEqual(del_response.status_code, 200)
+        self.assertIsNone(del_response.json()["logo_url"])
+        self.assertEqual(len(storage.removed), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

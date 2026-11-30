@@ -5,7 +5,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from ..auth import require_consumer
 from ..config.database import get_db
 from ..models import Categoria, Loja, Produto, Profile, StatusLoja, VariacaoProduto
-from ..schemas import ConsumerCatalogoOut, ConsumerCatalogoProdutoOut, VariacaoProdutoOut
+from ..schemas import (
+    ConsumerCatalogoLojaOut,
+    ConsumerCatalogoOut,
+    ConsumerCatalogoProdutoOut,
+    VariacaoProdutoOut,
+)
 
 router = APIRouter(
     prefix="/consumidor/catalogo",
@@ -78,8 +83,30 @@ async def consultar_catalogo(
         for produto in produtos
     ]
 
+    lojas = lojas_result.scalars().all()
+    categorias_lojas_ids = {
+        getattr(loja, "categoria_id", None)
+        for loja in lojas
+        if getattr(loja, "categoria_id", None) is not None
+    }
+    nomes_categorias_lojas: dict = {}
+    if categorias_lojas_ids:
+        categorias_lojas_result = await db.execute(
+            select(Categoria).where(Categoria.id.in_(categorias_lojas_ids))
+        )
+        nomes_categorias_lojas = {
+            categoria.id: categoria.nome
+            for categoria in categorias_lojas_result.scalars().all()
+        }
+
+    lojas_out = []
+    for loja in lojas:
+        loja_out = ConsumerCatalogoLojaOut.model_validate(loja)
+        loja_out.categoria_nome = nomes_categorias_lojas.get(loja_out.categoria_id)
+        lojas_out.append(loja_out)
+
     return ConsumerCatalogoOut(
-        lojas=lojas_result.scalars().all(),
+        lojas=lojas_out,
         produtos=produtos_out,
         categorias=categorias_result.scalars().all(),
     )

@@ -1,8 +1,9 @@
 import React from "react";
-import { Store, Package, Star, MessageSquareText } from "lucide-react";
+import { BarChart3, Store, Package, Star, MessageSquareText } from "lucide-react";
 
 export default function MerchantNav({ current = "configuracao", go }) {
   const tabs = [
+    { id: "painel", label: "Visão Geral", path: "lojista/painel", icon: BarChart3 },
     { id: "configuracao", label: "Configuração da Loja", path: "lojista", icon: Store },
     { id: "produtos", label: "Catálogo de Produtos", path: "lojista/produtos", icon: Package },
     { id: "avaliacoes", label: "Avaliações", path: "lojista/avaliacoes", icon: Star },

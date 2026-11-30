@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   Store,
   MapPin,
@@ -14,6 +14,8 @@ import {
   ExternalLink,
   RotateCcw,
   Send,
+  Upload,
+  Trash2,
 } from "lucide-react";
 import { Field, PageTitle } from "../../components/ui";
 import StoreIdentity from "../../components/StoreIdentity";
@@ -21,9 +23,12 @@ import {
   getMerchantStore,
   saveMerchantStore,
   fetchMerchantStore,
+  fetchMerchantCategories,
   createMerchantStore,
   updateMerchantStore,
   requestStoreApproval,
+  uploadMerchantStoreLogo,
+  deleteMerchantStoreLogo,
 } from "../../services/merchant";
 import MerchantNav from "./MerchantNav";
 
@@ -35,16 +40,22 @@ export default function StoreSettings({
   notify,
   useRealApi = false,
   fetchStoreFn = fetchMerchantStore,
+  fetchCategoriesFn = fetchMerchantCategories,
   createStoreFn = createMerchantStore,
   updateStoreFn = updateMerchantStore,
   requestApprovalFn = requestStoreApproval,
+  uploadLogoFn = uploadMerchantStoreLogo,
+  deleteLogoFn = deleteMerchantStoreLogo,
 }) {
   const demoStore = getMerchantStore(data, user);
   const [realStore, setRealStore] = useState(null);
+  const [categoriesList, setCategoriesList] = useState([]);
   const [isLoading, setIsLoading] = useState(useRealApi);
   const [isSaving, setIsSaving] = useState(false);
+  const [isUploadingLogo, setIsUploadingLogo] = useState(false);
   const [isRequestingApproval, setIsRequestingApproval] = useState(false);
   const [error, setError] = useState("");
+  const logoInputRef = useRef(null);
 
   const currentStore = useRealApi ? realStore : demoStore;
 
@@ -55,8 +66,9 @@ export default function StoreSettings({
   const [category, setCategory] = useState("");
   const [hours, setHours] = useState("");
   const [instagram, setInstagram] = useState("");
+  const [logoUrl, setLogoUrl] = useState("");
 
-  // Fetch store data from backend API if in real API mode
+  // Fetch store data and categories from backend API if in real API mode
   useEffect(() => {
     let active = true;
 
@@ -70,10 +82,14 @@ export default function StoreSettings({
     setIsLoading(true);
     setError("");
 
-    fetchStoreFn()
-      .then((store) => {
+    Promise.all([
+      fetchStoreFn(),
+      fetchCategoriesFn().catch(() => []),
+    ])
+      .then(([store, categories]) => {
         if (!active) return;
         setRealStore(store);
+        setCategoriesList(categories || []);
         if (store && onSaveStore) {
           onSaveStore(store);
         }
@@ -91,7 +107,11 @@ export default function StoreSettings({
     return () => {
       active = false;
     };
-  }, [useRealApi, fetchStoreFn]);
+  }, [useRealApi, fetchStoreFn, fetchCategoriesFn]);
+
+  const categoriesOptions = useRealApi
+    ? categoriesList.map((c) => ({ id: c.id, name: c.name || c.nome }))
+    : (data?.categories || []).map((cat) => ({ id: cat, name: cat }));
 
   // Sync form inputs when currentStore or categories change
   useEffect(() => {
@@ -100,20 +120,26 @@ export default function StoreSettings({
       setDescription(currentStore.descricao ?? currentStore.description ?? "");
       setWhatsapp(currentStore.whatsapp || "");
       setAddress(currentStore.address || currentStore.endereco_logradouro || "");
-      setCategory(currentStore.category || data?.categories?.[0] || "");
+      setCategory(
+        useRealApi
+          ? currentStore.categoryId || currentStore.categoria_id || ""
+          : currentStore.category || data?.categories?.[0] || "",
+      );
       setHours(currentStore.hours || "");
       setInstagram(currentStore.instagram || "");
+      setLogoUrl(currentStore.logo_url || currentStore.logo || "");
     } else {
       setName(user?.name && user?.name !== "Dona Flor" ? user?.name : "");
       setDescription("");
       setWhatsapp("");
       setAddress("");
-      setCategory(data?.categories?.[0] || "");
+      setCategory(useRealApi ? "" : data?.categories?.[0] || "");
       setHours("");
       setInstagram("");
+      setLogoUrl("");
     }
     setError("");
-  }, [currentStore, user, data?.categories]);
+  }, [currentStore, user, data?.categories, useRealApi]);
 
   function handleReset() {
     if (currentStore) {
@@ -121,19 +147,96 @@ export default function StoreSettings({
       setDescription(currentStore.descricao ?? currentStore.description ?? "");
       setWhatsapp(currentStore.whatsapp || "");
       setAddress(currentStore.address || currentStore.endereco_logradouro || "");
-      setCategory(currentStore.category || data?.categories?.[0] || "");
+      setCategory(
+        useRealApi
+          ? currentStore.categoryId || currentStore.categoria_id || ""
+          : currentStore.category || data?.categories?.[0] || "",
+      );
       setHours(currentStore.hours || "");
       setInstagram(currentStore.instagram || "");
+      setLogoUrl(currentStore.logo_url || currentStore.logo || "");
     } else {
       setName("");
       setDescription("");
       setWhatsapp("");
       setAddress("");
-      setCategory(data?.categories?.[0] || "");
+      setCategory(useRealApi ? "" : data?.categories?.[0] || "");
       setHours("");
       setInstagram("");
+      setLogoUrl("");
     }
     setError("");
+  }
+
+  async function handleLogoUpload(e) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      setError("Por favor, selecione um arquivo de imagem válido (PNG, JPG, WEBP).");
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setError("O logo deve ter no máximo 5MB.");
+      return;
+    }
+
+    setError("");
+
+    if (useRealApi) {
+      if (!currentStore) {
+        setError("Cadastre a loja primeiro para enviar o logo.");
+        return;
+      }
+      setIsUploadingLogo(true);
+      try {
+        const updated = await uploadLogoFn(file);
+        setRealStore(updated);
+        setLogoUrl(updated?.logo_url || "");
+        if (onSaveStore && updated) onSaveStore(updated);
+        if (notify) notify("Logo da loja atualizado com sucesso!");
+      } catch (err) {
+        setError(err.message || "Não foi possível enviar o logo da loja.");
+      } finally {
+        setIsUploadingLogo(false);
+      }
+    } else {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const dataUrl = event.target.result;
+        setLogoUrl(dataUrl);
+        if (currentStore && onSaveStore) {
+          onSaveStore({ ...currentStore, logo_url: dataUrl, logo: dataUrl });
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  async function handleLogoDelete() {
+    setError("");
+    if (useRealApi) {
+      if (!currentStore) return;
+      setIsUploadingLogo(true);
+      try {
+        const updated = await deleteLogoFn();
+        setRealStore(updated);
+        setLogoUrl("");
+        if (onSaveStore && updated) onSaveStore(updated);
+        if (notify) notify("Logo removido com sucesso.");
+      } catch (err) {
+        setError(err.message || "Não foi possível remover o logo da loja.");
+      } finally {
+        setIsUploadingLogo(false);
+      }
+    } else {
+      setLogoUrl("");
+      if (currentStore && onSaveStore) {
+        onSaveStore({ ...currentStore, logo_url: null, logo: "" });
+      }
+    }
   }
 
   async function handleSubmit(e) {
@@ -147,9 +250,11 @@ export default function StoreSettings({
         description,
         whatsapp,
         address,
-        category,
+        category: useRealApi ? "" : category,
+        categoryId: useRealApi ? category || null : undefined,
         hours,
         instagram,
+        logo_url: logoUrl || null,
       };
 
       if (useRealApi) {
@@ -329,13 +434,67 @@ export default function StoreSettings({
                       value={category}
                       onChange={(e) => setCategory(e.target.value)}
                     >
-                      {(data?.categories || []).map((cat) => (
-                        <option key={cat} value={cat}>
-                          {cat}
+                      {useRealApi && (
+                        <option value="">Selecione uma categoria</option>
+                      )}
+                      {categoriesOptions.map((cat) => (
+                        <option key={cat.id} value={cat.id}>
+                          {cat.name}
                         </option>
                       ))}
                     </select>
                   </Field>
+                </div>
+
+                <div className="merchant-logo-section" style={{ marginTop: "16px", display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }}>
+                  <StoreIdentity
+                    store={{
+                      id: currentStore?.id || 1,
+                      name: name || currentStore?.name || "Loja",
+                      logo_url: logoUrl,
+                    }}
+                  />
+                  <div>
+                    <input
+                      type="file"
+                      ref={logoInputRef}
+                      style={{ display: "none" }}
+                      accept="image/png, image/jpeg, image/webp"
+                      onChange={handleLogoUpload}
+                      disabled={isUploadingLogo || isSaving}
+                    />
+                    <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                      <button
+                        type="button"
+                        className="secondary"
+                        onClick={() => logoInputRef.current?.click()}
+                        disabled={isUploadingLogo || isSaving || (useRealApi && !currentStore)}
+                      >
+                        <Upload size={16} />
+                        {isUploadingLogo
+                          ? "Enviando logo…"
+                          : logoUrl
+                            ? "Trocar logo"
+                            : "Enviar logo da loja"}
+                      </button>
+                      {logoUrl && (
+                        <button
+                          type="button"
+                          className="secondary"
+                          onClick={handleLogoDelete}
+                          disabled={isUploadingLogo || isSaving}
+                        >
+                          <Trash2 size={16} />
+                          Remover logo
+                        </button>
+                      )}
+                    </div>
+                    <p className="muted" style={{ marginTop: "6px", fontSize: "13px" }}>
+                      {useRealApi && !currentStore
+                        ? "Salve os dados da loja primeiro para habilitar o envio do logo."
+                        : "JPG, PNG ou WEBP até 5MB. Exibido na vitrine e na página da sua loja."}
+                    </p>
+                  </div>
                 </div>
 
                 <Field label="Descrição da loja">

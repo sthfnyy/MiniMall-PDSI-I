@@ -13,6 +13,7 @@ import {
   Save,
   Store,
   CheckCircle2,
+  Star,
 } from "lucide-react";
 import { Field, PageTitle } from "../../components/ui";
 import { money } from "../../services/catalog";
@@ -26,6 +27,8 @@ import {
   createMerchantProduct,
   updateMerchantProduct,
   uploadMerchantProductPhoto,
+  uploadMerchantProductGalleryPhoto,
+  deleteMerchantProductGalleryPhoto,
   fetchMerchantStore,
 } from "../../services/merchant";
 
@@ -50,6 +53,8 @@ export default function ProductForm({
   createProductFn = createMerchantProduct,
   updateProductFn = updateMerchantProduct,
   uploadPhotoFn = uploadMerchantProductPhoto,
+  uploadGalleryPhotoFn = uploadMerchantProductGalleryPhoto,
+  deleteGalleryPhotoFn = deleteMerchantProductGalleryPhoto,
   fetchStoreFn = fetchMerchantStore,
 }) {
   const isEdit = Boolean(productId);
@@ -61,6 +66,8 @@ export default function ProductForm({
   const [isLoading, setIsLoading] = useState(useRealApi);
   const [isSaving, setIsSaving] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
+  const [isUploadingGallery, setIsUploadingGallery] = useState(false);
+  const [deletingPhotoId, setDeletingPhotoId] = useState(null);
   const [error, setError] = useState("");
 
   const store = useRealApi ? (realStore || demoStore) : demoStore;
@@ -84,11 +91,13 @@ export default function ProductForm({
   const [hasPromotion, setHasPromotion] = useState(false);
   const [sale, setSale] = useState("");
   const [image, setImage] = useState("");
+  const [galleryPhotos, setGalleryPhotos] = useState([]);
   const [variations, setVariations] = useState([]);
   const [newVariation, setNewVariation] = useState("");
   const [activeStatus, setActiveStatus] = useState(true);
 
   const fileInputRef = useRef(null);
+  const galleryInputRef = useRef(null);
 
   // Initial load for real API mode
   useEffect(() => {
@@ -166,6 +175,9 @@ export default function ProductForm({
         setImage(
           currentProduct.image || currentProduct.foto_principal_url || "",
         );
+        setGalleryPhotos(
+          Array.isArray(currentProduct.fotos) ? [...currentProduct.fotos] : [],
+        );
         setVariations(
           Array.isArray(currentProduct.variations)
             ? [...currentProduct.variations]
@@ -192,6 +204,7 @@ export default function ProductForm({
       setHasPromotion(false);
       setSale("");
       setImage(useRealApi ? "" : "/images/shirt.jpg");
+      setGalleryPhotos([]);
       setVariations([]);
       setActiveStatus(true);
     }
@@ -254,6 +267,58 @@ export default function ProductForm({
         setError("Falha ao ler o arquivo de imagem selecionado.");
       };
       reader.readAsDataURL(file);
+    }
+  }
+
+  async function handleGalleryUpload(e) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file || !isEdit || !useRealApi) return;
+
+    if (!file.type.startsWith("image/")) {
+      setError("Por favor, selecione um arquivo de imagem válido (PNG, JPG, WEBP).");
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setError("A imagem deve ter no máximo 5MB.");
+      return;
+    }
+
+    setIsUploadingGallery(true);
+    setError("");
+    try {
+      const added = await uploadGalleryPhotoFn(productId, file);
+      if (added) {
+        setGalleryPhotos((prev) => [...prev, added]);
+        if (!image && added.url) {
+          setImage(added.url);
+        }
+        if (notify) notify("Foto adicionada à galeria do produto!");
+      }
+    } catch (err) {
+      setError(err.message || "Falha ao adicionar foto à galeria.");
+    } finally {
+      setIsUploadingGallery(false);
+    }
+  }
+
+  async function handleGalleryDelete(photo) {
+    if (!photo?.id || !isEdit || !useRealApi || deletingPhotoId) return;
+    setDeletingPhotoId(photo.id);
+    setError("");
+    try {
+      await deleteGalleryPhotoFn(productId, photo.id);
+      const remaining = galleryPhotos.filter((f) => f.id !== photo.id);
+      setGalleryPhotos(remaining);
+      if (image === photo.url) {
+        setImage(remaining[0]?.url || "");
+      }
+      if (notify) notify("Foto removida da galeria.");
+    } catch (err) {
+      setError(err.message || "Não foi possível remover a foto da galeria.");
+    } finally {
+      setDeletingPhotoId(null);
     }
   }
 
@@ -553,6 +618,96 @@ export default function ProductForm({
                 />
               </div>
             </div>
+
+            {useRealApi && isEdit && (
+              <div style={{ marginTop: "20px", paddingTop: "16px", borderTop: "1px solid var(--line, #e5e7eb)" }}>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", flexWrap: "wrap", marginBottom: "12px" }}>
+                  <div>
+                    <h4 style={{ margin: 0 }}>Galeria de Fotos do Produto</h4>
+                    <p className="muted" style={{ margin: "4px 0 0", fontSize: "13px" }}>
+                      Adicione fotos extras ou escolha qual imagem será a foto principal.
+                    </p>
+                  </div>
+                  <input
+                    type="file"
+                    ref={galleryInputRef}
+                    style={{ display: "none" }}
+                    accept="image/png, image/jpeg, image/webp"
+                    onChange={handleGalleryUpload}
+                    disabled={isUploadingGallery || isSaving}
+                  />
+                  <button
+                    type="button"
+                    className="secondary"
+                    onClick={() => galleryInputRef.current?.click()}
+                    disabled={isUploadingGallery || isSaving}
+                  >
+                    <Plus size={16} />
+                    {isUploadingGallery ? "Enviando…" : "Adicionar à galeria"}
+                  </button>
+                </div>
+
+                {galleryPhotos.length > 0 ? (
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: "12px" }}>
+                    {galleryPhotos.map((photo) => {
+                      const isMain = image === photo.url;
+                      return (
+                        <div
+                          key={photo.id}
+                          style={{
+                            border: isMain ? "2px solid var(--accent, #254b35)" : "1px solid var(--line, #e5e7eb)",
+                            borderRadius: "10px",
+                            padding: "8px",
+                            display: "flex",
+                            flexDirection: "column",
+                            gap: "8px",
+                            background: "var(--surface, #fff)",
+                          }}
+                        >
+                          <img
+                            src={photo.url}
+                            alt="Foto da galeria"
+                            style={{ width: "100%", height: "100px", objectFit: "cover", borderRadius: "6px" }}
+                          />
+                          <div style={{ display: "flex", gap: "6px", justifyContent: "space-between" }}>
+                            <button
+                              type="button"
+                              className={isMain ? "primary small" : "secondary small"}
+                              style={{ flex: 1, fontSize: "11px", padding: "4px 6px" }}
+                              onClick={() => setImage(photo.url)}
+                              disabled={isMain || isSaving}
+                            >
+                              <Star size={12} />
+                              {isMain ? "Principal" : "Usar"}
+                            </button>
+                            <button
+                              type="button"
+                              className="secondary small"
+                              style={{ padding: "4px 6px" }}
+                              aria-label="Remover foto da galeria"
+                              onClick={() => handleGalleryDelete(photo)}
+                              disabled={deletingPhotoId === photo.id || isSaving}
+                            >
+                              <Trash2 size={12} />
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <p className="muted" style={{ fontSize: "13px" }}>
+                    Nenhuma foto adicional cadastrada na galeria ainda.
+                  </p>
+                )}
+              </div>
+            )}
+
+            {useRealApi && !isEdit && (
+              <p className="muted" style={{ marginTop: "12px", fontSize: "13px" }}>
+                Após cadastrar o produto, você poderá adicionar mais fotos na galeria pela tela de edição.
+              </p>
+            )}
           </div>
 
           {/* SEÇÃO 2: INFORMAÇÕES BÁSICAS */}

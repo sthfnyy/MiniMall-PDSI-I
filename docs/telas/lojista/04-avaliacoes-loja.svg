@@ -1,0 +1,297 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 1140" width="1320" height="1140">
+  <defs>
+    <filter id="shadow-window" x="-3%" y="-2%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#20261f" flood-opacity="0.14" />
+    </filter>
+    <filter id="shadow-card" x="-4%" y="-3%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="12" flood-color="#20261f" flood-opacity="0.05" />
+    </filter>
+  </defs>
+
+  <style>
+    .font-sans { font-family: "Helvetica Neue", Arial, -apple-system, sans-serif; }
+    .font-serif { font-family: Georgia, serif; }
+    .ink { fill: #20261f; }
+    .muted { fill: #666962; }
+  </style>
+
+  <g class="font-sans" filter="url(#shadow-window)">
+    <!-- Base da Janela -->
+    <rect x="20" y="15" width="1280" height="1110" rx="12" fill="#fafbf7" stroke="#dedfd8" stroke-width="1" />
+
+    <!-- Top Chrome -->
+    <path d="M 20 27 Q 20 15 32 15 L 1288 15 Q 1300 15 1300 27 L 1300 56 L 20 56 Z" fill="#20261f" />
+    <circle cx="44" cy="35" r="5" fill="#ef4444" />
+    <circle cx="60" cy="35" r="5" fill="#f59e0b" />
+    <circle cx="76" cy="35" r="5" fill="#10b981" />
+
+    <rect x="180" y="25" width="940" height="22" rx="4" fill="#293228" />
+    <text x="200" y="40" font-size="11" fill="#b4bfaa" font-weight="500">https://minimall.local/#lojista/avaliacoes</text>
+    <text x="965" y="40" font-size="10" fill="#d9f66f" letter-spacing="1">AVALIAÇÕES DA LOJA</text>
+
+    <!-- ================= NAVBAR ================= -->
+    <g transform="translate(60, 75)">
+      <g transform="translate(0, 0)">
+        <circle cx="21.5" cy="21.5" r="21.5" fill="#d9f66f" />
+        <path d="M 12 28 V 17 A 4.5 4.5 0 0 1 21 17 V 28 V 17 A 4.5 4.5 0 0 1 30 17 V 28" fill="none" stroke="#20261f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 10 29 H 32" stroke="#20261f" stroke-width="1.8" stroke-linecap="round" />
+        <text x="54" y="29" font-size="34" font-weight="750" fill="#20261f" letter-spacing="-2px">mini<tspan font-weight="750">mall</tspan></text>
+        <rect x="175" y="21" width="7" height="7" fill="#20261f" />
+      </g>
+
+      <g transform="translate(340, -4)">
+        <rect x="0" y="0" width="360" height="48" rx="24" fill="#ffffff" stroke="#d9dcd3" stroke-width="1" />
+        <circle cx="24" cy="24" r="6.5" fill="none" stroke="#666962" stroke-width="1.6" />
+        <line x1="29" y1="29" x2="34" y2="34" stroke="#666962" stroke-width="1.6" stroke-linecap="round" />
+        <text x="46" y="29" font-size="14" fill="#666962">Buscar produtos ou lojas</text>
+        <circle cx="334" cy="24" r="16" fill="#20261f" />
+        <path d="M 330 24 L 338 24 M 335 20 L 339 24 L 335 28" fill="none" stroke="#d9f66f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+      <g transform="translate(830, 10)">
+        <text x="0" y="16" font-size="13" font-weight="500" fill="#666962">Início</text>
+        <text x="55" y="16" font-size="13" font-weight="500" fill="#666962">Produtos</text>
+        <text x="135" y="16" font-size="13" font-weight="500" fill="#666962">Lojas</text>
+        
+        <g transform="translate(200, -8)">
+          <rect x="0" y="0" width="180" height="38" rx="19" fill="#edf2e1" stroke="#d1d8c8" stroke-width="1" />
+          <circle cx="19" cy="19" r="13" fill="#d9f66f" />
+          <text x="19" y="24" font-family="Georgia, serif" font-size="13" font-weight="bold" font-style="italic" fill="#20261f" text-anchor="middle">B</text>
+          <text x="40" y="23" font-size="12" font-weight="650" fill="#20261f">Bella Modas (Lojista)</text>
+        </g>
+
+        <g transform="translate(395, 0)">
+          <text x="0" y="15" font-size="13" fill="#666962">Sair</text>
+        </g>
+      </g>
+    </g>
+
+    <line x1="20" y1="135" x2="1300" y2="135" stroke="#dedfd8" stroke-width="1" />
+
+    <!-- ================= CONTEÚDO PRINCIPAL (AVALIAÇÕES) ================= -->
+    <g transform="translate(90, 160)">
+      <!-- Page Title -->
+      <g transform="translate(0, 0)">
+        <text x="0" y="14" font-size="11" font-weight="700" fill="#666962" letter-spacing="1.6">PAINEL DO LOJISTA</text>
+        <text x="0" y="58" font-size="52" font-weight="500" fill="#20261f" letter-spacing="-2.4px">Avaliações dos Clientes</text>
+        <text x="0" y="88" font-size="16" fill="#666962">
+          Acompanhe as notas, comentários e fotos compartilhadas pelos clientes sobre a sua loja.
+        </text>
+      </g>
+
+      <!-- Merchant Navigation Tabs -->
+      <g transform="translate(0, 120)">
+        <!-- Tab 1: Configuração da Loja -->
+        <g transform="translate(0, 0)">
+          <rect x="0" y="0" width="200" height="44" rx="6" fill="#ffffff" stroke="#dedfd8" stroke-width="1" />
+          <path d="M 22 28 V 20 M 34 28 V 20 M 20 28 H 36 M 18 16 L 28 12 L 38 16 V 20 H 18 Z" fill="none" stroke="#20261f" stroke-width="1.6" stroke-linejoin="round" />
+          <text x="48" y="27" font-size="14" font-weight="500" fill="#20261f">Configuração da Loja</text>
+        </g>
+
+        <!-- Tab 2: Catálogo de Produtos -->
+        <g transform="translate(210, 0)">
+          <rect x="0" y="0" width="200" height="44" rx="6" fill="#ffffff" stroke="#dedfd8" stroke-width="1" />
+          <path d="M 20 16 L 28 12 L 36 16 L 28 20 Z M 20 16 V 26 L 28 30 V 20 M 36 16 V 26 L 28 30" fill="none" stroke="#20261f" stroke-width="1.5" stroke-linejoin="round" />
+          <text x="46" y="27" font-size="14" font-weight="500" fill="#20261f">Catálogo de Produtos</text>
+        </g>
+
+        <!-- Tab 3: Avaliações (ACTIVE) -->
+        <g transform="translate(420, 0)">
+          <rect x="0" y="0" width="140" height="44" rx="6" fill="#20261f" />
+          <path d="M 26 14 L 28.5 20 L 35 21 L 30 25.5 L 31.5 32 L 26 29 L 20.5 32 L 22 25.5 L 17 21 L 23.5 20 Z" fill="none" stroke="#ffffff" stroke-width="1.4" />
+          <text x="44" y="27" font-size="14" font-weight="600" fill="#ffffff">Avaliações</text>
+        </g>
+
+        <!-- Tab 4: Intenções de contato -->
+        <g transform="translate(570, 0)">
+          <rect x="0" y="0" width="190" height="44" rx="6" fill="#ffffff" stroke="#dedfd8" stroke-width="1" />
+          <path d="M 22 14 H 34 C 36 14 37 15 37 17 V 26 C 37 28 36 29 34 29 H 26 L 20 33 V 17 C 20 15 21 14 22 14 Z" fill="none" stroke="#20261f" stroke-width="1.5" />
+          <text x="48" y="27" font-size="14" font-weight="500" fill="#20261f">Intenções de contato</text>
+        </g>
+      </g>
+
+      <!-- Painel de Resumo da Reputação (Grid 2 Colunas) -->
+      <g transform="translate(0, 185)" filter="url(#shadow-card)">
+        <rect x="0" y="0" width="1140" height="150" rx="16" fill="#ffffff" stroke="#dedfd8" stroke-width="1" />
+
+        <g transform="translate(36, 24)">
+          <!-- Coluna 1: Média e Estrelas -->
+          <g transform="translate(0, 0)">
+            <text x="120" y="16" font-size="11" font-weight="700" fill="#666962" letter-spacing="1.4" text-anchor="middle">NOTA MÉDIA</text>
+            <text x="120" y="66" font-size="52" font-weight="750" fill="#20261f" text-anchor="middle">4.9</text>
+            
+            <g transform="translate(68, 76)">
+              <text x="0" y="12" font-size="16" fill="#b98518">★★★★★</text>
+            </g>
+
+            <text x="120" y="104" font-size="12" fill="#666962" text-anchor="middle">28 avaliações recebidas</text>
+          </g>
+
+          <!-- Linha Divisória Vertical -->
+          <line x1="280" y1="0" x2="280" y2="105" stroke="#dedfd8" stroke-width="1" />
+
+          <!-- Coluna 2: Distribuição de Notas -->
+          <g transform="translate(320, 0)">
+            <text x="0" y="16" font-size="11" font-weight="700" fill="#666962" letter-spacing="1.4">DISTRIBUIÇÃO DAS NOTAS</text>
+
+            <g transform="translate(0, 26)">
+              <!-- 5 Estrelas (86%) -->
+              <g transform="translate(0, 0)">
+                <text x="0" y="10" font-size="12" font-weight="600" fill="#20261f">5 ★</text>
+                <rect x="30" y="2" width="640" height="8" rx="4" fill="#f0f3e9" />
+                <rect x="30" y="2" width="550" height="8" rx="4" fill="#b98518" />
+                <text x="685" y="10" font-size="12" font-weight="600" fill="#20261f">24</text>
+              </g>
+
+              <!-- 4 Estrelas (11%) -->
+              <g transform="translate(0, 18)">
+                <text x="0" y="10" font-size="12" font-weight="600" fill="#20261f">4 ★</text>
+                <rect x="30" y="2" width="640" height="8" rx="4" fill="#f0f3e9" />
+                <rect x="30" y="2" width="70" height="8" rx="4" fill="#b98518" />
+                <text x="685" y="10" font-size="12" font-weight="600" fill="#20261f">3</text>
+              </g>
+
+              <!-- 3 Estrelas (3%) -->
+              <g transform="translate(0, 36)">
+                <text x="0" y="10" font-size="12" font-weight="600" fill="#20261f">3 ★</text>
+                <rect x="30" y="2" width="640" height="8" rx="4" fill="#f0f3e9" />
+                <rect x="30" y="2" width="20" height="8" rx="4" fill="#b98518" />
+                <text x="685" y="10" font-size="12" font-weight="600" fill="#20261f">1</text>
+              </g>
+
+              <!-- 2 Estrelas (0%) -->
+              <g transform="translate(0, 54)">
+                <text x="0" y="10" font-size="12" font-weight="600" fill="#666962">2 ★</text>
+                <rect x="30" y="2" width="640" height="8" rx="4" fill="#f0f3e9" />
+                <text x="685" y="10" font-size="12" fill="#666962">0</text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- Barra de Filtros Rápidos -->
+      <g transform="translate(0, 355)">
+        <text x="0" y="22" font-size="13" font-weight="600" fill="#666962">Filtrar:</text>
+        <g transform="translate(56, 0)">
+          <!-- Todas (Active) -->
+          <rect x="0" y="0" width="95" height="34" rx="17" fill="#20261f" />
+          <text x="47.5" y="21" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">Todas (28)</text>
+
+          <!-- 5 ★ -->
+          <g transform="translate(105, 0)">
+            <rect x="0" y="0" width="85" height="34" rx="17" fill="#ffffff" stroke="#dedfd8" stroke-width="1" />
+            <text x="42.5" y="21" font-size="12" font-weight="500" fill="#20261f" text-anchor="middle">5 ★ (24)</text>
+          </g>
+
+          <!-- 4 ★ -->
+          <g transform="translate(200, 0)">
+            <rect x="0" y="0" width="80" height="34" rx="17" fill="#ffffff" stroke="#dedfd8" stroke-width="1" />
+            <text x="40" y="21" font-size="12" font-weight="500" fill="#20261f" text-anchor="middle">4 ★ (3)</text>
+          </g>
+
+          <!-- 3 ★ -->
+          <g transform="translate(290, 0)">
+            <rect x="0" y="0" width="80" height="34" rx="17" fill="#ffffff" stroke="#dedfd8" stroke-width="1" />
+            <text x="40" y="21" font-size="12" font-weight="500" fill="#20261f" text-anchor="middle">3 ★ (1)</text>
+          </g>
+        </g>
+      </g>
+
+      <!-- Lista de Avaliações Recebidas (.review-list) -->
+      <g transform="translate(0, 410)">
+        <!-- AVALIAÇÃO 1: Ana Clara (Com Fotos) -->
+        <g transform="translate(0, 0)" filter="url(#shadow-card)">
+          <rect x="0" y="0" width="1140" height="230" rx="12" fill="#ffffff" stroke="#dedfd8" stroke-width="1" />
+
+          <g transform="translate(28, 24)">
+            <g transform="translate(0, 0)">
+              <text x="0" y="16" font-size="16" font-weight="650" fill="#20261f">Ana Clara Mendes</text>
+              <text x="0" y="34" font-size="12" fill="#666962">10/11/2026 às 14:45</text>
+            </g>
+
+            <!-- Estrelas e Nota -->
+            <g transform="translate(980, 0)">
+              <text x="0" y="16" font-size="15" fill="#b98518">★★★★★</text>
+              <text x="75" y="16" font-size="14" font-weight="700" fill="#20261f">5.0</text>
+            </g>
+
+            <!-- Comentário -->
+            <text x="0" y="68" font-size="14" fill="#20261f" line-height="1.5">
+              Atendimento impecável pelo WhatsApp! A vendedora me ajudou a escolher o tamanho ideal do vestido de linho
+            </text>
+            <text x="0" y="90" font-size="14" fill="#20261f" line-height="1.5">
+              e enviou fotos reais da peça no cabide. A entrega chegou 2 dias antes do previsto com bilhetinho perfumado e carinhoso!
+            </text>
+
+            <!-- Fotos do Cliente -->
+            <g transform="translate(0, 115)">
+              <text x="0" y="10" font-size="10" font-weight="700" fill="#666962" letter-spacing="1">FOTOS DO CLIENTE (2)</text>
+              
+              <g transform="translate(0, 18)">
+                <!-- Foto 1 -->
+                <rect x="0" y="0" width="60" height="60" rx="8" fill="#f6f3eb" stroke="#dedfd8" stroke-width="1" />
+                <path d="M 15 15 L 45 45 M 15 45 L 45 15" stroke="#d5dfba" stroke-width="1.5" />
+                <circle cx="30" cy="30" r="12" fill="#ded5c4" />
+
+                <!-- Foto 2 -->
+                <g transform="translate(70, 0)">
+                  <rect x="0" y="0" width="60" height="60" rx="8" fill="#edf2e1" stroke="#dedfd8" stroke-width="1" />
+                  <circle cx="30" cy="30" r="14" fill="#d0ed62" fill-opacity="0.6" />
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- AVALIAÇÃO 2: Beatriz Albuquerque -->
+        <g transform="translate(0, 250)" filter="url(#shadow-card)">
+          <rect x="0" y="0" width="1140" height="150" rx="12" fill="#ffffff" stroke="#dedfd8" stroke-width="1" />
+
+          <g transform="translate(28, 24)">
+            <g transform="translate(0, 0)">
+              <text x="0" y="16" font-size="16" font-weight="650" fill="#20261f">Beatriz Albuquerque</text>
+              <text x="0" y="34" font-size="12" fill="#666962">05/11/2026 às 11:20</text>
+            </g>
+
+            <g transform="translate(980, 0)">
+              <text x="0" y="16" font-size="15" fill="#b98518">★★★★★</text>
+              <text x="75" y="16" font-size="14" font-weight="700" fill="#20261f">5.0</text>
+            </g>
+
+            <text x="0" y="68" font-size="14" fill="#20261f" line-height="1.5">
+              Comprei a calça de alfaiataria preta e o tecido é simplesmente maravilhoso, caimento perfeito na cintura.
+            </text>
+            <text x="0" y="90" font-size="14" fill="#20261f" line-height="1.5">
+              O atendimento foi super rápido e a costura é de altíssima qualidade. Virei cliente fiel da loja!
+            </text>
+          </g>
+        </g>
+
+        <!-- AVALIAÇÃO 3: Mariana Lima -->
+        <g transform="translate(0, 420)" filter="url(#shadow-card)">
+          <rect x="0" y="0" width="1140" height="150" rx="12" fill="#ffffff" stroke="#dedfd8" stroke-width="1" />
+
+          <g transform="translate(28, 24)">
+            <g transform="translate(0, 0)">
+              <text x="0" y="16" font-size="16" font-weight="650" fill="#20261f">Mariana Lima</text>
+              <text x="0" y="34" font-size="12" fill="#666962">29/10/2026 às 17:10</text>
+            </g>
+
+            <g transform="translate(980, 0)">
+              <text x="0" y="16" font-size="15" fill="#b98518">★★★★<tspan fill="#d5dfba">★</tspan></text>
+              <text x="75" y="16" font-size="14" font-weight="700" fill="#20261f">4.0</text>
+            </g>
+
+            <text x="0" y="68" font-size="14" fill="#20261f" line-height="1.5">
+              A blusa de seda é linda e muito elegante! Só demorou um pouquinho para responder no WhatsApp no sábado à tarde,
+            </text>
+            <text x="0" y="90" font-size="14" fill="#20261f" line-height="1.5">
+              mas compensou completamente pela atenção, cuidado na entrega e embalagem caprichada.
+            </text>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
